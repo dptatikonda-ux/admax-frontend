@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+groq
+supabase
+python-dotenv
+feedparser
+httpx
+apscheduler
+ddgs
