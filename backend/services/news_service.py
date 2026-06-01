@@ -76,7 +76,31 @@ def clean_text(text: str) -> str:
 
 def is_adtech_relevant(title: str, summary: str) -> bool:
     text = (title + " " + summary).lower()
-    return any(k in text for k in ADTECH_RELEVANCE_KEYWORDS)
+    
+    # MUST contain at least one core AdTech term
+    core_adtech = [
+        "programmatic", "adtech", "ad tech", "publisher", "advertiser",
+        "prebid", "header bidding", "google ad manager", "gam", "dfp",
+        "demand side", "supply side", "dsp", "ssp", "dmp", "cdp",
+        "ad exchange", "adx", "ad network", "ad server",
+        "cpm", "rpm", "ecpm", "fill rate", "viewability",
+        "bid request", "bid response", "auction", "floor price",
+        "ads.txt", "sellers.json", "openrtb", "vast", "vpaid",
+        "third party cookie", "first party data", "identity resolution",
+        "privacy sandbox", "topics api", "protected audience",
+        "unified id", "uid2", "id5", "liveramp", "ramp id",
+        "magnite", "pubmatic", "index exchange", "xandr", "appnexus",
+        "trade desk", "criteo", "amazon publisher", "amazon tam",
+        "iab tech lab", "media rating council", "mrc",
+        "ad fraud", "invalid traffic", "ivt", "brand safety",
+        "contextual targeting", "audience targeting", "retargeting",
+        "video advertising", "display advertising", "native advertising",
+        "ad revenue", "monetization", "yield optimization",
+        "ad operations", "adops", "trafficking", "line item",
+        "header bidding wrapper", "prebid.js", "amazon uam"
+    ]
+    
+    return any(k in text for k in core_adtech)
 
 def get_importance(title: str, summary: str) -> str:
     text = (title + " " + summary).lower()
