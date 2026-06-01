@@ -14,42 +14,61 @@ def search_web(query: str) -> str:
             return ""
         formatted = []
         for r in results:
-            formatted.append(f"Source: {r['href']}\n{r['title']}\n{r['body']}")
+            formatted.append(f"Source: {r['href']}\nTitle: {r['title']}\n{r['body']}")
         return "\n\n".join(formatted)
     except Exception:
         return ""
 
+def search_knowledge(query: str) -> str:
+    try:
+        from services.embed_service import search_knowledge_base
+        results = search_knowledge_base(query)
+        if not results:
+            return ""
+        formatted = []
+        for r in results:
+            source_info = f" ({r.get('url', '')})" if r.get('url') else ""
+            formatted.append(
+                f"[{r['type'].upper()} from {r['source']}{source_info}]\n"
+                f"Title: {r['title']}\n{r['content']}"
+            )
+        return "\n\n".join(formatted)
+    except Exception:
+        return ""
+
+def save_chat(session_id: str, role: str, content: str):
+    try:
+        import os
+        from supabase import create_client
+        sb = create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
+        sb.table("chat_sessions").insert({
+            "session_id": session_id,
+            "role": role,
+            "content": content
+        }).execute()
+    except Exception:
+        pass
+
 def needs_search(message: str) -> bool:
-    # Always search for AdTech questions to get 2026 accurate data
     adtech_topics = [
-        # Versions and updates
         "version", "latest", "current", "update", "release", "new",
         "2025", "2026", "today", "recent", "changed", "announced",
         "launched", "deprecated", "sunsetting",
-
-        # Products that change frequently
         "prebid", "gam", "google ad manager", "google ads",
         "amazon", "magnite", "pubmatic", "index exchange",
         "xandr", "criteo", "trade desk", "openx",
         "chrome", "chromium", "privacy sandbox",
         "iab", "openrtb", "tcf", "gpp",
-
-        # Topics that need current data
         "cpm", "rpm", "floor price", "bid", "auction",
         "cookie", "third party", "first party", "identity",
         "uid2", "id5", "liveramp", "unified id",
-        "core web vitals", "page experience",
-        "ads.txt", "sellers.json", "app-ads.txt",
-
-        # News and trends
+        "core web vitals", "ads.txt", "sellers.json",
         "news", "trend", "industry", "market", "report",
         "benchmark", "average cpm", "fill rate",
         "header bidding", "waterfall", "wrapper",
         "viewability", "invalid traffic", "brand safety"
     ]
     return any(k in message.lower() for k in adtech_topics)
-
-router = APIRouter()
 
 class ChatRequest(BaseModel):
     message: str
@@ -66,15 +85,37 @@ async def chat(req: ChatRequest):
     )
     system_prompt = open(prompt_path, encoding="utf-8").read()
 
-    # Add web search context if question needs current info
-    extra_context = ""
+    # 1. Search knowledge base first
+    kb_context = search_knowledge(req.message)
+
+    # 2. Search web for current info
+    web_context = ""
     if needs_search(req.message):
-        search_results = search_web(req.message + " AdTech 2026")
-        if search_results:
-            extra_context = f"""
-\n\nCURRENT WEB SEARCH RESULTS (use these for up-to-date information):
-{search_results}
-\nUse the above search results to give an accurate, current answer.
+        web_context = search_web(req.message + " AdTech 2026")
+
+    # 3. Build context block
+    extra_context = ""
+    if kb_context:
+        extra_context += f"""
+
+═══════════════════════════════
+KNOWLEDGE BASE RESULTS (use these first — verified AdTech data):
+{kb_context}
+═══════════════════════════════"""
+
+    if web_context:
+        extra_context += f"""
+
+═══════════════════════════════
+LIVE WEB SEARCH RESULTS (current 2026 data):
+{web_context}
+═══════════════════════════════"""
+
+    if extra_context:
+        extra_context += """
+
+IMPORTANT: Use the above sources to answer. Always cite your source.
+Format citations as: [Source: name, URL]
 """
 
     full_system = system_prompt + extra_context
@@ -90,7 +131,17 @@ async def chat(req: ChatRequest):
         temperature=0.3
     )
 
+    reply = response.choices[0].message.content
+
+    # Save to database
+    save_chat(req.session_id, "user", req.message)
+    save_chat(req.session_id, "assistant", reply)
+
     return {
-        "reply": response.choices[0].message.content,
-        "session_id": req.session_id
+        "reply": reply,
+        "session_id": req.session_id,
+        "sources_used": {
+            "knowledge_base": bool(kb_context),
+            "web_search": bool(web_context)
+        }
     }

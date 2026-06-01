@@ -230,6 +230,10 @@
     <h1>AdMax</h1>
     <p>Senior AdOps AI Engineer</p>
   </div>
+  <nav style="display:flex;gap:6px;margin-left:auto;margin-right:16px;">
+    <a href="dashboard.html" style="padding:7px 14px;border-radius:7px;font-size:13px;text-decoration:none;color:#6b7280;background:#0f1117;border:1px solid #2a2d3a;">Dashboard</a>
+    <a href="chat.html" style="padding:7px 14px;border-radius:7px;font-size:13px;text-decoration:none;color:#fff;background:#6366f1;">AI Chat</a>
+  </nav>
   <div class="status">
     <div class="status-dot"></div>
     Online
@@ -371,7 +375,7 @@ function formatMessage(text) {
     addTyping();
 
     try {
-      const res = await fetch(`${API}/chat`, {
+      const res = await fetch(API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message, session_id: sessionId, history })
