@@ -1,3 +1,7 @@
+import threading
+import time
+import urllib.request
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
@@ -34,5 +38,19 @@ def root():
     return {"status": "AdMax AdTech Agent is running"}
 
 @app.on_event("startup")
+def keep_alive():
+    while True:
+        time.sleep(840)  # 14 minutes
+        try:
+            urllib.request.urlopen('https://admax-adtech-agent.onrender.com/')
+            print("Keep-alive ping sent")
+        except:
+            pass
+
+@app.on_event("startup")
 async def startup():
+    print("AdMax starting up...")
+    # Start keep-alive thread
+    t = threading.Thread(target=keep_alive, daemon=True)
+    t.start()
     print("AdMax starting up...")

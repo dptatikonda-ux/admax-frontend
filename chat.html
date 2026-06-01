@@ -374,12 +374,24 @@ function formatMessage(text) {
     addMessage('user', message);
     addTyping();
 
-    try {
-      const res = await fetch(API, {
+   try {
+      // Show wake-up message if taking long
+      const wakeTimer = setTimeout(() => {
+        const typingEl = document.getElementById('typing');
+        if (typingEl) {
+          typingEl.querySelector('.bubble').innerHTML =
+            '<span style="font-size:13px;color:#6b7280">⏳ Waking up server... (first request takes 30-50 seconds on free tier)</span>';
+        }
+      }, 5000);
+
+      const res = await fetch(`${API}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, session_id: sessionId, history })
+        body: JSON.stringify({ message, session_id: sessionId, history }),
+        signal: AbortSignal.timeout(120000) // 2 minute timeout
       });
+
+      clearTimeout(wakeTimer);
 
       const data = await res.json();
       document.getElementById('typing')?.remove();
