@@ -20,12 +20,34 @@ def search_web(query: str) -> str:
         return ""
 
 def needs_search(message: str) -> bool:
-    keywords = [
-        "latest", "current", "version", "update", "new",
-        "release", "2025", "2026", "today", "recent",
-        "news", "changed", "announced", "launched"
+    # Always search for AdTech questions to get 2026 accurate data
+    adtech_topics = [
+        # Versions and updates
+        "version", "latest", "current", "update", "release", "new",
+        "2025", "2026", "today", "recent", "changed", "announced",
+        "launched", "deprecated", "sunsetting",
+
+        # Products that change frequently
+        "prebid", "gam", "google ad manager", "google ads",
+        "amazon", "magnite", "pubmatic", "index exchange",
+        "xandr", "criteo", "trade desk", "openx",
+        "chrome", "chromium", "privacy sandbox",
+        "iab", "openrtb", "tcf", "gpp",
+
+        # Topics that need current data
+        "cpm", "rpm", "floor price", "bid", "auction",
+        "cookie", "third party", "first party", "identity",
+        "uid2", "id5", "liveramp", "unified id",
+        "core web vitals", "page experience",
+        "ads.txt", "sellers.json", "app-ads.txt",
+
+        # News and trends
+        "news", "trend", "industry", "market", "report",
+        "benchmark", "average cpm", "fill rate",
+        "header bidding", "waterfall", "wrapper",
+        "viewability", "invalid traffic", "brand safety"
     ]
-    return any(k in message.lower() for k in keywords)
+    return any(k in message.lower() for k in adtech_topics)
 
 router = APIRouter()
 
@@ -47,7 +69,7 @@ async def chat(req: ChatRequest):
     # Add web search context if question needs current info
     extra_context = ""
     if needs_search(req.message):
-        search_results = search_web(req.message + " AdTech")
+        search_results = search_web(req.message + " AdTech 2026")
         if search_results:
             extra_context = f"""
 \n\nCURRENT WEB SEARCH RESULTS (use these for up-to-date information):

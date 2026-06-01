@@ -371,7 +371,7 @@ function formatMessage(text) {
     addTyping();
 
     try {
-      const res = await fetch(API, {
+      const res = await fetch(`${API}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message, session_id: sessionId, history })
@@ -388,7 +388,7 @@ function formatMessage(text) {
 
     } catch (err) {
       document.getElementById('typing')?.remove();
-      addMessage('assistant', 'Connection error. Make sure the backend is running at localhost:8000.');
+      addMessage('assistant', 'Connection error. Make sure the backend is running at admax-adtech-agent.onrender.com.');
     }
 
     isLoading = false;
