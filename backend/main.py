@@ -13,6 +13,7 @@ load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 from routes.chat import router as chat_router
 from routes.news import router as news_router
 from routes.knowledge import router as knowledge_router
+from routes.history import router as history_router
 from services.news_service import fetch_and_store_news
 
 app = FastAPI(title="AdTech AI Agent")
@@ -28,6 +29,7 @@ app.add_middleware(
 app.include_router(chat_router, prefix="/api")
 app.include_router(news_router, prefix="/api")
 app.include_router(knowledge_router, prefix="/api")
+app.include_router(history_router, prefix="/api")
 
 scheduler = BackgroundScheduler()
 scheduler.add_job(fetch_and_store_news, 'cron', hour=8, minute=0)
