@@ -40,14 +40,18 @@ def root():
     return {"status": "AdMax AdTech Agent is running"}
 
 @app.on_event("startup")
-def keep_alive():
-    while True:
-        time.sleep(840)  # 14 minutes
-        try:
-            urllib.request.urlopen('https://admax-adtech-agent.onrender.com/')
-            print("Keep-alive ping sent")
-        except:
-            pass
+async def startup():
+    print("AdMax starting up...")
+    import threading, time, urllib.request
+    def keep_alive():
+        while True:
+            time.sleep(840)
+            try:
+                urllib.request.urlopen('https://admax-adtech-agent.onrender.com/')
+                print("Keep-alive ping sent")
+            except:
+                pass
+    threading.Thread(target=keep_alive, daemon=True).start()
 
 @app.on_event("startup")
 async def startup():
