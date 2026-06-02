@@ -5,7 +5,7 @@ router = APIRouter()
 
 @router.get("/news")
 async def get_news():
-    news = get_latest_news(20)
+    news = get_latest_news(50)
     return {"news": news, "count": len(news)}
 
 @router.post("/news/fetch")

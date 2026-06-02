@@ -7,16 +7,9 @@ def get_supabase():
         os.getenv("SUPABASE_KEY")
     )
 
-def get_embedding(text: str) -> list:
-    from groq import Groq
-    # Use Groq to generate a search query, then do keyword search
-    # (Free alternative to OpenAI embeddings)
-    return None
-
 def search_knowledge_base(query: str, limit: int = 3) -> list:
     sb = get_supabase()
     try:
-        # Search by keywords in title and content
         words = query.lower().split()
         adtech_words = [w for w in words if len(w) > 3][:5]
 
@@ -29,7 +22,6 @@ def search_knowledge_base(query: str, limit: int = 3) -> list:
                 .execute()
             results.extend(res.data)
 
-        # Also search news
         news_results = []
         for word in adtech_words[:3]:
             res = sb.table("adtech_news")\
@@ -39,7 +31,6 @@ def search_knowledge_base(query: str, limit: int = 3) -> list:
                 .execute()
             news_results.extend(res.data)
 
-        # Deduplicate
         seen = set()
         unique_docs = []
         for doc in results:
@@ -52,8 +43,8 @@ def search_knowledge_base(query: str, limit: int = 3) -> list:
                     "source": "Knowledge Base"
                 })
 
-        unique_news = []
         seen_news = set()
+        unique_news = []
         for item in news_results:
             if item['id'] not in seen_news:
                 seen_news.add(item['id'])
@@ -81,5 +72,5 @@ def add_to_knowledge_base(title: str, content: str, doc_type: str, tags: list = 
         }).execute()
         return True
     except Exception as e:
-        print(f"Error adding to knowledge base: {e}")
+        print(f"Error: {e}")
         return False

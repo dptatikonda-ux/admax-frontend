@@ -1,54 +1,25 @@
-import os
-import asyncio
 from fastapi import APIRouter
 from pydantic import BaseModel
-from groq import AsyncGroq  # Upgraded to AsyncGroq
+from groq import Groq
 from ddgs import DDGS
+import os
 
 router = APIRouter()
 
-# ---------------------------------------------------------
-# GLOBAL CACHING (Dramatically reduces latency & I/O)
-# ---------------------------------------------------------
-SYSTEM_PROMPT_CACHE = None
-SUPABASE_CLIENT = None
-
-def get_system_prompt() -> str:
-    global SYSTEM_PROMPT_CACHE
-    if not SYSTEM_PROMPT_CACHE:
-        prompt_path = os.path.join(os.path.dirname(__file__), "../prompts/adops_system.txt")
-        try:
-            with open(prompt_path, encoding="utf-8") as f:
-                SYSTEM_PROMPT_CACHE = f.read()
-        except FileNotFoundError:
-            SYSTEM_PROMPT_CACHE = "You are AdMax, a Senior AdOps AI Engineer."
-    return SYSTEM_PROMPT_CACHE
-
-def get_supabase():
-    global SUPABASE_CLIENT
-    if not SUPABASE_CLIENT:
-        from supabase import create_client
-        SUPABASE_CLIENT = create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
-    return SUPABASE_CLIENT
-
-# ---------------------------------------------------------
-# ASYNC WORKER FUNCTIONS
-# ---------------------------------------------------------
-def _sync_search_web(query: str) -> str:
-    """Synchronous web search executed in a separate thread."""
+def search_web(query: str) -> str:
     try:
         with DDGS() as ddgs:
-            results = list(ddgs.text(query, max_results=3)) # Reduced to 3 for speed
+            results = list(ddgs.text(query, max_results=4))
         if not results:
             return ""
-        formatted = [f"Source: {r['href']}\nTitle: {r['title']}\n{r['body']}" for r in results]
+        formatted = []
+        for r in results:
+            formatted.append(f"Source: {r['href']}\nTitle: {r['title']}\n{r['body']}")
         return "\n\n".join(formatted)
-    except Exception as e:
-        print(f"Web Search Error: {e}")
+    except Exception:
         return ""
 
-def _sync_search_knowledge(query: str) -> str:
-    """Synchronous vector search executed in a separate thread."""
+def search_knowledge(query: str) -> str:
     try:
         from services.embed_service import search_knowledge_base
         results = search_knowledge_base(query)
@@ -57,91 +28,106 @@ def _sync_search_knowledge(query: str) -> str:
         formatted = []
         for r in results:
             source_info = f" ({r.get('url', '')})" if r.get('url') else ""
-            formatted.append(f"[{r.get('type', 'DOC').upper()} from {r.get('source', 'DB')}{source_info}]\nTitle: {r.get('title', '')}\n{r.get('content', '')}")
+            formatted.append(
+                f"[{r['type'].upper()} from {r['source']}{source_info}]\n"
+                f"Title: {r['title']}\n{r['content']}"
+            )
         return "\n\n".join(formatted)
-    except Exception as e:
-        print(f"Knowledge Search Error: {e}")
+    except Exception:
         return ""
 
-def _sync_save_chat(session_id: str, role: str, content: str):
-    """Synchronous database insert executed in a separate thread."""
+def save_chat(session_id: str, role: str, content: str):
     try:
-        sb = get_supabase()
+        from supabase import create_client
+        sb = create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
         sb.table("chat_sessions").insert({
             "session_id": session_id,
             "role": role,
             "content": content
         }).execute()
-    except Exception as e:
-        print(f"Failed to save chat: {e}")
+    except Exception:
+        pass
 
-# ---------------------------------------------------------
-# SMART ROUTING LOGIC
-# ---------------------------------------------------------
 def needs_search(message: str) -> bool:
-    """Only triggers slow web searches for explicitly time-sensitive or news-related queries."""
-    time_sensitive_keywords = [
-        "latest", "current", "update", "release", "new",
-        "2025", "2026", "today", "recent", "announced",
-        "launched", "deprecated", "sunsetting", "news", 
-        "trend", "outage", "down", "bug"
+    adtech_topics = [
+        "version", "latest", "current", "update", "release", "new",
+        "2025", "2026", "today", "recent", "changed", "announced",
+        "launched", "deprecated", "sunsetting",
+        "prebid", "gam", "google ad manager", "google ads",
+        "amazon", "magnite", "pubmatic", "index exchange",
+        "xandr", "criteo", "trade desk", "openx",
+        "chrome", "chromium", "privacy sandbox",
+        "iab", "openrtb", "tcf", "gpp",
+        "cpm", "rpm", "floor price", "bid", "auction",
+        "cookie", "third party", "first party", "identity",
+        "uid2", "id5", "liveramp", "unified id",
+        "core web vitals", "ads.txt", "sellers.json",
+        "news", "trend", "industry", "market", "report",
+        "benchmark", "average cpm", "fill rate",
+        "header bidding", "waterfall", "wrapper",
+        "viewability", "invalid traffic", "brand safety"
     ]
-    msg_lower = message.lower()
-    return any(k in msg_lower for k in time_sensitive_keywords)
+    return any(k in message.lower() for k in adtech_topics)
 
 class ChatRequest(BaseModel):
     message: str
     session_id: str = "default"
     history: list = []
 
-# ---------------------------------------------------------
-# MAIN ENDPOINT
-# ---------------------------------------------------------
 @router.post("/chat")
 async def chat(req: ChatRequest):
-    # Use AsyncGroq so the API doesn't block the event loop
-    client = AsyncGroq(api_key=os.getenv("GROQ_API_KEY"))
-    
-    # 1. Fire off Knowledge Base search (Non-blocking)
-    kb_task = asyncio.to_thread(_sync_search_knowledge, req.message)
-    
-    # 2. Fire off Web Search only if needed (Non-blocking)
-    web_task = None
+    client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+
+    prompt_path = os.path.join(
+        os.path.dirname(__file__),
+        "../prompts/adops_system.txt"
+    )
+    system_prompt = open(prompt_path, encoding="utf-8").read()
+
+    kb_context = search_knowledge(req.message)
+    web_context = ""
     if needs_search(req.message):
-        web_task = asyncio.to_thread(_sync_search_web, req.message + " AdTech 2026")
+        web_context = search_web(req.message + " AdTech 2026")
 
-    # Await retrieval tasks
-    kb_context = await kb_task
-    web_context = await web_task if web_task else ""
-
-    # 3. Construct the Context Block
     extra_context = ""
     if kb_context:
-        extra_context += f"\n\n═══════════════════════════════\nKNOWLEDGE BASE RESULTS (Verified Internal Data):\n{kb_context}\n═══════════════════════════════"
-    if web_context:
-        extra_context += f"\n\n═══════════════════════════════\nLIVE WEB SEARCH RESULTS (Current 2026 Data):\n{web_context}\n═══════════════════════════════"
-    
-    if extra_context:
-        extra_context += "\n\nIMPORTANT: Use the above sources to answer. Always cite your source as [Source: name/URL]."
+        extra_context += f"""
 
-    # 4. Build Message Array
-    full_system = get_system_prompt() + extra_context
+═══════════════════════════════
+KNOWLEDGE BASE RESULTS (verified AdTech data):
+{kb_context}
+═══════════════════════════════"""
+
+    if web_context:
+        extra_context += f"""
+
+═══════════════════════════════
+LIVE WEB SEARCH RESULTS (current 2026 data):
+{web_context}
+═══════════════════════════════"""
+
+    if extra_context:
+        extra_context += """
+
+IMPORTANT: Use the above sources. Always cite your source.
+Format citations as: [Source: name, URL]
+"""
+
+    full_system = system_prompt + extra_context
     messages = [{"role": "system", "content": full_system}]
     messages += req.history
     messages.append({"role": "user", "content": req.message})
 
-    # 5. Call Groq asynchronously
-    response = await client.chat.completions.create(
+    response = client.chat.completions.create(
         model="llama-3.3-70b-versatile",
         messages=messages,
         max_tokens=2000,
         temperature=0.3
     )
-    reply = response.choices[0].message.content
 
-    # 6. Save to database in the background without making the user wait
-    asyncio.create_task(asyncio.to_thread(_sync_save_chat, req.session_id, "user", req.message))
-    asyncio.create_task(asyncio.to_thread(_sync_save_chat, req.session_id, "assistant", reply))
+    reply = response.choices[0].message.content
+    save_chat(req.session_id, "user", req.message)
+    save_chat(req.session_id, "assistant", reply)
 
     return {
         "reply": reply,

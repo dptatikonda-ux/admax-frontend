@@ -13,7 +13,6 @@ def get_supabase():
 @router.get("/history/sessions")
 async def get_sessions():
     sb = get_supabase()
-    # Get unique sessions with their first message and time
     result = sb.table("chat_sessions")\
         .select("session_id, role, content, created_at")\
         .eq("role", "user")\
@@ -21,7 +20,6 @@ async def get_sessions():
         .limit(100)\
         .execute()
 
-    # Group by session
     sessions = {}
     for row in result.data:
         sid = row["session_id"]
