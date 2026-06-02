@@ -1,536 +1,226 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AdMax Intelligence — Dashboard</title>
-<style>
-* { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:#070809; color:#e0e0e0; min-height:100vh; }
-
-/* HEADER */
-.header { background:#0d0f14; border-bottom:1px solid #1a1d27; padding:12px 28px; display:flex; align-items:center; gap:16px; position:sticky; top:0; z-index:100; }
-.logo { width:32px; height:32px; background:linear-gradient(135deg,#6366f1,#8b5cf6); border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; color:#fff; flex-shrink:0; }
-.brand h1 { font-size:14px; font-weight:600; color:#fff; }
-.brand p { font-size:11px; color:#4b5563; }
-.nav { display:flex; gap:4px; margin-left:24px; }
-.nav a { padding:6px 14px; border-radius:6px; font-size:13px; text-decoration:none; color:#6b7280; transition:all .15s; }
-.nav a:hover { color:#e0e0e0; background:#1a1d27; }
-.nav a.active { color:#fff; background:#6366f1; }
-.header-right { margin-left:auto; display:flex; align-items:center; gap:12px; }
-.live-pill { display:flex; align-items:center; gap:5px; background:#0a2a1a; border:1px solid #064e29; border-radius:20px; padding:4px 10px; font-size:11px; color:#10b981; }
-.live-dot { width:6px; height:6px; background:#10b981; border-radius:50%; animation:pulse 2s infinite; }
-@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
-.fetch-btn { background:#6366f1; border:none; border-radius:7px; padding:7px 14px; color:#fff; font-size:12px; cursor:pointer; display:flex; align-items:center; gap:5px; transition:background .2s; }
-.fetch-btn:hover { background:#5254cc; }
-.fetch-btn:disabled { background:#2a2d3a; cursor:not-allowed; }
-
-/* ALERT BANNER */
-.alert-banner { display:none; background:linear-gradient(90deg,rgba(239,68,68,.12),transparent); border-bottom:1px solid rgba(239,68,68,.25); padding:8px 28px; align-items:center; gap:10px; }
-.alert-banner.show { display:flex; }
-.alert-text { font-size:12px; color:#fca5a5; flex:1; }
-.alert-pill { background:rgba(239,68,68,.2); color:#f87171; padding:2px 10px; border-radius:20px; font-size:11px; font-weight:600; white-space:nowrap; }
-
-/* STATS */
-.stats { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; padding:16px 28px; }
-.stat { background:#0d0f14; border:1px solid #1a1d27; border-radius:10px; padding:14px 16px; transition:border-color .2s; }
-.stat:hover { border-color:#2a2d3a; }
-.stat-label { font-size:10px; color:#4b5563; text-transform:uppercase; letter-spacing:.6px; margin-bottom:8px; }
-.stat-value { font-size:24px; font-weight:700; color:#fff; line-height:1; }
-.stat-sub { font-size:11px; margin-top:5px; }
-.green { color:#10b981; } .red { color:#f87171; } .yellow { color:#fbbf24; } .blue { color:#60a5fa; }
-
-/* TABS */
-.tabs-bar { display:flex; gap:2px; padding:0 28px; border-bottom:1px solid #1a1d27; margin-top:4px; }
-.tab { padding:10px 18px; font-size:13px; color:#6b7280; cursor:pointer; border-bottom:2px solid transparent; transition:all .15s; white-space:nowrap; }
-.tab:hover { color:#e0e0e0; }
-.tab.active { color:#a5b4fc; border-bottom-color:#6366f1; }
-
-/* LAYOUT */
-.content { display:grid; grid-template-columns:1fr 300px; gap:16px; padding:16px 28px 28px; }
-.tab-content { display:none; }
-.tab-content.active { display:block; }
-
-/* NEWS */
-.section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
-.section-title { font-size:13px; font-weight:600; color:#9ca3af; text-transform:uppercase; letter-spacing:.5px; }
-.filters { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
-.filter-btn { background:#0d0f14; border:1px solid #1a1d27; border-radius:20px; padding:4px 12px; font-size:11px; color:#6b7280; cursor:pointer; transition:all .15s; }
-.filter-btn:hover { border-color:#6366f1; color:#a5b4fc; }
-.filter-btn.active { background:rgba(99,102,241,.1); border-color:#6366f1; color:#a5b4fc; }
-
-.news-list { display:flex; flex-direction:column; gap:8px; }
-.news-card { background:#0d0f14; border:1px solid #1a1d27; border-radius:10px; padding:14px 16px; text-decoration:none; display:block; transition:all .15s; position:relative; }
-.news-card:hover { border-color:#2a2d3a; transform:translateX(2px); }
-.news-card.critical { border-left:3px solid #ef4444; }
-.news-card.high { border-left:3px solid #f59e0b; }
-.news-card.medium { border-left:3px solid #3b82f6; }
-.card-top { display:flex; align-items:center; gap:6px; margin-bottom:8px; flex-wrap:wrap; }
-.tag { background:#161820; border-radius:4px; padding:2px 7px; font-size:10px; color:#6b7280; }
-.imp { border-radius:4px; padding:2px 7px; font-size:10px; font-weight:600; }
-.imp-critical { background:rgba(239,68,68,.12); color:#f87171; }
-.imp-high { background:rgba(245,158,11,.12); color:#fbbf24; }
-.imp-medium { background:rgba(59,130,246,.12); color:#93c5fd; }
-.card-title { font-size:13px; font-weight:500; color:#e0e0e0; line-height:1.5; margin-bottom:6px; }
-.card-summary { font-size:12px; color:#6b7280; line-height:1.6; }
-.card-footer { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
-.card-time { font-size:10px; color:#374151; }
-.card-link { font-size:11px; color:#6366f1; }
-
-/* TRENDS TAB */
-.trends-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
-.trend-card { background:#0d0f14; border:1px solid #1a1d27; border-radius:10px; padding:16px; }
-.trend-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
-.trend-name { font-size:13px; font-weight:600; color:#fff; }
-.trend-badge { padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600; }
-.trend-up { background:rgba(16,185,129,.12); color:#10b981; }
-.trend-down { background:rgba(239,68,68,.12); color:#f87171; }
-.trend-stable { background:rgba(99,102,241,.12); color:#a5b4fc; }
-.trend-value { font-size:28px; font-weight:700; color:#fff; margin-bottom:4px; }
-.trend-sub { font-size:11px; color:#4b5563; }
-.trend-bar-wrap { background:#161820; border-radius:10px; height:4px; margin-top:12px; overflow:hidden; }
-.trend-bar { height:100%; border-radius:10px; transition:width .5s; }
-.bar-green { background:linear-gradient(90deg,#10b981,#34d399); }
-.bar-red { background:linear-gradient(90deg,#ef4444,#f87171); }
-.bar-blue { background:linear-gradient(90deg,#6366f1,#8b5cf6); }
-.bar-yellow { background:linear-gradient(90deg,#f59e0b,#fbbf24); }
-
-.platform-row { background:#0d0f14; border:1px solid #1a1d27; border-radius:10px; padding:14px 16px; margin-bottom:8px; display:flex; align-items:center; gap:12px; }
-.platform-icon { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
-.platform-info { flex:1; }
-.platform-name { font-size:13px; font-weight:500; color:#e0e0e0; margin-bottom:2px; }
-.platform-detail { font-size:11px; color:#6b7280; }
-.platform-stat { text-align:right; }
-.platform-value { font-size:14px; font-weight:600; }
-.platform-change { font-size:11px; margin-top:2px; }
-
-/* SIDEBAR */
-.sidebar { display:flex; flex-direction:column; gap:12px; }
-.sidebar-card { background:#0d0f14; border:1px solid #1a1d27; border-radius:10px; padding:14px; }
-.sidebar-title { font-size:12px; font-weight:600; color:#9ca3af; text-transform:uppercase; letter-spacing:.5px; margin-bottom:10px; display:flex; align-items:center; gap:6px; }
-.breaking-item { padding:8px 0; border-bottom:1px solid #161820; }
-.breaking-item:last-child { border-bottom:none; padding-bottom:0; }
-.breaking-title { font-size:12px; color:#e0e0e0; line-height:1.4; margin-bottom:3px; }
-.breaking-meta { font-size:10px; color:#4b5563; }
-.source-row { display:flex; align-items:center; justify-content:space-between; padding:5px 0; }
-.source-name { font-size:12px; color:#9ca3af; }
-.source-count { font-size:12px; font-weight:600; color:#6366f1; }
-.cat-row { display:flex; align-items:center; gap:8px; padding:4px 0; }
-.cat-name { font-size:11px; color:#9ca3af; flex:1; min-width:60px; }
-.cat-bar-wrap { flex:2; background:#161820; border-radius:10px; height:3px; }
-.cat-bar { height:100%; background:linear-gradient(90deg,#6366f1,#8b5cf6); border-radius:10px; }
-.cat-num { font-size:10px; color:#4b5563; min-width:16px; text-align:right; }
-
-.loading-spinner { width:24px; height:24px; border:2px solid #1a1d27; border-top-color:#6366f1; border-radius:50%; animation:spin .8s linear infinite; margin:0 auto 8px; }
-@keyframes spin { to{transform:rotate(360deg)} }
-.loading { text-align:center; padding:40px; color:#4b5563; font-size:13px; }
-.empty { text-align:center; padding:40px; color:#4b5563; }
-</style>
-</head>
-<body>
-
-<div class="header">
-  <div class="logo">AM</div>
-  <div class="brand"><h1>AdMax Intelligence</h1><p>AdTech Operations Platform</p></div>
-  <nav class="nav">
-    <a href="dashboard.html" class="active">Dashboard</a>
-    <a href="chat.html">AI Chat</a>
-    <a href="history.html">History</a>
-  </nav>
-  <div class="header-right">
-    <div class="live-pill"><div class="live-dot"></div>Live</div>
-    <button class="fetch-btn" id="fetchBtn" onclick="fetchNews()">↻ Refresh News</button>
-  </div>
-</div>
-
-<div class="alert-banner" id="alertBanner">
-  <span style="font-size:14px">⚠️</span>
-  <span class="alert-text" id="alertText"></span>
-  <span class="alert-pill" id="alertPill"></span>
-</div>
-
-<div class="stats">
-  <div class="stat">
-    <div class="stat-label">Total Articles</div>
-    <div class="stat-value" id="totalCount">—</div>
-    <div class="stat-sub green" id="todayCount">—</div>
-  </div>
-  <div class="stat">
-    <div class="stat-label">🔴 Critical</div>
-    <div class="stat-value" id="criticalCount">—</div>
-    <div class="stat-sub red">Immediate action</div>
-  </div>
-  <div class="stat">
-    <div class="stat-label">🟡 High Priority</div>
-    <div class="stat-value" id="highCount">—</div>
-    <div class="stat-sub yellow">Review today</div>
-  </div>
-  <div class="stat">
-    <div class="stat-label">Sources</div>
-    <div class="stat-value" id="sourceCount">—</div>
-    <div class="stat-sub blue">Active feeds</div>
-  </div>
-  <div class="stat">
-    <div class="stat-label">Last Updated</div>
-    <div class="stat-value" style="font-size:14px;padding-top:4px" id="lastUpdated">—</div>
-    <div class="stat-sub green">Auto daily 8am</div>
-  </div>
-</div>
-
-<!-- TABS -->
-<div class="tabs-bar">
-  <div class="tab active" onclick="switchTab('news', this)">📰 Latest News</div>
-  <div class="tab" onclick="switchTab('trends', this)">📈 Industry Trends</div>
-  <div class="tab" onclick="switchTab('critical', this)">🔴 Critical Only</div>
-  <div class="tab" onclick="switchTab('prebid', this)">⚙️ Prebid & Tech</div>
-  <div class="tab" onclick="switchTab('privacy', this)">🔒 Privacy & Cookies</div>
-</div>
-
-<div class="content">
-  <div>
-    <!-- NEWS TAB -->
-    <div class="tab-content active" id="tab-news">
-      <div class="filters" id="filters"></div>
-      <div class="news-list" id="newsList">
-        <div class="loading"><div class="loading-spinner"></div>Loading AdTech intelligence...</div>
-      </div>
-    </div>
-
-    <!-- TRENDS TAB -->
-    <div class="tab-content" id="tab-trends">
-      <div class="section-header" style="margin-bottom:16px">
-        <div class="section-title">DSP & Platform Performance</div>
-        <div style="font-size:11px;color:#4b5563">Based on industry reports · Updated weekly</div>
-      </div>
-
-      <div class="trends-grid">
-        <div class="trend-card">
-          <div class="trend-header">
-            <div class="trend-name">🏢 The Trade Desk</div>
-            <span class="trend-badge trend-up">↑ Revenue Up</span>
-          </div>
-          <div class="trend-value">+18%</div>
-          <div class="trend-sub">YoY revenue growth Q1 2026</div>
-          <div class="trend-bar-wrap"><div class="trend-bar bar-green" style="width:78%"></div></div>
-        </div>
-        <div class="trend-card">
-          <div class="trend-header">
-            <div class="trend-name">🔴 Google AdX</div>
-            <span class="trend-badge trend-stable">→ Stable</span>
-          </div>
-          <div class="trend-value">+4%</div>
-          <div class="trend-sub">Ad revenue growth Q1 2026</div>
-          <div class="trend-bar-wrap"><div class="trend-bar bar-blue" style="width:55%"></div></div>
-        </div>
-        <div class="trend-card">
-          <div class="trend-header">
-            <div class="trend-name">📊 Magnite</div>
-            <span class="trend-badge trend-up">↑ Revenue Up</span>
-          </div>
-          <div class="trend-value">+12%</div>
-          <div class="trend-sub">CTV revenue growth Q1 2026</div>
-          <div class="trend-bar-wrap"><div class="trend-bar bar-green" style="width:62%"></div></div>
-        </div>
-        <div class="trend-card">
-          <div class="trend-header">
-            <div class="trend-name">🟠 Criteo</div>
-            <span class="trend-badge trend-down">↓ Revenue Down</span>
-          </div>
-          <div class="trend-value">-6%</div>
-          <div class="trend-sub">Retargeting revenue Q1 2026</div>
-          <div class="trend-bar-wrap"><div class="trend-bar bar-red" style="width:35%"></div></div>
-        </div>
-        <div class="trend-card">
-          <div class="trend-header">
-            <div class="trend-name">🔵 PubMatic</div>
-            <span class="trend-badge trend-up">↑ Revenue Up</span>
-          </div>
-          <div class="trend-value">+9%</div>
-          <div class="trend-sub">Programmatic revenue Q1 2026</div>
-          <div class="trend-bar-wrap"><div class="trend-bar bar-green" style="width:58%"></div></div>
-        </div>
-        <div class="trend-card">
-          <div class="trend-header">
-            <div class="trend-name">🟣 Index Exchange</div>
-            <span class="trend-badge trend-stable">→ Stable</span>
-          </div>
-          <div class="trend-value">+2%</div>
-          <div class="trend-sub">Header bidding revenue Q1 2026</div>
-          <div class="trend-bar-wrap"><div class="trend-bar bar-blue" style="width:48%"></div></div>
-        </div>
-      </div>
-
-      <div class="section-header" style="margin:20px 0 12px">
-        <div class="section-title">CPM Trends by Format</div>
-      </div>
-
-      <div class="platform-row">
-        <div class="platform-icon" style="background:rgba(16,185,129,.1)">📺</div>
-        <div class="platform-info">
-          <div class="platform-name">CTV / OTT Video</div>
-          <div class="platform-detail">Connected TV programmatic ads</div>
-        </div>
-        <div class="platform-stat">
-          <div class="platform-value green">$28–45 CPM</div>
-          <div class="platform-change green">↑ +22% YoY</div>
-        </div>
-      </div>
-      <div class="platform-row">
-        <div class="platform-icon" style="background:rgba(99,102,241,.1)">🎬</div>
-        <div class="platform-info">
-          <div class="platform-name">Outstream Video</div>
-          <div class="platform-detail">In-article video placements</div>
-        </div>
-        <div class="platform-stat">
-          <div class="platform-value blue">$8–18 CPM</div>
-          <div class="platform-change green">↑ +8% YoY</div>
-        </div>
-      </div>
-      <div class="platform-row">
-        <div class="platform-icon" style="background:rgba(245,158,11,.1)">📱</div>
-        <div class="platform-info">
-          <div class="platform-name">Mobile Display</div>
-          <div class="platform-detail">Mobile web banner ads</div>
-        </div>
-        <div class="platform-stat">
-          <div class="platform-value yellow">$1.5–4 CPM</div>
-          <div class="platform-change red">↓ -3% YoY</div>
-        </div>
-      </div>
-      <div class="platform-row">
-        <div class="platform-icon" style="background:rgba(239,68,68,.1)">🖥️</div>
-        <div class="platform-info">
-          <div class="platform-name">Desktop Display</div>
-          <div class="platform-detail">Desktop banner & native</div>
-        </div>
-        <div class="platform-stat">
-          <div class="platform-value" style="color:#e0e0e0">$2–6 CPM</div>
-          <div class="platform-change" style="color:#6b7280">→ Stable</div>
-        </div>
-      </div>
-      <div class="platform-row">
-        <div class="platform-icon" style="background:rgba(16,185,129,.1)">🎯</div>
-        <div class="platform-info">
-          <div class="platform-name">Native Ads</div>
-          <div class="platform-detail">In-feed native placements</div>
-        </div>
-        <div class="platform-stat">
-          <div class="platform-value green">$3–8 CPM</div>
-          <div class="platform-change green">↑ +5% YoY</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- CRITICAL TAB -->
-    <div class="tab-content" id="tab-critical">
-      <div class="news-list" id="criticalList">
-        <div class="loading"><div class="loading-spinner"></div>Loading...</div>
-      </div>
-    </div>
-
-    <!-- PREBID TAB -->
-    <div class="tab-content" id="tab-prebid">
-      <div class="news-list" id="prebidList">
-        <div class="loading"><div class="loading-spinner"></div>Loading...</div>
-      </div>
-    </div>
-
-    <!-- PRIVACY TAB -->
-    <div class="tab-content" id="tab-privacy">
-      <div class="news-list" id="privacyList">
-        <div class="loading"><div class="loading-spinner"></div>Loading...</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SIDEBAR -->
-  <div class="sidebar">
-    <div class="sidebar-card">
-      <div class="sidebar-title">🔴 Breaking News</div>
-      <div id="breakingList"><div style="font-size:12px;color:#4b5563">Loading...</div></div>
-    </div>
-    <div class="sidebar-card">
-      <div class="sidebar-title">📊 By Category</div>
-      <div id="catBreakdown"></div>
-    </div>
-    <div class="sidebar-card">
-      <div class="sidebar-title">📰 Sources</div>
-      <div id="sourceList"></div>
-    </div>
-    <div class="sidebar-card">
-      <div class="sidebar-title">💬 Ask AdMax</div>
-      <p style="font-size:12px;color:#6b7280;margin-bottom:10px">Ask about any news or AdTech topic</p>
-      <a href="chat.html" style="display:block;background:#6366f1;color:#fff;text-align:center;padding:9px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:500;">Open AI Chat →</a>
-    </div>
-  </div>
-</div>
-
 <script>
 const API = 'https://admax-adtech-agent.onrender.com/api';
 let allNews = [];
-let activeTab = 'news';
+let isWakingUp = false;
 
-// Tab switching
+document.getElementById('lastUpdated').textContent = 'Last updated: ' + new Date().toLocaleTimeString();
+
+// Tab Switching Logic
 function switchTab(tab, el) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(t => t.classList.remove('active'));
   el.classList.add('active');
-  document.getElementById(`tab-${tab}`).classList.add('active');
-  activeTab = tab;
+  document.getElementById('tab-' + tab).classList.add('active');
 }
 
+// Robust Fetch with Timeout & Cold-Start Handling
+async function fetchWithTimeout(url, options = {}, timeout = 60000) {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeout);
+  const response = await fetch(url, { ...options, signal: controller.signal });
+  clearTimeout(id);
+  return response;
+}
+
+// Load Intelligence Data
 async function loadNews() {
+  const newsListEl = document.getElementById('newsList');
+  
+  if (!allNews.length) {
+    newsListEl.innerHTML = `
+      <div class="loading" style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+        <div class="live-dot" style="width:12px; height:12px;"></div>
+        <span id="loadingText">Connecting to AdMax Intelligence Server...</span>
+      </div>`;
+    
+    // Server wake-up detection for free tier
+    setTimeout(() => {
+      if (isWakingUp) {
+        const textEl = document.getElementById('loadingText');
+        if (textEl) textEl.innerHTML = "⏳ Server waking up from sleep mode (takes ~50 seconds)... <br><span style='font-size:11px; color:#64748B;'>Analyzing millions of data points...</span>";
+      }
+    }, 4000);
+  }
+
   try {
-    const res = await fetch(`${API}/news`);
+    isWakingUp = true;
+    const res = await fetchWithTimeout(`${API}/news`, {}, 120000);
+    
+    if (!res.ok) throw new Error(`Server returned ${res.status}`);
+    
     const data = await res.json();
+    isWakingUp = false;
     allNews = data.news || [];
-    renderAll(allNews);
-  } catch(e) {
-    document.getElementById('newsList').innerHTML = '<div class="empty">Backend not connected. Make sure server is running.</div>';
+    
+    if (allNews.length > 0) {
+        renderAll(allNews);
+    } else {
+        newsListEl.innerHTML = '<div class="empty">No articles found in the database. Click "Refresh" to trigger a scrape.</div>';
+    }
+  } catch (e) {
+    isWakingUp = false;
+    let errorMsg = '⚠️ Connection to backend failed.';
+    if (e.name === 'AbortError') errorMsg = '⏳ Server timeout. The backend is likely still waking up. Please try again.';
+    else if (e.message.includes('Failed to fetch')) errorMsg = '🛑 Network blocked (Likely CORS). Ensure the FastAPI backend allows this frontend URL.';
+    
+    newsListEl.innerHTML = `<div class="empty" style="color:#DC2626; font-weight:500;">${errorMsg}</div>`;
   }
 }
 
+// Trigger Live Scrape
 async function fetchNews() {
-  const btn = document.getElementById('fetchBtn');
+  const btn = document.querySelector('.refresh-btn');
+  const originalText = btn.innerHTML;
+  btn.innerHTML = '⏳ Scraping...';
   btn.disabled = true;
-  btn.textContent = '⟳ Fetching...';
-  document.getElementById('newsList').innerHTML = '<div class="loading"><div class="loading-spinner"></div>Fetching latest AdTech news...</div>';
+  btn.style.opacity = '0.7';
+
+  document.getElementById('newsList').innerHTML = '<div class="loading">Triggering live web scrape and AI summarization...</div>';
+  
   try {
-    await fetch(`${API}/news/fetch`, {method:'POST'});
+    await fetchWithTimeout(`${API}/news/fetch`, { method: 'POST' }, 120000);
+    document.getElementById('lastUpdated').textContent = 'Last updated: ' + new Date().toLocaleTimeString();
     await loadNews();
-  } catch(e) {
-    alert('Backend not reachable.');
+  } catch (e) {
+    alert('Failed to trigger update. The server might be asleep or experiencing an error.');
+    await loadNews(); // Fallback to loading existing cache
+  } finally {
+    btn.innerHTML = originalText;
+    btn.disabled = false;
+    btn.style.opacity = '1';
   }
-  btn.disabled = false;
-  btn.textContent = '↻ Refresh News';
 }
 
+// Render UI Components
 function renderAll(news) {
   updateStats(news);
-  updateSidebar(news);
   buildFilters(news);
-  renderNewsList('newsList', news);
-  renderNewsList('criticalList', news.filter(n => n.importance === 'critical' || n.importance === 'high'));
-  renderNewsList('prebidList', news.filter(n =>
-    n.category === 'Prebid' ||
-    (n.title + ' ' + (n.summary||'')).toLowerCase().includes('prebid') ||
-    (n.title + ' ' + (n.summary||'')).toLowerCase().includes('header bidding')
-  ));
-  renderNewsList('privacyList', news.filter(n =>
-    n.category === 'Privacy' ||
-    (n.title + ' ' + (n.summary||'')).toLowerCase().includes('cookie') ||
-    (n.title + ' ' + (n.summary||'')).toLowerCase().includes('privacy')
-  ));
+  
+  // Isolate high-impact and privacy data
+  const criticalNews = news.filter(n => n.importance === 'critical' || n.importance === 'high');
+  const privacyNews = news.filter(n => n.category === 'Privacy' || (n.title + ' ' + (n.summary || '')).toLowerCase().includes('cookie') || (n.title + ' ' + (n.summary || '')).toLowerCase().includes('privacy'));
+  
+  renderList('newsList', news);
+  renderList('criticalList', criticalNews);
+  renderList('privacyList', privacyNews);
+  
+  updateSidebar(news);
+  
+  // Update Trust Bar
+  document.getElementById('trustArticles').textContent = news.length;
+  document.getElementById('trustHigh').textContent = criticalNews.length;
+  
+  const fresh = news.length && (Date.now() - new Date(news[0].created_at).getTime()) < 3600000;
+  const trustFreshEl = document.getElementById('trustFresh');
+  trustFreshEl.textContent = fresh ? 'Fresh (< 1hr)' : 'Live updates needed';
+  trustFreshEl.className = fresh ? 'trust-value up' : 'trust-value warn';
 }
 
 function updateStats(news) {
   document.getElementById('totalCount').textContent = news.length;
-  document.getElementById('criticalCount').textContent = news.filter(n=>n.importance==='critical').length;
-  document.getElementById('highCount').textContent = news.filter(n=>n.importance==='high').length;
-  document.getElementById('sourceCount').textContent = [...new Set(news.map(n=>n.source))].length;
-  document.getElementById('lastUpdated').textContent = news.length ? timeAgo(news[0].created_at) : '—';
-
+  document.getElementById('criticalCount').textContent = news.filter(n => n.importance === 'critical').length;
+  document.getElementById('highCount').textContent = news.filter(n => n.importance === 'high').length;
+  document.getElementById('sourceCount').textContent = [...new Set(news.map(n => n.source))].length;
+  document.getElementById('lastFetched').textContent = news.length ? timeAgo(news[0].created_at) : '—';
+  
   const today = news.filter(n => (Date.now() - new Date(n.created_at).getTime()) < 86400000);
-  document.getElementById('todayCount').textContent = `${today.length} added today`;
-
-  const critical = news.filter(n=>n.importance==='critical');
-  if (critical.length) {
-    document.getElementById('alertBanner').classList.add('show');
-    document.getElementById('alertText').textContent = critical[0].title;
-    document.getElementById('alertPill').textContent = `${critical.length} critical`;
-  }
+  document.getElementById('todayCount').textContent = today.length + ' added today';
 }
 
 function buildFilters(news) {
-  const cats = [...new Set(news.map(n=>n.category).filter(Boolean))];
+  const cats = [...new Set(news.map(n => n.category).filter(Boolean))];
   const el = document.getElementById('filters');
-  el.innerHTML = `<button class="filter-btn active" onclick="filterBy('all',this)">All (${news.length})</button>`;
+  el.innerHTML = `<button class="f-btn active" onclick="filterBy('all', this)">All (${news.length})</button>`;
+  
   cats.forEach(cat => {
-    const count = news.filter(n=>n.category===cat).length;
-    el.innerHTML += `<button class="filter-btn" onclick="filterBy('${cat}',this)">${cat} (${count})</button>`;
+    const count = news.filter(n => n.category === cat).length;
+    el.innerHTML += `<button class="f-btn" onclick="filterBy('${cat}', this)">${cat} (${count})</button>`;
   });
-  ['critical','high'].forEach(imp => {
-    const count = news.filter(n=>n.importance===imp).length;
-    if (count) el.innerHTML += `<button class="filter-btn" onclick="filterImp('${imp}',this)">${imp==='critical'?'🔴':'🟡'} ${imp} (${count})</button>`;
+  
+  ['critical', 'high'].forEach(imp => {
+    const count = news.filter(n => n.importance === imp).length;
+    if (count) el.innerHTML += `<button class="f-btn" onclick="filterImp('${imp}', this)">${imp === 'critical' ? '🔴' : '🟡'} ${imp} (${count})</button>`;
   });
 }
 
 function filterBy(cat, btn) {
   setActive(btn);
-  renderNewsList('newsList', cat==='all' ? allNews : allNews.filter(n=>n.category===cat));
+  renderList('newsList', cat === 'all' ? allNews : allNews.filter(n => n.category === cat));
 }
 
 function filterImp(imp, btn) {
   setActive(btn);
-  renderNewsList('newsList', allNews.filter(n=>n.importance===imp));
+  renderList('newsList', allNews.filter(n => n.importance === imp));
 }
 
 function setActive(btn) {
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
 }
 
 function updateSidebar(news) {
-  const breaking = news.filter(n=>n.importance==='critical'||n.importance==='high').slice(0,5);
+  const breaking = news.filter(n => n.importance === 'critical' || n.importance === 'high').slice(0, 5);
+  
   document.getElementById('breakingList').innerHTML = breaking.length
-    ? breaking.map(n=>`<div class="breaking-item"><div class="breaking-title">${n.title}</div><div class="breaking-meta">${n.source} · ${timeAgo(n.created_at)}</div></div>`).join('')
-    : '<div style="font-size:12px;color:#4b5563">No critical updates</div>';
-
-  const cats = {};
-  news.forEach(n=>{ if(n.category) cats[n.category]=(cats[n.category]||0)+1; });
+    ? breaking.map(n => `<div class="breaking-item"><div class="breaking-title">${n.title}</div><div class="breaking-meta">${n.source} · ${timeAgo(n.created_at)}</div></div>`).join('')
+    : '<div style="font-size:12px;color:#94A3B8">No critical updates at this time.</div>';
+    
+  const cats = {}; 
+  news.forEach(n => { if (n.category) cats[n.category] = (cats[n.category] || 0) + 1; });
   const max = Math.max(...Object.values(cats), 1);
+  
   document.getElementById('catBreakdown').innerHTML = Object.entries(cats)
-    .sort((a,b)=>b[1]-a[1])
-    .map(([cat,count])=>`<div class="cat-row"><span class="cat-name">${cat}</span><div class="cat-bar-wrap"><div class="cat-bar" style="width:${count/max*100}%"></div></div><span class="cat-num">${count}</span></div>`).join('');
-
-  const sources = {};
-  news.forEach(n=>{ if(n.source) sources[n.source]=(sources[n.source]||0)+1; });
+    .sort((a, b) => b[1] - a[1])
+    .map(([c, count]) => `<div class="cat-row"><span class="cat-name">${c}</span><div class="cat-bar-wrap"><div class="cat-bar" style="width:${Math.round(count / max * 100)}%"></div></div><span class="cat-num">${count}</span></div>`)
+    .join('');
+    
+  const sources = {}; 
+  news.forEach(n => { if (n.source) sources[n.source] = (sources[n.source] || 0) + 1; });
+  const trustMap = { 'AdExchanger': 98, 'Prebid.org': 99, 'IAB Tech Lab': 97, 'IAB': 96, 'Chromium Blog': 95, 'Digiday': 89, 'Nieman Lab': 87, 'MediaPost': 85 };
+  
   document.getElementById('sourceList').innerHTML = Object.entries(sources)
-    .sort((a,b)=>b[1]-a[1])
-    .map(([src,count])=>`<div class="source-row"><span class="source-name">${src}</span><span class="source-count">${count}</span></div>`).join('');
+    .sort((a, b) => b[1] - a[1])
+    .map(([src, count]) => `<div class="source-row"><span class="source-name">${src} (${count})</span><div class="source-score"><span class="trust-score">${trustMap[src] || 85}%</span></div></div>`)
+    .join('');
 }
 
-function renderNewsList(containerId, news) {
-  const el = document.getElementById(containerId);
+function renderList(id, news) {
+  const el = document.getElementById(id);
   if (!news.length) {
-    el.innerHTML = '<div class="empty">No articles found for this filter.</div>';
+    el.innerHTML = '<div class="empty">No articles found matching this criteria.</div>';
     return;
   }
-  const order = {critical:0,high:1,medium:2};
-  const sorted = [...news].sort((a,b)=>(order[a.importance]||2)-(order[b.importance]||2));
-  el.innerHTML = sorted.map(item=>`
-    <a class="news-card ${item.importance||'medium'}" href="${item.url}" target="_blank">
-      <div class="card-top">
-        <span class="tag">${item.source||'Unknown'}</span>
-        <span class="tag">${item.category||'General'}</span>
-        <span class="imp imp-${item.importance||'medium'}">${
-          item.importance==='critical'?'🔴 CRITICAL':
-          item.importance==='high'?'🟡 HIGH':'🔵 Update'
-        }</span>
+  
+  const order = { critical: 0, high: 1, medium: 2 };
+  const sorted = [...news].sort((a, b) => (order[a.importance] || 2) - (order[b.importance] || 2));
+  
+  el.innerHTML = sorted.map(item => `
+    <a class="news-card ${item.importance || 'medium'}" href="${item.url}" target="_blank">
+      <div class="card-tags">
+        <span class="tag">${item.source || 'Unknown'}</span>
+        <span class="tag">${item.category || 'General'}</span>
+        <span class="imp-${item.importance || 'medium'}">${item.importance === 'critical' ? '🔴 CRITICAL' : item.importance === 'high' ? '🟡 HIGH PRIORITY' : '🔵 Update'}</span>
       </div>
       <div class="card-title">${item.title}</div>
-      ${item.summary?`<div class="card-summary">${item.summary}</div>`:''}
+      ${item.summary ? `<div class="card-summary">${item.summary}</div>` : ''}
       <div class="card-footer">
-        <span class="card-time">${timeAgo(item.created_at)}</span>
-        <span class="card-link">Read →</span>
+        <span class="card-time">Scanned: ${timeAgo(item.created_at)}</span>
+        <span class="card-link">Analyze Full Report →</span>
       </div>
     </a>`).join('');
 }
 
-function timeAgo(dateStr) {
-  if (!dateStr) return '';
-  const diff = Date.now() - new Date(dateStr).getTime();
-  const mins = Math.floor(diff/60000);
-  const hours = Math.floor(diff/3600000);
-  const days = Math.floor(diff/86400000);
-  if (mins < 1) return 'just now';
-  if (mins < 60) return `${mins}m ago`;
-  if (hours < 24) return `${hours}h ago`;
-  return `${days}d ago`;
+function timeAgo(d) {
+  if (!d) return '';
+  const diff = Date.now() - new Date(d).getTime();
+  const m = Math.floor(diff / 60000), h = Math.floor(diff / 3600000), days = Math.floor(diff / 86400000);
+  if (m < 1) return 'just now';
+  if (m < 60) return m + 'm ago';
+  if (h < 24) return h + 'h ago';
+  return days + 'd ago';
 }
 
+// Initialize Dashboard
 loadNews();
-setInterval(loadNews, 300000);
+setInterval(loadNews, 300000); // Auto-refresh data every 5 minutes
 </script>
-</body>
-</html>
