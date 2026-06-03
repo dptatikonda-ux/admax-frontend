@@ -14,11 +14,15 @@ ADTECH_FEEDS = [
     {"url": "https://www.adexchanger.com/feed/", "source": "AdExchanger", "category": "Industry"},
     {"url": "https://digiday.com/feed/", "source": "Digiday", "category": "Industry"},
     {"url": "https://www.mediapost.com/rss/", "source": "MediaPost", "category": "Industry"},
+    {"url": "https://www.thedrum.com/rss", "source": "The Drum", "category": "Industry"},
     {"url": "https://prebid.org/feed.xml", "source": "Prebid.org", "category": "Prebid"},
     {"url": "https://blog.chromium.org/feeds/posts/default", "source": "Chromium Blog", "category": "Privacy"},
     {"url": "https://iabtechlab.com/feed/", "source": "IAB Tech Lab", "category": "Standards"},
     {"url": "https://www.iab.com/feed/", "source": "IAB", "category": "Standards"},
     {"url": "https://www.niemanlab.org/feed/", "source": "Nieman Lab", "category": "Publishing"},
+    {"url": "https://www.exchangewire.com/feed/", "source": "ExchangeWire", "category": "Industry"},
+    {"url": "https://martechseries.com/feed/", "source": "MarTech Series", "category": "Industry"},
+    {"url": "https://www.adweek.com/feed/", "source": "Adweek", "category": "Industry"},
 ]
 
 CORE_ADTECH = [
