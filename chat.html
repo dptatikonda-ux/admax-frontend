@@ -218,6 +218,26 @@
     color: #374151;
     margin-top: 8px;
   }
+  /* MOBILE */
+@media (max-width: 768px) {
+  .header { padding: 0 14px; height: 52px; gap: 8px; }
+  .brand h1 { font-size: 13px; }
+  .brand p { display: none; }
+  .nav { gap: 2px; }
+  .nav a { padding: 5px 10px; font-size: 12px; }
+  .chat-area { padding: 14px; gap: 12px; }
+  .welcome { padding: 24px 14px; }
+  .welcome h2 { font-size: 18px; }
+  .welcome p { font-size: 13px; }
+  .suggestions { gap: 6px; }
+  .suggestion { font-size: 12px; padding: 6px 12px; }
+  .message { max-width: 100%; }
+  .bubble { font-size: 13px; padding: 10px 12px; }
+  .input-area { padding: 10px 14px; }
+  .input-row { gap: 8px; }
+  textarea { font-size: 14px; padding: 10px 12px; }
+  button#send { width: 42px; height: 42px; }
+}
 </style>
 </head>
 <body>
@@ -406,5 +426,10 @@
     }
   }
 </script>
+<nav class="mobile-nav" style="display:none">
+  <a href="dashboard.html"><span>🏠</span><span>Dashboard</span></a>
+  <a href="chat.html" class="active"><span>💬</span><span>AI Chat</span></a>
+  <a href="history.html"><span>📜</span><span>History</span></a>
+</nav>
 </body>
 </html>
