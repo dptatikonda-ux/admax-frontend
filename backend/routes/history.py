@@ -5,10 +5,7 @@ import os
 router = APIRouter()
 
 def get_supabase():
-    return create_client(
-        os.getenv("SUPABASE_URL"),
-        os.getenv("SUPABASE_KEY")
-    )
+    return create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
 
 @router.get("/history/sessions")
 async def get_sessions():
@@ -32,12 +29,7 @@ async def get_sessions():
             }
         sessions[sid]["message_count"] += 1
 
-    sorted_sessions = sorted(
-        sessions.values(),
-        key=lambda x: x["created_at"],
-        reverse=True
-    )
-    return {"sessions": sorted_sessions}
+    return {"sessions": sorted(sessions.values(), key=lambda x: x["created_at"], reverse=True)}
 
 @router.get("/history/session")
 async def get_session(session_id: str = Query(...)):
