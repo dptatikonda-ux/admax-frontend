@@ -17,7 +17,7 @@ async def get_sessions():
         .select("session_id, role, content, created_at")\
         .eq("role", "user")\
         .order("created_at", desc=True)\
-        .limit(100)\
+        .limit(200)\
         .execute()
 
     sessions = {}
@@ -32,10 +32,15 @@ async def get_sessions():
             }
         sessions[sid]["message_count"] += 1
 
-    return {"sessions": list(sessions.values())}
+    sorted_sessions = sorted(
+        sessions.values(),
+        key=lambda x: x["created_at"],
+        reverse=True
+    )
+    return {"sessions": sorted_sessions}
 
-@router.get("/history/{session_id}")
-async def get_session(session_id: str):
+@router.get("/history/session")
+async def get_session_safe(session_id: str):
     sb = get_supabase()
     result = sb.table("chat_sessions")\
         .select("*")\
