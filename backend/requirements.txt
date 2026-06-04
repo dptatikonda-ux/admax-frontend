@@ -6,3 +6,4 @@ python-dotenv
 feedparser
 httpx
 ddgs
+google-generativeai
