@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 from supabase import create_client
 import os
 
@@ -17,7 +17,7 @@ async def get_sessions():
         .select("session_id, role, content, created_at")\
         .eq("role", "user")\
         .order("created_at", desc=True)\
-        .limit(200)\
+        .limit(300)\
         .execute()
 
     sessions = {}
@@ -40,7 +40,7 @@ async def get_sessions():
     return {"sessions": sorted_sessions}
 
 @router.get("/history/session")
-async def get_session_safe(session_id: str):
+async def get_session(session_id: str = Query(...)):
     sb = get_supabase()
     result = sb.table("chat_sessions")\
         .select("*")\
