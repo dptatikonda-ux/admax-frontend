@@ -49,24 +49,50 @@ def save_chat(session_id: str, role: str, content: str):
         pass
 
 def needs_search(message: str) -> bool:
-    adtech_topics = [
-        "version", "latest", "current", "update", "release", "new",
-        "2025", "2026", "today", "recent", "changed", "announced",
-        "launched", "deprecated", "sunsetting",
-        "prebid", "gam", "google ad manager", "google ads",
-        "amazon", "magnite", "pubmatic", "index exchange",
-        "xandr", "criteo", "trade desk", "openx",
-        "chrome", "chromium", "privacy sandbox",
-        "iab", "openrtb", "tcf", "gpp",
-        "cpm", "rpm", "floor price", "bid", "auction",
-        "cookie", "third party", "first party", "identity",
-        "uid2", "id5", "liveramp", "unified id",
-        "core web vitals", "ads.txt", "sellers.json",
-        "news", "trend", "industry", "market", "report",
-        "benchmark", "average cpm", "fill rate",
-        "header bidding", "waterfall", "wrapper",
-        "viewability", "invalid traffic", "brand safety"
-    ]
+   adtech_topics = [
+    "version", "latest", "current", "update", "release", "new",
+    "2025", "2026", "today", "recent", "changed", "announced",
+    "launched", "deprecated", "sunsetting",
+
+    # GAM & Google
+    "gam", "google ad manager", "google ads", "adx",
+    "adsense", "ad exchange", "line item", "creative",
+    "key value", "inventory", "ad unit",
+
+    # Header Bidding
+    "prebid", "header bidding", "wrapper", "waterfall",
+    "bid", "auction", "bidder", "price granularity",
+
+    # SSP / DSP
+    "amazon", "aps", "magnite", "pubmatic", "index exchange",
+    "xandr", "criteo", "trade desk", "openx",
+    "sharethrough", "next millennium", "epsilon",
+
+    # Privacy & Identity
+    "cookie", "third party", "first party", "identity",
+    "uid2", "id5", "liveramp", "unified id",
+    "privacy sandbox", "chrome", "chromium",
+    "tcf", "gpp", "iab", "openrtb",
+
+    # Revenue & Yield
+    "cpm", "rpm", "ecpm", "fill rate",
+    "floor price", "yield", "revenue",
+    "monetization", "publisher", "forecast",
+
+    # Video
+    "video", "vast", "vpaid", "outstream",
+    "instream", "video player", "video demand",
+
+    # Quality
+    "viewability", "invalid traffic",
+    "brand safety", "ads.txt", "app-ads.txt",
+    "sellers.json", "core web vitals",
+
+    # Market & News
+    "news", "trend", "industry", "market",
+    "report", "benchmark", "average cpm",
+    "programmatic", "advertising"
+]
     return any(k in message.lower() for k in adtech_topics)
 
 class ChatRequest(BaseModel):
