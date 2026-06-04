@@ -1,52 +1,81 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
-from groq import Groq
 from ddgs import DDGS
 import os
+import google.generativeai as genai
 
 router = APIRouter()
+
 
 def search_web(query: str) -> str:
     try:
         with DDGS() as ddgs:
             results = list(ddgs.text(query, max_results=4))
+
         if not results:
             return ""
+
         formatted = []
+
         for r in results:
-            formatted.append(f"Source: {r['href']}\nTitle: {r['title']}\n{r['body']}")
+            formatted.append(
+                f"Source: {r['href']}\n"
+                f"Title: {r['title']}\n"
+                f"{r['body']}"
+            )
+
         return "\n\n".join(formatted)
-    except Exception:
+
+    except Exception as e:
+        print(f"Web Search Error: {e}")
         return ""
+
 
 def search_knowledge(query: str) -> str:
     try:
         from services.embed_service import search_knowledge_base
+
         results = search_knowledge_base(query)
+
         if not results:
             return ""
+
         formatted = []
+
         for r in results:
-            source_info = f" ({r.get('url', '')})" if r.get('url') else ""
+            source_info = f" ({r.get('url', '')})" if r.get("url") else ""
+
             formatted.append(
                 f"[{r['type'].upper()} from {r['source']}{source_info}]\n"
-                f"Title: {r['title']}\n{r['content']}"
+                f"Title: {r['title']}\n"
+                f"{r['content']}"
             )
+
         return "\n\n".join(formatted)
-    except Exception:
+
+    except Exception as e:
+        print(f"Knowledge Search Error: {e}")
         return ""
+
 
 def save_chat(session_id: str, role: str, content: str):
     try:
         from supabase import create_client
-        sb = create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
+
+        sb = create_client(
+            os.getenv("SUPABASE_URL"),
+            os.getenv("SUPABASE_KEY")
+        )
+
         sb.table("chat_sessions").insert({
             "session_id": session_id,
             "role": role,
             "content": content
         }).execute()
-    except Exception:
-        pass
+
+    except Exception as e:
+        print(f"Save Chat Error: {e}")
+
 
 def needs_search(message: str) -> bool:
     adtech_topics = [
@@ -88,34 +117,47 @@ def needs_search(message: str) -> bool:
 
     return any(k in message.lower() for k in adtech_topics)
 
+
 class ChatRequest(BaseModel):
     message: str
     session_id: str = "default"
     history: list = []
 
+
 @router.post("/chat")
 async def chat(req: ChatRequest):
-    client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+
+    genai.configure(
+        api_key=os.getenv("GEMINI_API_KEY")
+    )
 
     prompt_path = os.path.join(
         os.path.dirname(__file__),
         "../prompts/adops_system.txt"
     )
-    system_prompt = open(prompt_path, encoding="utf-8").read()
+
+    with open(prompt_path, encoding="utf-8") as f:
+        system_prompt = f.read()
 
     kb_context = search_knowledge(req.message)
+
     web_context = ""
+
     if needs_search(req.message):
-        web_context = search_web(req.message + " AdTech 2026")
+        web_context = search_web(
+            req.message + " AdTech 2026"
+        )
 
     extra_context = ""
+
     if kb_context:
         extra_context += f"""
 
 ═══════════════════════════════
 KNOWLEDGE BASE RESULTS (verified AdTech data):
 {kb_context}
-═══════════════════════════════"""
+═══════════════════════════════
+"""
 
     if web_context:
         extra_context += f"""
@@ -123,30 +165,47 @@ KNOWLEDGE BASE RESULTS (verified AdTech data):
 ═══════════════════════════════
 LIVE WEB SEARCH RESULTS (current 2026 data):
 {web_context}
-═══════════════════════════════"""
+═══════════════════════════════
+"""
 
     if extra_context:
         extra_context += """
 
-IMPORTANT: Use the above sources. Always cite your source.
-Format citations as: [Source: name, URL]
+IMPORTANT:
+Use the above sources.
+Always cite your sources.
+Format citations as:
+[Source: name, URL]
 """
 
     full_system = system_prompt + extra_context
-    messages = [{"role": "system", "content": full_system}]
-    messages += req.history
-    messages.append({"role": "user", "content": req.message})
 
-    response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
-        messages=messages,
-        max_tokens=2000,
-        temperature=0.3
+    prompt = f"""
+{full_system}
+
+User Question:
+{req.message}
+"""
+
+    model = genai.GenerativeModel(
+        "gemini-2.5-flash"
     )
 
-    reply = response.choices[0].message.content
-    save_chat(req.session_id, "user", req.message)
-    save_chat(req.session_id, "assistant", reply)
+    response = model.generate_content(prompt)
+
+    reply = response.text
+
+    save_chat(
+        req.session_id,
+        "user",
+        req.message
+    )
+
+    save_chat(
+        req.session_id,
+        "assistant",
+        reply
+    )
 
     return {
         "reply": reply,
