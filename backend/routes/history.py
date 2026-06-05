@@ -32,7 +32,7 @@ async def get_sessions():
 
         return {
             "sessions": sorted(
-                sessions.values(),
+                list(sessions.values()),
                 key=lambda x: x["created_at"],
                 reverse=True
             )
@@ -46,13 +46,14 @@ async def get_session(session_id: str = Query(...)):
     try:
         sb = get_supabase()
         print(f"Loading session: {repr(session_id)}")
+        # Use desc=False instead of asc=True
         result = sb.table("chat_sessions")\
             .select("*")\
             .eq("session_id", session_id)\
-            .order("created_at", asc=True)\
+            .order("created_at", desc=False)\
             .execute()
         print(f"Found {len(result.data)} messages")
         return {"messages": result.data}
     except Exception as e:
-        print(f"Session load error: {e}")
+        print(f"Session error: {e}")
         return {"messages": [], "error": str(e)}
