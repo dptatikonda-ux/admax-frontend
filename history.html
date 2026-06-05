@@ -132,7 +132,7 @@ function renderSessions(sessions) {
     return;
   }
   document.getElementById('sessionList').innerHTML = sessions.map(s => `
-    <div class="session-item" onclick="loadSession('${encodeURIComponent(s.session_id)}', this)">
+    Ria<div class="session-item" onclick="loadSession(${JSON.stringify(s.session_id)}, this)">
       <div class="session-preview">${esc(s.first_message)}</div>
       <div class="session-meta">
         <span class="session-time">${timeAgo(s.created_at)}</span>

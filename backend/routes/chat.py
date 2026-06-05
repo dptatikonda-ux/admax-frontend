@@ -51,7 +51,7 @@ def needs_search(message: str) -> bool:
 def call_ai(system_prompt: str, messages: list) -> str:
     gemini_key = os.getenv("GEMINI_API_KEY")
     groq_key = os.getenv("GROQ_API_KEY")
-
+    errors = []
     # Try Gemini first
     if gemini_key:
         try:
@@ -71,6 +71,7 @@ def call_ai(system_prompt: str, messages: list) -> str:
             response = chat.send_message(messages[-1]["content"])
             return response.text
         except Exception as e:
+            errors.append(f"Gemini error: {e}")
             print(f"Gemini error: {e}")
 
     # Fallback to Groq
@@ -87,9 +88,12 @@ def call_ai(system_prompt: str, messages: list) -> str:
             )
             return response.choices[0].message.content
         except Exception as e:
+            errors.append(f"Groq error: {e}")
             print(f"Groq error: {e}")
 
-    return "I'm temporarily unavailable. Please try again in a moment."
+    if errors:
+        return f"⚠️ Chat Agent Error:\n" + "\n".join(errors)
+    return "I'm temporarily unavailable. Please try again in a moment. (No API keys found)"
 
 class ChatRequest(BaseModel):
     message: str
