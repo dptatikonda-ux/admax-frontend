@@ -6,4 +6,4 @@ supabase
 python-dotenv
 feedparser
 httpx
-ddgs
+duckduckgo_search

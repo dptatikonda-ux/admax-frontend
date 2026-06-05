@@ -6,7 +6,7 @@ router = APIRouter()
 
 def search_web(query: str) -> str:
     try:
-        from ddgs import DDGS
+        from duckduckgo_search import DDGS
         with DDGS() as ddgs:
             results = list(ddgs.text(query, max_results=4))
         if not results:
