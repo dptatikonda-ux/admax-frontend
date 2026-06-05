@@ -58,7 +58,7 @@ def call_ai(system_prompt: str, messages: list) -> str:
             import google.generativeai as genai
             genai.configure(api_key=gemini_key)
             model = genai.GenerativeModel(
-                model_name="gemini-1.5-flash",
+                model_name="gemini-3.5-flash",
                 system_instruction=system_prompt
             )
             # Build conversation history
