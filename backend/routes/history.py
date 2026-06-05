@@ -7,13 +7,18 @@ router = APIRouter()
 def get_supabase():
     return create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
 
-@router.get("/history/sessions")
-async def get_sessions():
+@router.post("/history/sessions")
+async def get_sessions(payload: dict):
     try:
+        session_ids = payload.get("session_ids", [])
+        if not session_ids:
+            return {"sessions": []}
+
         sb = get_supabase()
         result = sb.table("chat_sessions")\
             .select("session_id, role, content, created_at")\
             .eq("role", "user")\
+            .in_("session_id", session_ids)\
             .order("created_at", desc=True)\
             .limit(300)\
             .execute()
