@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 import os
+from typing import Optional
 
 router = APIRouter()
 
@@ -126,7 +127,7 @@ class ChatRequest(BaseModel):
     message: str
     session_id: str = "default"
     history: list = []
-    image: str = None
+    image: Optional[str] = None
 
 @router.post("/chat")
 async def chat(req: ChatRequest):
