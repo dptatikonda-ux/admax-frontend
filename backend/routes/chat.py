@@ -48,7 +48,7 @@ def needs_search(message: str) -> bool:
     ]
     return any(k in message.lower() for k in keywords)
 
-def call_ai(system_prompt: str, messages: list) -> str:
+def call_ai(system_prompt: str, messages: list, image_b64: str = None) -> str:
     gemini_key = os.getenv("GEMINI_API_KEY")
     groq_key = os.getenv("GROQ_API_KEY")
     errors = []
@@ -68,7 +68,25 @@ def call_ai(system_prompt: str, messages: list) -> str:
                 history.append({"role": role, "parts": [msg["content"]]})
 
             chat = model.start_chat(history=history)
-            response = chat.send_message(messages[-1]["content"])
+            
+            # If an image was uploaded, send both image and last text content
+            last_content = messages[-1]["content"]
+            if image_b64:
+                import base64
+                import io
+                from PIL import Image
+                
+                # Strip header if it's a data URL (e.g. data:image/png;base64,...)
+                if "," in image_b64:
+                    _, base64_data = image_b64.split(",", 1)
+                else:
+                    base64_data = image_b64
+                
+                image_bytes = base64.b64decode(base64_data)
+                img = Image.open(io.BytesIO(image_bytes))
+                response = chat.send_message([img, last_content])
+            else:
+                response = chat.send_message(last_content)
             return response.text
         except Exception as e:
             errors.append(f"Gemini error: {e}")
@@ -79,7 +97,16 @@ def call_ai(system_prompt: str, messages: list) -> str:
         try:
             from groq import Groq
             client = Groq(api_key=groq_key)
-            full_messages = [{"role": "system", "content": system_prompt}] + messages
+            
+            # If there's an image, we append a notice to the user's message since Groq is text-only
+            modified_messages = list(messages)
+            if image_b64 and modified_messages:
+                modified_messages[-1] = {
+                    "role": "user",
+                    "content": f"[System Note: An image was uploaded by the user, but because Gemini was unavailable, we fell back to a text-only model that cannot view images.]\n{modified_messages[-1]['content']}"
+                }
+                
+            full_messages = [{"role": "system", "content": system_prompt}] + modified_messages
             response = client.chat.completions.create(
                 model="llama-3.3-70b-versatile",
                 messages=full_messages,
@@ -99,6 +126,7 @@ class ChatRequest(BaseModel):
     message: str
     session_id: str = "default"
     history: list = []
+    image: str = None
 
 @router.post("/chat")
 async def chat(req: ChatRequest):
@@ -121,7 +149,7 @@ async def chat(req: ChatRequest):
     full_system = system_prompt + extra
     messages = list(req.history) + [{"role": "user", "content": req.message}]
 
-    reply = call_ai(full_system, messages)
+    reply = call_ai(full_system, messages, image_b64=req.image)
 
     save_chat(req.session_id, "user", req.message)
     save_chat(req.session_id, "assistant", reply)

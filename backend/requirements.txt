@@ -7,3 +7,4 @@ python-dotenv
 feedparser
 httpx
 duckduckgo_search
+pillow
