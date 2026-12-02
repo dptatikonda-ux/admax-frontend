@@ -718,14 +718,22 @@ function esc(t) {
 }
 
 function riaFormat(text) {
+  const codeBlocks = [];
+  text = text.replace(/```[\w]*\n?([\s\S]*?)```/g, (_, code) => {
+    const idx = codeBlocks.length;
+    codeBlocks.push(`<pre style="background:#F1F5F9;color:#0F172A;border-radius:6px;padding:8px;font-size:10.5px;margin:6px 0;overflow-x:auto;font-family:monospace;white-space:pre-wrap">${code}</pre>`);
+    return `__CODE_BLOCK_${idx}__`;
+  });
+  text = text.replace(/^---+$/gm, '<hr style="border:none;border-top:1px solid #E2E8F0;margin:8px 0">');
+  text = text.replace(/^#{1,3}\s+(.*)$/gm, '<div style="font-weight:700;color:#0F172A;margin:8px 0 4px;font-size:12.5px">$1</div>');
+  text = text.replace(/^[•\-\*]\s+(.*)$/gm, '<div style="padding:1px 0 1px 8px;font-size:12px">• $1</div>');
   text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-  text = text.replace(/\*(.*?)\*/g, '<em>$1</em>');
-  text = text.replace(/```([\s\S]*?)```/g, '<pre style="background:#F1F5F9;border-radius:5px;padding:7px;font-size:10px;margin:4px 0;overflow-x:auto;font-family:monospace;white-space:pre-wrap">$1</pre>');
-  text = text.replace(/`([^`]+)`/g, '<code style="background:#EFF6FF;color:#1E40AF;padding:1px 3px;border-radius:2px;font-size:10px;font-family:monospace">$1</code>');
+  text = text.replace(/\*([^\*\n]+)\*/g, '<em>$1</em>');
+  text = text.replace(/`([^`]+)`/g, '<code style="background:#EFF6FF;color:#1E40AF;padding:1px 4px;border-radius:3px;font-size:10.5px;font-family:monospace">$1</code>');
   text = text.replace(/^([🔍🎯✅🔧📊💰⚠️🔴🟡].*)$/gm, '<div style="font-weight:700;color:#0F172A;margin:8px 0 3px;padding-top:5px;border-top:1px solid #E2E8F0;font-size:12px">$1</div>');
-  text = text.replace(/^\d+\. (.*$)/gm, '<div style="padding:1px 0;font-size:12px">$&</div>');
-  text = text.replace(/^[•\-] (.*$)/gm, '<div style="padding:1px 0 1px 6px;font-size:12px">• $1</div>');
+  text = text.replace(/^\d+\.\s+(.*)$/gm, '<div style="padding:1px 0;font-size:12px">$&</div>');
   text = text.replace(/\n/g, '<br>');
+  text = text.replace(/__CODE_BLOCK_(\d+)__/g, (_, i) => codeBlocks[Number(i)] || '');
   return text;
 }
 
