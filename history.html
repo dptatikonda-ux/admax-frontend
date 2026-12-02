@@ -515,7 +515,15 @@ body {
 <body>
 
 <div class="header">
-  <div class="logo">⚡</div>
+  <div class="logo" title="AdMax Intelligence — Programmatic AdTech Platform">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="13" width="3.5" height="7" rx="1" fill="currentColor" stroke="none" opacity="0.85"/>
+      <rect x="9.5" y="9" width="3.5" height="11" rx="1" fill="currentColor" stroke="none" opacity="0.95"/>
+      <rect x="16" y="4" width="3.5" height="16" rx="1" fill="currentColor" stroke="none"/>
+      <path d="M3.5 9.5L10 5.5L16.5 3" stroke="#A5F3FC" stroke-width="2"/>
+      <circle cx="17.8" cy="2.8" r="1.6" fill="#A5F3FC" stroke="none"/>
+    </svg>
+  </div>
   <div class="brand">
     <h1>AdMax Intelligence</h1>
     <p>Chat History</p>
@@ -690,9 +698,11 @@ async function loadSession(rawId, el) {
       return;
     }
 
+    const RIA_AVATAR_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L14.6 8.6L21.5 11.2L14.6 13.8L12 20.5L9.4 13.8L2.5 11.2L9.4 8.6L12 2Z" fill="currentColor"/><circle cx="19" cy="5" r="1.8" fill="#A5F3FC"/></svg>';
+    const USER_AVATAR_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
     document.getElementById('messages').innerHTML = msgs.map(m => `
       <div class="message ${m.role}">
-        <div class="avatar">${m.role === 'user' ? 'You' : '🤖'}</div>
+        <div class="avatar" aria-label="${m.role === 'user' ? 'You' : 'Ria AI'}">${m.role === 'user' ? USER_AVATAR_SVG : RIA_AVATAR_SVG}</div>
         <div class="bubble">
           ${riaFormat(esc(m.content))}
           <div class="msg-time">${timeAgo(m.created_at)}</div>
