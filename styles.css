@@ -2881,6 +2881,14 @@ body.dark {
     padding-right: var(--space-2);
     overflow-x: hidden;
   }
+  .tab-buttons {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .tab {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
   .status-badge {
     white-space: normal;
     max-width: 100%;
