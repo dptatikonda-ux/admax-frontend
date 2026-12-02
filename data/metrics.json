@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "as_of": "2026-12-02",
+    "description": "Single source of truth for AdMax Intelligence reference values, defaults, source trust weights, and runtime thresholds. No live telemetry is fabricated here."
+  },
+  "runtime_thresholds": {
+    "live_freshness_hours": {
+      "value": 24,
+      "unit": "hours",
+      "as_of": "2026-12-02",
+      "source": {
+        "name": "AdMax Intelligence Engineering Spec",
+        "url": "https://dptatikonda-ux.github.io/admax-frontend/dashboard.html"
+      },
+      "type": "curated_reference",
+      "where_displayed": "Header Live/Cached status indicator"
+    },
+    "panel_timeout_ms": {
+      "value": 10000,
+      "unit": "ms",
+      "as_of": "2026-12-02",
+      "source": {
+        "name": "AdMax Intelligence Reliability Standard",
+        "url": "https://dptatikonda-ux.github.io/admax-frontend/dashboard.html"
+      },
+      "type": "curated_reference",
+      "where_displayed": "News feed and History session fetch timeouts"
+    },
+    "ria_timeout_ms": {
+      "value": 90000,
+      "unit": "ms",
+      "as_of": "2026-12-02",
+      "source": {
+        "name": "AdMax Intelligence Reliability Standard",
+        "url": "https://admax-adtech-agent.onrender.com/"
+      },
+      "type": "curated_reference",
+      "where_displayed": "Ria AI Copilot /api/chat request timeout"
+    }
+  },
+  "yield_calculator": {
+    "formula": "Revenue = pageviews * ad_units_per_page * (fill_rate_pct / 100) * (cpm_usd / 1000)",
+    "defaults": {
+      "pageviews": {
+        "value": 10000000,
+        "unit": "pageviews/month",
+        "as_of": "2026-12-02",
+        "source": { "name": "AdMax Yield Simulator Default Baseline", "url": "https://dptatikonda-ux.github.io/admax-frontend/dashboard.html" },
+        "type": "curated_reference",
+        "where_displayed": "AdOps Tools -> Yield Calculator -> Monthly Pageviews"
+      },
+      "ad_units_per_page": {
+        "value": 3,
+        "unit": "units",
+        "as_of": "2026-12-02",
+        "source": { "name": "AdMax Yield Simulator Default Baseline", "url": "https://dptatikonda-ux.github.io/admax-frontend/dashboard.html" },
+        "type": "curated_reference",
+        "where_displayed": "AdOps Tools -> Yield Calculator -> Ad Units Per Page"
+      },
+      "average_cpm_usd": {
+        "value": 2.50,
+        "unit": "USD",
+        "as_of": "2026-12-02",
+        "source": { "name": "AdMax Yield Simulator Default Baseline", "url": "https://dptatikonda-ux.github.io/admax-frontend/dashboard.html" },
+        "type": "curated_reference",
+        "where_displayed": "AdOps Tools -> Yield Calculator -> Average CPM"
+      },
+      "fill_rate_pct": {
+        "value": 80,
+        "unit": "%",
+        "as_of": "2026-12-02",
+        "source": { "name": "AdMax Yield Simulator Default Baseline", "url": "https://dptatikonda-ux.github.io/admax-frontend/dashboard.html" },
+        "type": "curated_reference",
+        "where_displayed": "AdOps Tools -> Yield Calculator -> Current Fill Rate"
+      },
+      "floor_uplift_pct": {
+        "value": 15,
+        "unit": "%",
+        "as_of": "2026-12-02",
+        "source": { "name": "AdMax Yield Simulator Default Baseline", "url": "https://dptatikonda-ux.github.io/admax-frontend/dashboard.html" },
+        "type": "curated_reference",
+        "where_displayed": "AdOps Tools -> Yield Calculator -> Floor Optimization Uplift"
+      },
+      "fill_elasticity_drop_per_pct": {
+        "value": 0.28,
+        "unit": "percentage points fill loss per 1% floor CPM uplift",
+        "as_of": "2026-12-02",
+        "source": { "name": "AdMax Yield Elasticity Assumption (adjustable in UI)", "url": "https://dptatikonda-ux.github.io/admax-frontend/dashboard.html" },
+        "type": "curated_reference",
+        "where_displayed": "AdOps Tools -> Yield Calculator -> Assumed Fill Drop Factor"
+      }
+    }
+  },
+  "industry_references": {
+    "prebid_releases_api": {
+      "value": "https://api.github.com/repos/prebid/Prebid.js/releases/latest",
+      "unit": "URL",
+      "as_of": "2026-12-02",
+      "source": { "name": "Prebid.js Official GitHub Releases", "url": "https://github.com/prebid/Prebid.js/releases" },
+      "type": "actual",
+      "where_displayed": "Prebid Config Generator & Signal-to-Action Playbook"
+    },
+    "cookie_status_fact": {
+      "value": "Google kept third-party cookies in Chrome and retired Privacy Sandbox; Safari (ITP) and Firefox (ETP) block third-party cookies by default.",
+      "unit": "policy statement",
+      "as_of": "2026-12-02",
+      "source": { "name": "Chromium / Privacy Sandbox Policy Update", "url": "https://privacysandbox.com/" },
+      "type": "curated_reference",
+      "where_displayed": "Impact & Risk, Playbook, Article Modal, and Ria Offline Reference"
+    },
+    "iab_adstxt_spec": {
+      "value": "1.1",
+      "unit": "spec version",
+      "as_of": "2026-12-02",
+      "source": { "name": "IAB Tech Lab Ads.txt 1.1 Specification", "url": "https://iabtechlab.com/ads-txt/" },
+      "type": "curated_reference",
+      "where_displayed": "AdOps Tools -> Ads.txt Syntax Auditor"
+    },
+    "iab_vast_spec": {
+      "value": "4.2",
+      "unit": "spec version",
+      "as_of": "2026-12-02",
+      "source": { "name": "IAB Tech Lab VAST 4.2 Specification", "url": "https://iabtechlab.com/standards/vast/" },
+      "type": "curated_reference",
+      "where_displayed": "AdOps Tools -> VAST/VPAID Error Resolver"
+    }
+  },
+  "source_trust": {
+    "Prebid GitHub": { "value": 99, "unit": "%", "tier": "Official", "as_of": "2026-12-02", "source": { "name": "Prebid GitHub Releases", "url": "https://github.com/prebid/Prebid.js/releases" }, "type": "curated_reference" },
+    "IAB Tech Lab": { "value": 98, "unit": "%", "tier": "Official", "as_of": "2026-12-02", "source": { "name": "IAB Tech Lab", "url": "https://iabtechlab.com/" }, "type": "curated_reference" },
+    "Prebid.org": { "value": 97, "unit": "%", "tier": "Official", "as_of": "2026-12-02", "source": { "name": "Prebid.org", "url": "https://prebid.org/" }, "type": "curated_reference" },
+    "Google Ads Blog": { "value": 97, "unit": "%", "tier": "Official", "as_of": "2026-12-02", "source": { "name": "Google Ads Blog", "url": "https://blog.google/products/ads/" }, "type": "curated_reference" },
+    "Chromium Blog": { "value": 96, "unit": "%", "tier": "Official", "as_of": "2026-12-02", "source": { "name": "Chromium Blog", "url": "https://blog.chromium.org/" }, "type": "curated_reference" },
+    "IAB": { "value": 94, "unit": "%", "tier": "Official", "as_of": "2026-12-02", "source": { "name": "Interactive Advertising Bureau", "url": "https://www.iab.com/" }, "type": "curated_reference" },
+    "AdExchanger": { "value": 90, "unit": "%", "tier": "Verified", "as_of": "2026-12-02", "source": { "name": "AdExchanger", "url": "https://www.adexchanger.com/" }, "type": "curated_reference" },
+    "Adweek": { "value": 88, "unit": "%", "tier": "Verified", "as_of": "2026-12-02", "source": { "name": "Adweek", "url": "https://www.adweek.com/" }, "type": "curated_reference" },
+    "ExchangeWire": { "value": 87, "unit": "%", "tier": "Verified", "as_of": "2026-12-02", "source": { "name": "ExchangeWire", "url": "https://www.exchangewire.com/" }, "type": "curated_reference" },
+    "Digiday": { "value": 86, "unit": "%", "tier": "Verified", "as_of": "2026-12-02", "source": { "name": "Digiday", "url": "https://digiday.com/" }, "type": "curated_reference" },
+    "MediaPost": { "value": 85, "unit": "%", "tier": "Monitored", "as_of": "2026-12-02", "source": { "name": "MediaPost", "url": "https://www.mediapost.com/" }, "type": "curated_reference" },
+    "The Drum": { "value": 84, "unit": "%", "tier": "Monitored", "as_of": "2026-12-02", "source": { "name": "The Drum", "url": "https://www.thedrum.com/" }, "type": "curated_reference" },
+    "Nieman Lab": { "value": 83, "unit": "%", "tier": "Monitored", "as_of": "2026-12-02", "source": { "name": "Nieman Lab", "url": "https://www.niemanlab.org/" }, "type": "curated_reference" },
+    "INMA": { "value": 82, "unit": "%", "tier": "Monitored", "as_of": "2026-12-02", "source": { "name": "INMA", "url": "https://www.inma.org/" }, "type": "curated_reference" }
+  },
+  "removed_conflicting_benchmarks": {
+    "note": "Former ungrounded UI benchmarks ($3.85 Avg CPM, $8.40 Blended CPM, $42.10/$42.50/$45.20 CTV CPM, 4.8B Daily Ad Bids, +$18,500 monthly lift, Health 94/100) were removed because no live exchange reporting or GAM revenue API is connected yet.",
+    "as_of": "2026-12-02"
+  }
+}
