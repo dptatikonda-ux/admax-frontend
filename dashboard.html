@@ -4065,14 +4065,22 @@ function riaAddTyping() {
 }
 
 function riaFormat(text) {
+  const codeBlocks = [];
+  text = text.replace(/```[\w]*\n?([\s\S]*?)```/g, (_, code) => {
+    const idx = codeBlocks.length;
+    codeBlocks.push(`<pre style="background:#F1F5F9;color:#0F172A;border-radius:6px;padding:8px;font-size:10.5px;margin:6px 0;overflow-x:auto;font-family:monospace;white-space:pre-wrap">${code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`);
+    return `__CODE_BLOCK_${idx}__`;
+  });
+  text = text.replace(/^---+$/gm, '<hr style="border:none;border-top:1px solid #E2E8F0;margin:8px 0">');
+  text = text.replace(/^#{1,3}\s+(.*)$/gm, '<div style="font-weight:700;color:#0F172A;margin:8px 0 4px;font-size:12.5px">$1</div>');
+  text = text.replace(/^[•\-\*]\s+(.*)$/gm, '<div style="padding:1px 0 1px 8px;font-size:12px">• $1</div>');
   text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-  text = text.replace(/\*(.*?)\*/g, '<em>$1</em>');
-  text = text.replace(/```([\s\S]*?)```/g, '<pre style="background:#F1F5F9;border-radius:5px;padding:7px;font-size:10px;margin:4px 0;overflow-x:auto;font-family:monospace;white-space:pre-wrap">$1</pre>');
-  text = text.replace(/`([^`]+)`/g, '<code style="background:#EFF6FF;color:#1E40AF;padding:1px 3px;border-radius:2px;font-size:10px;font-family:monospace">$1</code>');
+  text = text.replace(/\*([^\*\n]+)\*/g, '<em>$1</em>');
+  text = text.replace(/`([^`]+)`/g, '<code style="background:#EFF6FF;color:#1E40AF;padding:1px 4px;border-radius:3px;font-size:10.5px;font-family:monospace">$1</code>');
   text = text.replace(/^([🔍🎯✅🔧📊💰⚠️🔴🟡].*)$/gm, '<div style="font-weight:700;color:#0F172A;margin:8px 0 3px;padding-top:5px;border-top:1px solid #E2E8F0;font-size:12px">$1</div>');
-  text = text.replace(/^\d+\. (.*$)/gm, '<div style="padding:1px 0;font-size:12px">$&</div>');
-  text = text.replace(/^[•\-] (.*$)/gm, '<div style="padding:1px 0 1px 6px;font-size:12px">• $1</div>');
+  text = text.replace(/^\d+\.\s+(.*)$/gm, '<div style="padding:1px 0;font-size:12px">$&</div>');
   text = text.replace(/\n/g, '<br>');
+  text = text.replace(/__CODE_BLOCK_(\d+)__/g, (_, i) => codeBlocks[Number(i)] || '');
   return text;
 }
 
@@ -4080,6 +4088,36 @@ function riaFormat(text) {
 function generateAdTechAIResponse(msg, displayMsg) {
   const q = (msg || '').toLowerCase();
   
+  // 0. SSP, DSP & Programmatic Ecosystem Basics
+  if (q.includes('ssp') || q.includes('dsp') || q.includes('ad exchange') || q.includes('openrtb') || q.includes('rtb') || q.includes('programmatic')) {
+    return `### 🔄 SSP vs DSP in Programmatic Advertising
+
+**1. SSP (Supply-Side Platform) — Used by Publishers (Sellers)**
+* **Purpose:** Helps publishers sell ad space automatically across multiple ad exchanges and DSPs at the highest price.
+* **Key Controls:** Price floors, advertiser/category blocks, Private Marketplace (PMP) deals, and header bidding wrapper integrations (Prebid.js).
+* **Examples:** Magnite, PubMatic, Index Exchange, OpenX, Google AdX.
+
+**2. DSP (Demand-Side Platform) — Used by Advertisers & Agencies (Buyers)**
+* **Purpose:** Lets advertisers buy ad impressions in real time across millions of sites and apps from one platform.
+* **Key Controls:** Audience/contextual targeting, budget pacing, frequency capping, bid shading, and CPA/CPM optimization.
+* **Examples:** The Trade Desk (TTD), Google DV360, Amazon DSP, Criteo.
+
+**3. How They Work Together in Real Time (~100ms)**
+1. A user loads a page → the publisher's **Prebid / GAM / SSP** sends a bid request with page URL, ad sizes, and consent signals (\`gdpr\`, \`us_privacy\`).
+2. Multiple **DSPs** evaluate the impression and return bid prices.
+3. The **SSP / Ad Server** picks the highest valid bid above the floor price and serves the winning ad.`;
+  }
+
+  // 0b. GAM / Ad Manager / Line Items / PMP / Open Bidding
+  if (q.includes('gam') || q.includes('google ad manager') || q.includes('line item') || q.includes('pmp') || q.includes('open bidding') || q.includes('viewability') || q.includes('ivt')) {
+    return `### 🎯 Google Ad Manager (GAM) & Deal Optimization
+
+* **Unified Pricing Rules (UPR):** Controls minimum CPM floors across Open Auction and First Look without breaking header bidding competition.
+* **Header Bidding vs Open Bidding:** Client-side Prebid gives stronger cookie/ID match rates and transparency; Open Bidding runs server-to-server with lower page latency.
+* **PMP vs Open Auction:** Use Private Marketplaces (Deal IDs) for CTV, high-viewability (\`>70%\`), and first-party audience segments to capture higher CPMs than open exchange.
+* **Viewability & IVT:** DSPs heavily penalize domains below 60% active viewability or with high Invalid Traffic (IVT)—audit placement lazy-loading and \`ads.txt\` regularly.`;
+  }
+
   // 1. CPM / Revenue / Yield Drop
   if (q.includes('cpm') || q.includes('ecpm') || q.includes('revenue') || q.includes('drop') || q.includes('decrease') || q.includes('down') || q.includes('rpm') || q.includes('fill') || q.includes('low')) {
     return `### 🔍 AdTech Diagnostic: CPM & Revenue Volatility Analysis
@@ -4218,18 +4256,14 @@ I've reviewed your uploaded file context:
 * **Recommended Next Step**: Test these placements in the **AdOps Tools** tab to generate updated Prebid parameters or inspect error codes.`;
   }
 
-  // 9. General AdTech Help / Greeting
-  return `### ⚡ AdMax Intelligence — AdTech Operations Copilot
+  // 9. Honest offline notice for unmatched queries (never pretend with an unrelated menu)
+  const cleanPreview = (displayMsg || msg || '').replace(/\s+/g, ' ').trim().slice(0, 90);
+  if (/^(hi|hello|hey|good morning|good evening|who are you)\b/.test(q.trim()) && q.trim().length < 25) {
+    return "Hi! 👋 I'm **Ria**, your AdTech AI assistant. Ask me anything about **SSPs, DSPs, GAM, Prebid.js, CPM optimization, Ads.txt, or VAST errors**!";
+  }
+  return `⚠️ **Live AI server did not respond in time** for your question (*"${cleanPreview}"*).
 
-I can help you troubleshoot and optimize your entire programmatic advertising stack:
-
-* 📊 **Yield & Revenue Optimization**: Diagnose CPM drops, model floor price elasticity, and benchmark fill rates.
-* ⚙️ **Header Bidding & Prebid.js**: Debug auction timeouts, bidder configurations, and user sync adapters.
-* 📋 **Compliance & Standards**: Audit Ads.txt records, Sellers.json alignment, and Google MCM authorizations.
-* 🎬 **Video & VAST / VPAID**: Decode error codes (303, 400, 402, 901) and optimize video player performance.
-* 🛡️ **Identity & Privacy**: Implement UID2, ID5, and Privacy Sandbox Protected Audience workflows.
-
-*Ask a specific question (e.g. "Why did CPM drop?", "How do I fix VAST 303?", "Generate Prebid config for Rubicon") or click one of the quick prompts below!*`;
+Please **send your message again** in a few seconds (the Render backend may be finishing a cold wake-up), or ask about one of the offline diagnostic topics: **SSP/DSP**, **CPM drops**, **Prebid.js**, **Ads.txt**, **VAST errors**, or **Floor Pricing**.`;
 }
 
 async function riaSend() {
@@ -4271,14 +4305,18 @@ async function riaSend() {
     document.getElementById('riaWake')?.classList.add('show');
   }, 7000);
 
+  let chatTimer = null;
   try {
+    const controller = new AbortController();
+    chatTimer = setTimeout(() => controller.abort(), 90000);
     const res = await fetch(`${API}/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ message, session_id: riaSession, history: riaHistory, image: imageToSend || undefined }),
-      signal: AbortSignal.timeout(45000)
+      signal: controller.signal
     });
 
+    clearTimeout(chatTimer);
     clearTimeout(wakeTimer);
     document.getElementById('riaWake')?.classList.remove('show');
     document.getElementById('riaTyping')?.remove();
@@ -4293,11 +4331,12 @@ async function riaSend() {
     if (riaHistory.length > 20) riaHistory = riaHistory.slice(-20);
 
   } catch(err) {
+    if (chatTimer) clearTimeout(chatTimer);
     clearTimeout(wakeTimer);
     document.getElementById('riaWake')?.classList.remove('show');
     document.getElementById('riaTyping')?.remove();
+    console.warn('Live Ria backend failed/timed out, using local fallback:', err);
     
-    // Seamless AdTech Domain Expert Fallback Engine
     const fallbackReply = generateAdTechAIResponse(message, displayMessage);
     riaAddMsg('assistant', fallbackReply);
     riaHistory.push({ role: 'user', content: message });
