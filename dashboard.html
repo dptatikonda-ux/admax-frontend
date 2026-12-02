@@ -2078,6 +2078,223 @@ body.dark .provenance-list strong {
 .audit-status.warning { background: rgba(245, 158, 11, 0.08); color: #D97706; }
 .audit-status.error { background: rgba(239, 68, 68, 0.08); color: #EF4444; }
 
+/* AdOps Tool Guide & Interactive Upgrades */
+.tool-guide-box {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.06), rgba(6, 182, 212, 0.05));
+  border: 1px solid rgba(99, 102, 241, 0.16);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #334155;
+}
+.tool-guide-box strong { color: #4F46E5; }
+.tool-guide-steps {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 10.5px;
+  color: #475569;
+}
+.tool-step-pill {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(99, 102, 241, 0.14);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-weight: 600;
+}
+.tool-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.tool-btn-sec {
+  background: #FFFFFF;
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  border-radius: 8px;
+  padding: 8px 13px;
+  color: #4F46E5;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tool-btn-sec:hover {
+  background: rgba(99, 102, 241, 0.08);
+  border-color: #6366F1;
+}
+.tool-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tool-chip {
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tool-chip:hover {
+  background: rgba(99, 102, 241, 0.1);
+  color: #4F46E5;
+  border-color: rgba(99, 102, 241, 0.3);
+}
+.tool-chip.active {
+  background: #4F46E5;
+  color: #FFFFFF;
+  border-color: #4F46E5;
+}
+.pb-bidder-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.pb-bidder-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(99, 102, 241, 0.1);
+  color: #4338CA;
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.pb-bidder-tag button {
+  background: none;
+  border: none;
+  color: #EF4444;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+}
+.vast-result-card {
+  background: rgba(99, 102, 241, 0.04);
+  border: 1px solid rgba(99, 102, 241, 0.16);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.vast-plain-box {
+  background: #FFFFFF;
+  border-left: 3px solid #4F46E5;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #1E293B;
+  line-height: 1.5;
+}
+.tool-menu-sub {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  color: #94A3B8;
+  margin-top: 2px;
+}
+
+/* Dark mode for AdOps Tools */
+body.dark .tools-layout {
+  background: #0F172A;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+body.dark .tools-sidebar {
+  border-right-color: rgba(255, 255, 255, 0.08);
+}
+body.dark .tool-menu-item { color: #94A3B8; }
+body.dark .tool-menu-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #F8FAFC;
+}
+body.dark .tool-menu-item.active {
+  background: rgba(99, 102, 241, 0.18);
+  color: #A5B4FC;
+  border-color: rgba(99, 102, 241, 0.35);
+}
+body.dark .tool-title { color: #F8FAFC; }
+body.dark .tool-desc { color: #94A3B8; }
+body.dark .form-group label { color: #94A3B8; }
+body.dark .form-control {
+  background: #1E293B;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #F8FAFC;
+}
+body.dark .form-control:focus {
+  background: #1E293B;
+  border-color: #818CF8;
+}
+body.dark .tool-guide-box {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(99, 102, 241, 0.25);
+  color: #CBD5E1;
+}
+body.dark .tool-guide-box strong { color: #A5B4FC; }
+body.dark .tool-step-pill {
+  background: #1E293B;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #E2E8F0;
+}
+body.dark .tool-btn-sec {
+  background: #1E293B;
+  border-color: rgba(99, 102, 241, 0.3);
+  color: #A5B4FC;
+}
+body.dark .tool-btn-sec:hover {
+  background: rgba(99, 102, 241, 0.22);
+}
+body.dark .tool-chip {
+  background: #1E293B;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #CBD5E1;
+}
+body.dark .tool-chip.active {
+  background: #4F46E5;
+  color: #FFFFFF;
+}
+body.dark .audit-stat {
+  background: #1E293B;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+}
+body.dark .audit-table-wrap {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+body.dark .audit-table th {
+  background: #1E293B;
+  color: #94A3B8;
+}
+body.dark .audit-table td {
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+  color: #E2E8F0;
+}
+body.dark .pb-bidder-tag {
+  background: rgba(99, 102, 241, 0.2);
+  color: #C7D2FE;
+}
+body.dark .vast-result-card {
+  background: #1E293B;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+body.dark .vast-plain-box {
+  background: #0F172A;
+  color: #E2E8F0;
+}
+body.dark #calcAdvice {
+  background: #0F172A !important;
+  color: #CBD5E1 !important;
+}
+
 
 
 /* ===== NEWS DETAIL MODAL ===== */
@@ -3098,21 +3315,47 @@ body.dark .modal-btn.link:hover {
       <div class="tab-pane" id="tab-tools">
         <div class="tools-layout">
           <div class="tools-sidebar">
-            <div class="tool-menu-item active" data-tool="adstxt" onclick="selectTool('adstxt')">📋 Ads.txt Auditor</div>
-            <div class="tool-menu-item" data-tool="yield" onclick="selectTool('yield')">🧮 Yield Calculator</div>
-            <div class="tool-menu-item" data-tool="prebid" onclick="selectTool('prebid')">⚙️ Prebid Config Gen</div>
-            <div class="tool-menu-item" data-tool="vast" onclick="selectTool('vast')">📺 VAST/VPAID Resolver</div>
+            <div class="tool-menu-item active" data-tool="adstxt" onclick="selectTool('adstxt')">
+              📋 Ads.txt Auditor
+              <span class="tool-menu-sub">Verify seller permissions</span>
+            </div>
+            <div class="tool-menu-item" data-tool="yield" onclick="selectTool('yield')">
+              🧮 Yield Calculator
+              <span class="tool-menu-sub">Model floor & CPM uplift</span>
+            </div>
+            <div class="tool-menu-item" data-tool="prebid" onclick="selectTool('prebid')">
+              ⚙️ Prebid Config Gen
+              <span class="tool-menu-sub">Build multi-SSP wrapper</span>
+            </div>
+            <div class="tool-menu-item" data-tool="vast" onclick="selectTool('vast')">
+              📺 VAST/VPAID Resolver
+              <span class="tool-menu-sub">Decode video ad errors</span>
+            </div>
           </div>
           <div class="tool-content">
             <!-- Ads.txt Auditor -->
             <div class="tool-pane active" id="tool-adstxt">
               <div class="tool-title">Ads.txt Syntax Auditor</div>
-              <div class="tool-desc">Paste lines from your domain's ads.txt file below to check formatting and verify partner authorization rules.</div>
-              <div class="form-group">
-                <label>Ads.txt Records</label>
-                <textarea id="adstxtInput" class="form-control" rows="6" placeholder="google.com, pub-1234567890, DIRECT, f08c47fec0942fa0&#10;pubmatic.com, 98765, RESELLER"></textarea>
+              <div class="tool-guide-box">
+                <strong>Why this matters:</strong> <code>ads.txt</code> tells ad buyers (DSPs) which exchanges are authorized to sell your ad space. A single formatting error, typo, or lowercase tag can cause buyers to block your inventory and drop revenue.
+                <div class="tool-guide-steps">
+                  <span class="tool-step-pill">1. Paste your ads.txt or load sample</span>
+                  <span class="tool-step-pill">2. Click Audit Records</span>
+                  <span class="tool-step-pill">3. Auto-Fix formatting & copy clean lines</span>
+                </div>
               </div>
-              <button class="tool-btn" onclick="runAdsTxtAudit()">Audit Records</button>
+              <div class="form-group">
+                <label>Ads.txt Records (domain, publisher_id, DIRECT/RESELLER, cert_id)</label>
+                <textarea id="adstxtInput" class="form-control" rows="6" placeholder="google.com, pub-1234567890, DIRECT, f08c47fec0942fa0&#10;pubmatic.com, 98765, RESELLER, 5d62403b186f2ace"></textarea>
+              </div>
+              <div class="tool-btn-row">
+                <button class="tool-btn" onclick="runAdsTxtAudit()">🔍 Audit Records</button>
+                <button class="tool-btn-sec" onclick="loadSampleAdsTxt()">📄 Load Sample Demo</button>
+                <button class="tool-btn-sec" onclick="autoFixAdsTxt()">✨ Auto-Fix Issues</button>
+                <button class="tool-btn-sec" id="copyCleanAdsTxtBtn" onclick="copyCleanAdsTxt()">📋 Copy Clean File</button>
+                <button class="tool-btn-sec" onclick="clearAdsTxt()">🗑️ Clear</button>
+                <button class="tool-btn-sec" onclick="askRiaAboutAdsTxt()">💬 Ask Ria to Review</button>
+              </div>
               <div id="adstxtResults" class="audit-results" style="display:none">
                 <div class="audit-summary">
                   <div class="audit-stat">Scanned: <span class="num" id="statScanned">0</span></div>
@@ -3123,7 +3366,7 @@ body.dark .modal-btn.link:hover {
                 <div class="audit-table-wrap">
                   <table class="audit-table">
                     <thead>
-                      <tr><th style="width:50px">Line</th><th>Record</th><th style="width:80px">Status</th><th>Issue/Recommendation</th></tr>
+                      <tr><th style="width:45px">Line</th><th>Record</th><th style="width:85px">Status</th><th>Issue / Action Needed</th></tr>
                     </thead>
                     <tbody id="auditTableBody"></tbody>
                   </table>
@@ -3134,7 +3377,9 @@ body.dark .modal-btn.link:hover {
             <!-- Yield Calculator -->
             <div class="tool-pane" id="tool-yield">
               <div class="tool-title">Yield Optimization Calculator</div>
-              <div class="tool-desc">Simulate monthly revenue uplift by adjusting pageviews, ad units per page, CPM, and floor optimizations.</div>
+              <div class="tool-guide-box">
+                <strong>Why this matters:</strong> Raising floor prices increases CPM, but setting floors too high lowers fill rate. Use this simulator to find the sweet spot that grows monthly revenue <em>before</em> changing Google Ad Manager rules.
+              </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
                 <div>
                   <div class="form-group">
@@ -3178,7 +3423,7 @@ body.dark .modal-btn.link:hover {
                     <strong style="font-size:12px;color:#16A34A" id="calcProjRev">$65,250.00</strong>
                   </div>
                   <div style="display:flex;justify-content:space-between;margin-top:4px;padding-top:4px">
-                    <span style="font-size:13px;font-weight:700;color:#0F172A">Net Monthly Uplift:</span>
+                    <span style="font-size:13px;font-weight:700">Net Monthly Uplift:</span>
                     <strong style="font-size:14px;color:#16A34A" id="calcNetUplift">+$5,250.00</strong>
                   </div>
                   <div style="font-size:11px;color:#64748B;line-height:1.45;margin-top:8px;padding:8px;background:#fff;border-radius:6px;border:1px solid rgba(99,102,241,0.08)" id="calcAdvice">
@@ -3190,12 +3435,55 @@ body.dark .modal-btn.link:hover {
 
             <!-- Prebid Wrapper Generator -->
             <div class="tool-pane" id="tool-prebid">
-              <div class="tool-title">Prebid.js Config Generator</div>
-              <div class="tool-desc">Select bidder, parameters, and sizes to output a production-ready Prebid.js setup.</div>
-              <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:20px">
+              <div class="tool-title">Prebid.js Wrapper Config Generator</div>
+              <div class="tool-guide-box">
+                <strong>Why this matters:</strong> A Prebid wrapper runs a live mini-auction across multiple SSPs (AppNexus, Magnite, PubMatic, Index Exchange) <em>before</em> Google Ad Manager loads—forcing buyers to compete and lifting CPMs.
+                <div class="tool-guide-steps">
+                  <span class="tool-step-pill">1. Pick bidder & enter IDs</span>
+                  <span class="tool-step-pill">2. Click + Add Bidder to Stack</span>
+                  <span class="tool-step-pill">3. Copy error-free JS into your site</span>
+                </div>
+              </div>
+              <div class="tool-btn-row">
+                <button class="tool-btn-sec" onclick="loadPrebidDemoStack()">⚡ Load 3-Bidder Demo Stack</button>
+                <button class="tool-btn-sec" onclick="resetPrebidStack()">🔄 Reset Stack</button>
+                <button class="tool-btn-sec" onclick="askRiaAboutPrebid()">💬 Ask Ria to Review Config</button>
+              </div>
+              <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:20px">
                 <div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                    <div class="form-group">
+                      <label>Ad Unit Code (DOM Slot ID)</label>
+                      <input type="text" id="pbAdUnit" class="form-control" value="div-gpt-ad-12345" oninput="generatePrebidConfig()">
+                    </div>
+                    <div class="form-group">
+                      <label>Timeout / Granularity</label>
+                      <div style="display:flex;gap:6px">
+                        <select id="pbTimeout" class="form-control" onchange="generatePrebidConfig()">
+                          <option value="1000">1000ms (Fast)</option>
+                          <option value="1200" selected>1200ms (Balanced)</option>
+                          <option value="1500">1500ms (Max Fill)</option>
+                        </select>
+                        <select id="pbGranularity" class="form-control" onchange="generatePrebidConfig()">
+                          <option value="dense" selected>dense</option>
+                          <option value="auto">auto</option>
+                          <option value="high">high</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
                   <div class="form-group">
-                    <label>Bidder Adapter</label>
+                    <label>Placement Sizes</label>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:2px">
+                      <label style="display:flex;align-items:center;gap:4px;font-weight:normal;text-transform:none"><input type="checkbox" class="pbSize" value="300x250" checked onchange="generatePrebidConfig()"> 300x250</label>
+                      <label style="display:flex;align-items:center;gap:4px;font-weight:normal;text-transform:none"><input type="checkbox" class="pbSize" value="728x90" checked onchange="generatePrebidConfig()"> 728x90</label>
+                      <label style="display:flex;align-items:center;gap:4px;font-weight:normal;text-transform:none"><input type="checkbox" class="pbSize" value="300x600" onchange="generatePrebidConfig()"> 300x600</label>
+                      <label style="display:flex;align-items:center;gap:4px;font-weight:normal;text-transform:none"><input type="checkbox" class="pbSize" value="970x250" onchange="generatePrebidConfig()"> 970x250</label>
+                      <label style="display:flex;align-items:center;gap:4px;font-weight:normal;text-transform:none"><input type="checkbox" class="pbSize" value="320x50" onchange="generatePrebidConfig()"> 320x50</label>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Add Bidder Adapter</label>
                     <select id="pbBidder" class="form-control" onchange="updatePrebidParams()">
                       <option value="appnexus">AppNexus / Xandr</option>
                       <option value="rubicon">Rubicon Project / Magnite</option>
@@ -3203,30 +3491,24 @@ body.dark .modal-btn.link:hover {
                       <option value="ix">Index Exchange</option>
                     </select>
                   </div>
-                  <div class="form-group">
-                    <label>Ad Unit Code (DOM Slot ID)</label>
-                    <input type="text" id="pbAdUnit" class="form-control" value="div-gpt-ad-12345">
-                  </div>
-                  <div class="form-group">
-                    <label>Placement Sizes (e.g. 300x250, 728x90)</label>
-                    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
-                      <label style="display:flex;align-items:center;gap:4px;font-weight:normal;text-transform:none"><input type="checkbox" class="pbSize" value="300x250" checked> 300x250</label>
-                      <label style="display:flex;align-items:center;gap:4px;font-weight:normal;text-transform:none"><input type="checkbox" class="pbSize" value="728x90" checked> 728x90</label>
-                      <label style="display:flex;align-items:center;gap:4px;font-weight:normal;text-transform:none"><input type="checkbox" class="pbSize" value="300x600"> 300x600</label>
-                      <label style="display:flex;align-items:center;gap:4px;font-weight:normal;text-transform:none"><input type="checkbox" class="pbSize" value="970x250"> 970x250</label>
-                    </div>
-                  </div>
                   <div id="pbParamInputs">
                     <!-- Dynamic parameters based on bidder -->
                   </div>
-                  <button class="tool-btn" onclick="generatePrebidConfig()" style="margin-top:10px">Generate Code</button>
+                  <div class="tool-btn-row" style="margin-top:8px">
+                    <button class="tool-btn" onclick="addBidderToPrebidStack()">➕ Add Bidder to Wrapper</button>
+                    <button class="tool-btn-sec" onclick="generatePrebidConfig()">⚙️ Refresh Code</button>
+                  </div>
+                  <div style="margin-top:10px">
+                    <div style="font-size:10.5px;font-weight:700;color:#64748B;text-transform:uppercase">Active Bidders in This Ad Unit</div>
+                    <div id="pbBidderStack" class="pb-bidder-stack"></div>
+                  </div>
                 </div>
                 
                 <div>
-                  <div style="font-size:11px;font-weight:700;color:#64748B;text-transform:uppercase;margin-bottom:4px">Generated Wrapper Code</div>
+                  <div style="font-size:11px;font-weight:700;color:#64748B;text-transform:uppercase;margin-bottom:4px">Production-Ready Prebid.js Code</div>
                   <div class="code-wrapper">
-                    <button class="copy-btn" onclick="copyPrebidCode()">Copy</button>
-                    <pre class="code-display" id="pbOutputCode">// Select settings above and click Generate Code</pre>
+                    <button class="copy-btn" id="pbCopyBtn" onclick="copyPrebidCode()">Copy</button>
+                    <pre class="code-display" id="pbOutputCode" style="max-height:360px">// Generating Prebid.js configuration...</pre>
                   </div>
                 </div>
               </div>
@@ -3235,27 +3517,74 @@ body.dark .modal-btn.link:hover {
             <!-- VAST/VPAID Resolver -->
             <div class="tool-pane" id="tool-vast">
               <div class="tool-title">VAST/VPAID Error Reference Resolver</div>
-              <div class="tool-desc">Select an IAB VAST error code to understand its root causes and get clear instructions to resolve it.</div>
-              <div class="form-group">
-                <label>Select VAST Error Code</label>
-                <select id="vastErrorCode" class="form-control" onchange="resolveVastError()">
-                  <option value="">-- Choose VAST Code --</option>
-                  <option value="100">VAST 100: XML Parsing Error</option>
-                  <option value="301">VAST 301: VAST Redirect Timeout</option>
-                  <option value="303">VAST 303: No Ad Returned (Empty VAST)</option>
-                  <option value="400">VAST 400: General Linear Error</option>
-                  <option value="402">VAST 402: Video Playback Error / Timeout</option>
-                  <option value="901">VAST 901: General VPAID Error</option>
-                </select>
+              <div class="tool-guide-box">
+                <strong>Why this matters:</strong> Whenever a video ad fails to load or play, the video player fires a numeric IAB VAST error code (like <code>303</code> or <code>400</code>). Look up any error code here to understand its revenue impact and exact AdOps fix.
+                <div class="tool-guide-steps">
+                  <span class="tool-step-pill">1. Click a common error or enter code</span>
+                  <span class="tool-step-pill">2. Read plain-English cause & fix</span>
+                  <span class="tool-step-pill">3. Ask Ria if you need tag debugging</span>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:10.5px;font-weight:700;color:#64748B;text-transform:uppercase;margin-bottom:6px">Quick Lookup — Most Common Video Errors</div>
+                <div class="tool-chip-row" id="vastQuickChips">
+                  <button class="tool-chip active" onclick="selectVastCode('303')">303 · No Ad Returned</button>
+                  <button class="tool-chip" onclick="selectVastCode('301')">301 · Redirect Timeout</button>
+                  <button class="tool-chip" onclick="selectVastCode('400')">400 · Linear Error</button>
+                  <button class="tool-chip" onclick="selectVastCode('402')">402 · Media Timeout</button>
+                  <button class="tool-chip" onclick="selectVastCode('403')">403 · Unsupported Format</button>
+                  <button class="tool-chip" onclick="selectVastCode('100')">100 · XML Parsing</button>
+                  <button class="tool-chip" onclick="selectVastCode('200')">200 · Trafficking Error</button>
+                  <button class="tool-chip" onclick="selectVastCode('901')">901 · VPAID Error</button>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:180px 1fr;gap:12px">
+                <div class="form-group" style="margin-bottom:0">
+                  <label>Type Error Code</label>
+                  <input type="text" id="vastCodeSearch" class="form-control" placeholder="e.g. 303, 403..." oninput="searchVastCode(this.value)">
+                </div>
+                <div class="form-group" style="margin-bottom:0">
+                  <label>Or Select Any IAB VAST Code</label>
+                  <select id="vastErrorCode" class="form-control" onchange="resolveVastError()">
+                    <option value="">-- Choose VAST Code --</option>
+                    <option value="100">VAST 100: XML Parsing Error</option>
+                    <option value="101">VAST 101: VAST Schema Validation Error</option>
+                    <option value="102">VAST 102: VAST Version Not Supported</option>
+                    <option value="200">VAST 200: Trafficking Error</option>
+                    <option value="201">VAST 201: Video Player Expecting Different Linearity</option>
+                    <option value="202">VAST 202: Video Player Expecting Different Duration</option>
+                    <option value="203">VAST 203: Video Player Expecting Different Size</option>
+                    <option value="300">VAST 300: General Wrapper Error</option>
+                    <option value="301">VAST 301: VAST Redirect Timeout</option>
+                    <option value="302">VAST 302: Wrapper Limit Reached</option>
+                    <option value="303" selected>VAST 303: No Ad Returned (Empty VAST)</option>
+                    <option value="400">VAST 400: General Linear Error</option>
+                    <option value="401">VAST 401: File Not Found</option>
+                    <option value="402">VAST 402: Video Playback / Media Load Timeout</option>
+                    <option value="403">VAST 403: Could Not Find Supported MediaFile</option>
+                    <option value="405">VAST 405: Problem Displaying MediaFile (CORS / Codec)</option>
+                    <option value="500">VAST 500: General NonLinear Ads Error</option>
+                    <option value="600">VAST 600: General Companion Ads Error</option>
+                    <option value="900">VAST 900: Undefined Error</option>
+                    <option value="901">VAST 901: General VPAID Error</option>
+                  </select>
+                </div>
               </div>
               
-              <div id="vastResultBox" style="display:none;background:rgba(99,102,241,0.04);border:1px solid rgba(99,102,241,0.15);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px">
-                <div style="display:flex;justify-content:space-between;align-items:center">
-                  <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:#4F46E5" id="vastErrTitle">VAST Code</strong>
-                  <span id="vastErrSeverity" class="audit-status warning">Common</span>
+              <div id="vastResultBox" class="vast-result-card" style="display:none">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                  <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:#4F46E5" id="vastErrTitle">VAST Code 303</strong>
+                  <div style="display:flex;gap:6px;align-items:center">
+                    <span id="vastErrImpact" class="audit-status warning">Revenue Risk</span>
+                    <span id="vastErrSeverity" class="audit-status error">High Impact</span>
+                  </div>
                 </div>
-                <div style="font-size:12px;line-height:1.5"><strong style="color:#0F172A">Technical Root Cause:</strong> <span id="vastErrCause">...</span></div>
-                <div style="font-size:12px;line-height:1.5"><strong style="color:#0F172A">Ops Action Plan:</strong><div id="vastErrFix" style="margin-top:4px">...</div></div>
+                <div class="vast-plain-box" id="vastErrPlain">...</div>
+                <div style="font-size:12px;line-height:1.5"><strong>Technical Root Cause:</strong> <span id="vastErrCause">...</span></div>
+                <div style="font-size:12px;line-height:1.55"><strong>AdOps Action Plan:</strong><div id="vastErrFix" style="margin-top:4px">...</div></div>
+                <div>
+                  <button class="tool-btn-sec" onclick="askRiaAboutVast()">💬 Ask Ria How to Debug This Code</button>
+                </div>
               </div>
             </div>
           </div>
@@ -3958,9 +4287,12 @@ async function init() {
   loadNews();
   setInterval(loadNews, 300000);
   
-  // Set up initial tools tab views
+  // Set up initial tools tab views so everything is ready & live on open
   if (typeof updatePrebidParams === 'function') updatePrebidParams();
+  if (typeof loadPrebidDemoStack === 'function') loadPrebidDemoStack();
   if (typeof updateYieldCalc === 'function') updateYieldCalc();
+  if (typeof loadSampleAdsTxt === 'function') loadSampleAdsTxt();
+  if (typeof resolveVastError === 'function') resolveVastError();
 }
 setTimeout(init, 100);
 
@@ -4744,6 +5076,16 @@ function escapeHtml(text) {
 }
 
 // ===== ADOPS TOOLS TAB SCRIPTS =====
+function escapeHtmlSafe(text) {
+  if (!text) return '';
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function selectTool(toolName) {
   document.querySelectorAll('.tool-menu-item').forEach(el => {
     el.classList.toggle('active', el.getAttribute('data-tool') === toolName);
@@ -4753,13 +5095,101 @@ function selectTool(toolName) {
   });
 }
 
+// --- 1. ADS.TXT AUDITOR ---
+const SAMPLE_ADSTXT = `# Sample Publisher Ads.txt (Includes intentional bugs to demo)
+google.com, pub-3829104721839012, DIRECT, f08c47fec0942fa0
+rubiconproject.com, 14562, reseller, 0bfd66d529a55803
+pubmatic.com, 158210, DIRECT
+google.com, pub-3829104721839012, DIRECT, f08c47fec0942fa0
+invalidexchange, 99123, DIRECT
+appnexus.com, 4412, PARTNER, f5ab79cb980f11d1
+OWNERDOMAIN=publisher-example.com`;
+
+function loadSampleAdsTxt() {
+  const input = document.getElementById('adstxtInput');
+  if (!input) return;
+  input.value = SAMPLE_ADSTXT;
+  runAdsTxtAudit();
+}
+
+function clearAdsTxt() {
+  const input = document.getElementById('adstxtInput');
+  const resultsDiv = document.getElementById('adstxtResults');
+  if (input) input.value = '';
+  if (resultsDiv) resultsDiv.style.display = 'none';
+}
+
+function autoFixAdsTxt() {
+  const input = document.getElementById('adstxtInput');
+  if (!input || !input.value.trim()) {
+    loadSampleAdsTxt();
+    return;
+  }
+  const seen = new Set();
+  const cleaned = [];
+  input.value.split('\n').forEach(line => {
+    const raw = line.trim();
+    if (!raw) return;
+    if (raw.startsWith('#') || /^[A-Z]+\s*=/.test(raw.toUpperCase())) {
+      const normalizedVar = raw.startsWith('#') ? raw : raw.replace(/^([a-zA-Z]+)\s*=\s*/, (_, k) => k.toUpperCase() + '=');
+      if (!seen.has(normalizedVar)) {
+        seen.add(normalizedVar);
+        cleaned.push(normalizedVar);
+      }
+      return;
+    }
+    const parts = raw.split(',').map(p => p.trim());
+    if (parts.length >= 3) {
+      parts[0] = parts[0].toLowerCase();
+      if (parts[2].toUpperCase() === 'DIRECT' || parts[2].toUpperCase() === 'RESELLER') {
+        parts[2] = parts[2].toUpperCase();
+      }
+      const norm = parts.join(', ');
+      if (!seen.has(norm)) {
+        seen.add(norm);
+        cleaned.push(norm);
+      }
+    } else {
+      cleaned.push(raw);
+    }
+  });
+  input.value = cleaned.join('\n');
+  runAdsTxtAudit();
+}
+
+function copyCleanAdsTxt() {
+  const input = document.getElementById('adstxtInput');
+  const btn = document.getElementById('copyCleanAdsTxtBtn');
+  if (!input || !input.value.trim()) return;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(input.value).then(() => {
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      }
+    });
+  }
+}
+
+function askRiaAboutAdsTxt() {
+  const text = (document.getElementById('adstxtInput')?.value || '').trim();
+  const errCount = document.getElementById('statErr')?.textContent || '0';
+  const warnCount = document.getElementById('statWarn')?.textContent || '0';
+  if (!text) {
+    askRiaAbout('Explain what ads.txt is, common mistakes publishers make, and how to validate DIRECT vs RESELLER rows.');
+  } else {
+    askRiaAbout(`Audit these ads.txt lines (${errCount} errors, ${warnCount} warnings detected) and tell me what to fix:\n${text.slice(0, 600)}`);
+  }
+}
+
 function runAdsTxtAudit() {
   const text = document.getElementById('adstxtInput').value;
   const resultsDiv = document.getElementById('adstxtResults');
   const tableBody = document.getElementById('auditTableBody');
   
   if (!text.trim()) {
-    alert('Please paste ads.txt lines first.');
+    resultsDiv.style.display = 'none';
     return;
   }
   
@@ -4767,6 +5197,8 @@ function runAdsTxtAudit() {
   tableBody.innerHTML = '';
   
   const lines = text.split('\n');
+  const seenRecords = new Set();
+  const validDirectives = ['CONTACT=', 'OWNERDOMAIN=', 'MANAGERDOMAIN=', 'SUBDOMAIN=', 'INVENTORYPARTNERDOMAIN='];
   let scanned = 0, valid = 0, warn = 0, err = 0;
   
   lines.forEach((line, index) => {
@@ -4775,45 +5207,67 @@ function runAdsTxtAudit() {
     if (rawLine.startsWith('#')) return; 
     
     scanned++;
-    const parts = rawLine.split(',').map(p => p.trim());
+    const upperLine = rawLine.toUpperCase();
     let status = 'valid';
-    let message = 'Record is valid and follows IAB specification.';
-    
-    if (parts.length < 3) {
-      status = 'error';
-      message = 'Invalid record format. Must have at least 3 fields: Exchange Domain, Publisher ID, Relationship.';
-      err++;
+    let message = 'Valid IAB ads.txt entry.';
+
+    // Check variable directives (e.g., OWNERDOMAIN=example.com)
+    if (validDirectives.some(d => upperLine.startsWith(d))) {
+      status = 'valid';
+      message = 'Valid IAB metadata directive.';
+      valid++;
     } else {
-      const domain = parts[0];
-      const pubId = parts[1];
-      const relation = parts[2];
-      const certId = parts[3] || '';
-      
-      if (!domain.includes('.')) {
+      const parts = rawLine.split(',').map(p => p.trim());
+      const normKey = parts.map(p => p.toLowerCase()).join(',');
+      if (parts.length < 3) {
         status = 'error';
-        message = 'Invalid Domain format in field 1 (e.g. missing dot).';
+        message = 'Missing required fields. Needs: domain, publisher_id, DIRECT or RESELLER.';
         err++;
-      } else if (relation.toUpperCase() !== 'DIRECT' && relation.toUpperCase() !== 'RESELLER') {
-        status = 'error';
-        message = `Invalid Relationship type in field 3: "${relation}". Must be DIRECT or RESELLER.`;
-        err++;
-      } else if (relation !== 'DIRECT' && relation !== 'RESELLER') {
-        status = 'warning';
-        message = `Relationship type should be uppercase: use "${relation.toUpperCase()}" instead of "${relation}".`;
-        warn++;
-      } else if (certId && certId.includes(' ')) {
-        status = 'warning';
-        message = 'Certification Authority ID contains spaces, verify compliance.';
-        warn++;
       } else {
-        valid++;
+        const domain = parts[0];
+        const pubId = parts[1];
+        const relation = parts[2];
+        const certId = parts[3] || '';
+        
+        if (!domain.includes('.') || /\s/.test(domain)) {
+          status = 'error';
+          message = 'Invalid exchange domain (must look like domain.com with no spaces).';
+          err++;
+        } else if (!pubId) {
+          status = 'error';
+          message = 'Missing Publisher Account ID in field 2.';
+          err++;
+        } else if (relation.toUpperCase() !== 'DIRECT' && relation.toUpperCase() !== 'RESELLER') {
+          status = 'error';
+          message = `Invalid relationship "${escapeHtmlSafe(relation)}". Must be DIRECT or RESELLER.`;
+          err++;
+        } else if (seenRecords.has(normKey)) {
+          status = 'warning';
+          message = 'Duplicate entry — click "Auto-Fix Issues" to deduplicate.';
+          warn++;
+        } else if (relation !== 'DIRECT' && relation !== 'RESELLER') {
+          status = 'warning';
+          message = `Must be UPPERCASE (${relation.toUpperCase()}). Click "Auto-Fix Issues" to fix.`;
+          warn++;
+        } else if (!certId) {
+          status = 'warning';
+          message = 'Missing field 4 (TAG/Certification Authority ID). Recommended for full DSP verification.';
+          warn++;
+        } else if (/\s/.test(certId)) {
+          status = 'warning';
+          message = 'Certification Authority ID contains spaces; verify ID.';
+          warn++;
+        } else {
+          valid++;
+        }
+        seenRecords.add(normKey);
       }
     }
     
     const row = document.createElement('tr');
     row.innerHTML = `
       <td style="font-weight:600">${index + 1}</td>
-      <td style="font-family:monospace;font-size:10px">${escapeHtml(rawLine)}</td>
+      <td style="font-family:monospace;font-size:10px">${escapeHtmlSafe(rawLine)}</td>
       <td><span class="audit-status ${status}">${status.toUpperCase()}</span></td>
       <td>${message}</td>
     `;
@@ -4826,6 +5280,7 @@ function runAdsTxtAudit() {
   document.getElementById('statErr').textContent = err;
 }
 
+// --- 2. YIELD CALCULATOR ---
 function updateYieldCalc() {
   const pageviews = parseInt(document.getElementById('inputPageviews').value);
   const units = parseInt(document.getElementById('inputUnits').value);
@@ -4859,16 +5314,20 @@ function updateYieldCalc() {
   
   let advice = '';
   if (netUplift > 0) {
-    advice = `💡 <strong>Yield Recommendation</strong>: By raising price floors to achieve +${uplift}% CPM, your monthly revenue is projected to grow by <strong>$${netUplift.toLocaleString(undefined, {maximumFractionDigits:0})}</strong>, despite a small fill rate drop to ${projectedFill.toFixed(1)}%. This indicates your inventory is currently underpriced. Apply new floors in Google Ad Manager.`;
+    advice = `💡 <strong>Yield Recommendation</strong>: Raising floors to achieve +${uplift}% CPM is projected to grow monthly revenue by <strong>$${netUplift.toLocaleString(undefined, {maximumFractionDigits:0})}</strong>, despite fill settling at ${projectedFill.toFixed(1)}%. Test in Google Ad Manager Unified Pricing Rules.`;
   } else {
-    advice = `⚠️ <strong>Yield Warning</strong>: Raising price floors is projected to reduce fill rate too aggressively, causing a net revenue loss of <strong>$${Math.abs(netUplift).toLocaleString(undefined, {maximumFractionDigits:0})}</strong>. Keep current price floors or add additional SSP partners instead to increase bidding density without reducing fill.`;
+    advice = `⚠️ <strong>Yield Warning</strong>: Raising floors this aggressively shrinks fill too much, causing a projected net loss of <strong>$${Math.abs(netUplift).toLocaleString(undefined, {maximumFractionDigits:0})}</strong>. Keep floors steady or add more SSP bidders instead.`;
   }
   document.getElementById('calcAdvice').innerHTML = advice;
 }
 
+// --- 3. PREBID WRAPPER GENERATOR ---
+let prebidBidderStack = [];
+
 function updatePrebidParams() {
   const bidder = document.getElementById('pbBidder').value;
   const container = document.getElementById('pbParamInputs');
+  if (!container) return;
   
   let html = '';
   if (bidder === 'appnexus') {
@@ -4919,36 +5378,82 @@ function updatePrebidParams() {
   container.innerHTML = html;
 }
 
-function generatePrebidConfig() {
+function readCurrentBidderEntry() {
   const bidder = document.getElementById('pbBidder').value;
-  const slot = document.getElementById('pbAdUnit').value;
+  let params = {};
+  if (bidder === 'appnexus') {
+    params.placementId = parseInt(document.getElementById('param_placementId')?.value || '23456789', 10);
+  } else if (bidder === 'rubicon') {
+    params.accountId = parseInt(document.getElementById('param_accountId')?.value || '1001', 10);
+    params.siteId = parseInt(document.getElementById('param_siteId')?.value || '2002', 10);
+    params.zoneId = parseInt(document.getElementById('param_zoneId')?.value || '3003', 10);
+  } else if (bidder === 'pubmatic') {
+    params.publisherId = document.getElementById('param_publisherId')?.value || '9999';
+    params.adSlot = document.getElementById('param_adSlot')?.value || 'div-slot-1@300x250';
+  } else if (bidder === 'ix') {
+    params.siteId = document.getElementById('param_siteId')?.value || '8888';
+    const sz = document.getElementById('param_sizeId')?.value;
+    if (sz && sz.includes('x')) params.size = sz.split('x').map(Number);
+  }
+  return { bidder, params };
+}
+
+function addBidderToPrebidStack() {
+  const entry = readCurrentBidderEntry();
+  const idx = prebidBidderStack.findIndex(b => b.bidder === entry.bidder);
+  if (idx >= 0) prebidBidderStack[idx] = entry;
+  else prebidBidderStack.push(entry);
+  renderPrebidStackChips();
+  generatePrebidConfig();
+}
+
+function removePrebidBidder(index) {
+  prebidBidderStack.splice(index, 1);
+  renderPrebidStackChips();
+  generatePrebidConfig();
+}
+
+function loadPrebidDemoStack() {
+  prebidBidderStack = [
+    { bidder: 'appnexus', params: { placementId: 23456789 } },
+    { bidder: 'rubicon', params: { accountId: 1001, siteId: 2002, zoneId: 3003 } },
+    { bidder: 'pubmatic', params: { publisherId: '9999', adSlot: 'div-slot-1@300x250' } }
+  ];
+  renderPrebidStackChips();
+  generatePrebidConfig();
+}
+
+function resetPrebidStack() {
+  prebidBidderStack = [];
+  renderPrebidStackChips();
+  generatePrebidConfig();
+}
+
+function renderPrebidStackChips() {
+  const container = document.getElementById('pbBidderStack');
+  if (!container) return;
+  if (prebidBidderStack.length === 0) {
+    container.innerHTML = '<span style="font-size:11px;color:#94A3B8">Using selected single bidder above (click "+ Add Bidder" to combine multiple SSPs).</span>';
+    return;
+  }
+  container.innerHTML = prebidBidderStack.map((b, i) => `
+    <span class="pb-bidder-tag">${escapeHtmlSafe(b.bidder)} <button type="button" onclick="removePrebidBidder(${i})" title="Remove">×</button></span>
+  `).join('');
+}
+
+function generatePrebidConfig() {
+  const slot = document.getElementById('pbAdUnit')?.value || 'div-gpt-ad-12345';
+  const timeout = parseInt(document.getElementById('pbTimeout')?.value || '1200', 10);
+  const granularity = document.getElementById('pbGranularity')?.value || 'dense';
   
   const sizes = [];
   document.querySelectorAll('.pbSize:checked').forEach(cb => {
     const parts = cb.value.split('x').map(Number);
     sizes.push(parts);
   });
+  if (sizes.length === 0) sizes.push([300, 250]);
   
-  if (sizes.length === 0) {
-    alert('Please check at least one placement size.');
-    return;
-  }
-  
-  let params = {};
-  if (bidder === 'appnexus') {
-    params.placementId = parseInt(document.getElementById('param_placementId').value);
-  } else if (bidder === 'rubicon') {
-    params.accountId = parseInt(document.getElementById('param_accountId').value);
-    params.siteId = parseInt(document.getElementById('param_siteId').value);
-    params.zoneId = parseInt(document.getElementById('param_zoneId').value);
-  } else if (bidder === 'pubmatic') {
-    params.publisherId = document.getElementById('param_publisherId').value;
-    params.adSlot = document.getElementById('param_adSlot').value;
-  } else if (bidder === 'ix') {
-    params.siteId = document.getElementById('param_siteId').value;
-    const sz = document.getElementById('param_sizeId').value;
-    if (sz) params.size = sz.split('x').map(Number);
-  }
+  const bids = prebidBidderStack.length > 0 ? prebidBidderStack : [readCurrentBidderEntry()];
   
   const config = {
     code: slot,
@@ -4957,114 +5462,235 @@ function generatePrebidConfig() {
         sizes: sizes
       }
     },
-    bids: [{
-      bidder: bidder,
-      params: params
-    }]
+    bids: bids
   };
   
-  const code = `// Prebid.js Ad Unit Configuration
+  const code = `// Prebid.js Header Bidding Ad Unit (${bids.length} bidder${bids.length > 1 ? 's' : ''})
 var adUnits = [
-  ${JSON.stringify(config, null, 4)}
+${JSON.stringify(config, null, 2)}
 ];
 
-// Configure global Prebid.js options
-pbjs.setConfig({
-    bidderTimeout: 1000,
-    priceGranularity: 'dense',
+pbjs.que.push(function() {
+  pbjs.addAdUnits(adUnits);
+  pbjs.setConfig({
+    bidderTimeout: ${timeout},
+    priceGranularity: '${granularity}',
     enableSendAllBids: true,
     userSync: {
-        filterSettings: {
-            iframe: {
-                bidders: '*',
-                filter: 'include'
-            }
-        }
+      syncDelay: 3000,
+      syncsPerBidder: 5,
+      filterSettings: {
+        iframe: { bidders: '*', filter: 'include' }
+      }
     }
+  });
 });`;
   
-  document.getElementById('pbOutputCode').textContent = code;
+  const outEl = document.getElementById('pbOutputCode');
+  if (outEl) outEl.textContent = code;
 }
 
 function copyPrebidCode() {
   const code = document.getElementById('pbOutputCode').textContent;
-  navigator.clipboard.writeText(code).then(() => {
-    alert('Prebid wrapper configuration copied to clipboard.');
-  });
+  const btn = document.getElementById('pbCopyBtn');
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(code).then(() => {
+      if (btn) {
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+      }
+    });
+  }
+}
+
+function askRiaAboutPrebid() {
+  const timeout = document.getElementById('pbTimeout')?.value || '1200';
+  const names = (prebidBidderStack.length > 0 ? prebidBidderStack : [readCurrentBidderEntry()]).map(b => b.bidder).join(', ');
+  askRiaAbout(`Review this Prebid.js setup (bidders: ${names}, timeout: ${timeout}ms) — what latency or yield optimizations should we make before deploying?`);
+}
+
+// --- 4. VAST / VPAID ERROR RESOLVER ---
+const VAST_CODES = {
+  '100': {
+    sev: 'Common', cls: 'warning', impact: 'Ad Dropped · Medium Risk',
+    plain: 'The video player received broken or unreadable XML code from the ad tag, so it skipped the ad.',
+    cause: 'Malformed VAST XML returned by the SSP/DSP, unescaped "&" symbols inside tracking URLs, or truncated server response.',
+    fix: '1. Open the raw VAST tag URL directly in Chrome to spot XML syntax errors.<br>2. Ensure any "&" inside tracking pixels is encoded as <code>&amp;amp;</code>.<br>3. Ask the demand partner to validate their VAST response.'
+  },
+  '101': {
+    sev: 'Common', cls: 'warning', impact: 'Ad Dropped · Medium Risk',
+    plain: 'The XML is readable, but it breaks the official IAB VAST structure rules (missing required tags).',
+    cause: 'VAST response failed IAB XML Schema validation (missing <code>&lt;MediaFile&gt;</code>, <code>&lt;Impression&gt;</code>, or required attributes).',
+    fix: '1. Run the tag through an IAB VAST Validator.<br>2. Check for missing duration or invalid ID fields in the buyer creative.<br>3. Have the DSP re-traffic the creative.'
+  },
+  '102': {
+    sev: 'Low', cls: 'warning', impact: 'Compatibility Skip',
+    plain: 'The ad server sent a newer/older VAST version that this video player cannot understand.',
+    cause: 'Video player only supports VAST 2.0/3.0, while the buyer returned VAST 4.x tags.',
+    fix: '1. Check player SDK settings (e.g. Google IMA SDK version).<br>2. Request VAST 3.0 or 4.0 fallback tags from the SSP.'
+  },
+  '200': {
+    sev: 'High', cls: 'error', impact: 'Campaign Delivery Blocked',
+    plain: 'A campaign setup mismatch in the ad server prevented the booked video ad from playing.',
+    cause: 'Trafficking conflict between player capabilities and the ad tag (wrong player position, ad type mismatch, or invalid creative configuration).',
+    fix: '1. Verify line item & creative slot settings in Google Ad Manager (Pre-roll vs Mid-roll).<br>2. Confirm whether the player expects Linear vs Non-Linear (overlay) creatives.'
+  },
+  '201': {
+    sev: 'Medium', cls: 'warning', impact: 'Format Mismatch',
+    plain: 'The player expected a full video ad (linear) or an overlay banner (non-linear), but got the opposite.',
+    cause: 'Ad unit requested Linear video, while DSP returned a Non-Linear overlay or vice-versa.',
+    fix: '1. Restrict VAST tag targeting in SSP/GAM to Linear-only video creatives.<br>2. Update player ad request parameters.'
+  },
+  '202': {
+    sev: 'Medium', cls: 'warning', impact: 'Creative Rejected',
+    plain: 'The returned video ad was longer or shorter than what the player slot allows.',
+    cause: 'Duration mismatch (e.g., DSP returned a 30s spot for a 15s max pod slot).',
+    fix: '1. Match <code>maxduration</code> in your bid request/ad tag to your GAM/SSP line-item settings.<br>2. Enable VAST creative duration filters per ad unit.'
+  },
+  '203': {
+    sev: 'Medium', cls: 'warning', impact: 'Creative Rejected',
+    plain: 'The video file resolution did not fit the size limits set by the player.',
+    cause: 'Video dimensions returned by DSP violate minimum/maximum width/height rules.',
+    fix: '1. Confirm player dimensions are explicitly passed in the VAST request (<code>sz=640x360</code>).<br>2. Relax overly strict resolution filters on mobile players.'
+  },
+  '300': {
+    sev: 'High', cls: 'error', impact: 'Lost Impression',
+    plain: 'A redirect wrapper tag pointing from one ad server to another failed for an unspecified reason.',
+    cause: 'Broken VAST wrapper chain, SSL/HTTPS mixed-content block, or dead downstream DSP endpoint.',
+    fix: '1. Ensure every redirect hop uses HTTPS.<br>2. Test the VAST URL in Chrome DevTools Network tab to find which downstream hop failed.'
+  },
+  '301': {
+    sev: 'Critical', cls: 'error', impact: 'High Revenue Leakage',
+    plain: 'The ad took too long hopping between ad servers, so the video player gave up and skipped the ad.',
+    cause: 'Slow downstream DSP response or long VAST wrapper redirect chain exceeding the player timeout.',
+    fix: '1. Increase player VAST load timeout to 3000ms–5000ms (e.g. IMA <code>vastLoadTimeout</code>).<br>2. Keep wrapper hops <= 3–4 redirects.<br>3. Pause slow third-party resellers in your waterfall/header bidding.'
+  },
+  '302': {
+    sev: 'High', cls: 'error', impact: 'Unfilled Slot',
+    plain: 'The ad redirected too many times (infinite or deep wrapper chain), so the player stopped.',
+    cause: 'Exceeded player max wrapper redirect depth (typically 4–5 hops). Often caused by daisy-chaining resellers.',
+    fix: '1. Remove circular or unnecessary reseller wrapper hops.<br>2. Prioritize DIRECT SSP integrations to cut latency and hops.'
+  },
+  '303': {
+    sev: 'High Impact', cls: 'error', impact: 'Direct Unfilled Loss',
+    plain: 'Everything worked technically, but no advertiser bought the impression—so the video played with no ad.',
+    cause: 'Empty VAST response (No Ad Returned). Often caused by high floor prices, tight geo/brand blocks, or low video demand density.',
+    fix: '1. <strong>Lower Floor CPMs 15–20%</strong> on underperforming video slots to capture filler bids.<br>2. <strong>Add 2–3 Video SSP Bidders</strong> to increase auction competition.<br>3. Check advertiser/category blocks in GAM & SSP portals.'
+  },
+  '400': {
+    sev: 'Common', cls: 'warning', impact: 'Playback Failure',
+    plain: 'The player received the video ad, tried to play it, and failed due to browser/device compatibility.',
+    cause: 'General Linear Error: corrupt MP4 stream, wrong aspect ratio, or browser autoplay policy blocking unmuted playback.',
+    fix: '1. Verify muted autoplay settings (<code>muted</code> / <code>playsinline</code> on iOS/Chrome).<br>2. Ensure standard 16:9 MP4 media files are available.<br>3. Check DevTools Console for autoplay or codec warnings.'
+  },
+  '401': {
+    sev: 'High', cls: 'error', impact: 'Dead Creative',
+    plain: 'The video file URL returned 404 Not Found—the buyer deleted or moved the video asset.',
+    cause: 'MediaFile URL returned HTTP 404 or CDN outage on the buyer side.',
+    fix: '1. Open the MediaFile URL from the VAST XML directly to confirm 404.<br>2. Pause the creative ID and notify the buyer/DSP immediately.'
+  },
+  '402': {
+    sev: 'Medium', cls: 'warning', impact: 'Latency / Drop-off',
+    plain: 'The video file started loading too slowly (heavy file size or slow CDN), so the player timed out.',
+    cause: 'Video creative download exceeded media timeout (often high-bitrate 20MB+ video on mobile connections).',
+    fix: '1. Lazy-load the video player near the viewport.<br>2. Enforce bitrate caps (~1500–2500 kbps for web/mobile) in SSP creative specs.<br>3. Increase <code>loadVideoTimeout</code> in IMA SDK if needed.'
+  },
+  '403': {
+    sev: 'Common', cls: 'warning', impact: 'Format Excluded',
+    plain: 'The buyer sent a video format (like WebM, Flash, or VPAID JS) that this device/browser cannot play.',
+    cause: 'No compatible MIME type found in <code>&lt;MediaFiles&gt;</code> for the user device (common on Safari/iOS when MP4 is missing).',
+    fix: '1. Require standard H.264 <code>video/mp4</code> assets from all video buyers.<br>2. Block legacy Flash/SWF tags and non-mobile-compatible creatives.'
+  },
+  '405': {
+    sev: 'High', cls: 'error', impact: 'Blocked Playback',
+    plain: 'Browser security (CORS) or invalid codec prevented the downloaded video file from rendering.',
+    cause: 'Missing <code>Access-Control-Allow-Origin</code> header on buyer CDN or unsupported video/audio codec.',
+    fix: '1. Check browser Network/Console tabs for CORS errors.<br>2. Ask the buyer CDN team to enable CORS headers for VAST media files.'
+  },
+  '500': {
+    sev: 'Low', cls: 'warning', impact: 'Overlay Failure',
+    plain: 'An overlay banner ad inside the video player failed to display.',
+    cause: 'General NonLinear ad error (creative image unreachable or size mismatch).',
+    fix: '1. Verify NonLinear creative asset URLs load cleanly.<br>2. Confirm player overlay dimensions match standard IAB overlay specs.'
+  },
+  '600': {
+    sev: 'Low', cls: 'warning', impact: 'Companion Missing',
+    plain: 'The video ad played fine, but the companion banner beside the player failed to load.',
+    cause: 'Companion slot ID mismatch on the page or broken companion HTML/image tag.',
+    fix: '1. Confirm companion <code>&lt;div&gt;</code> slot size matches the VAST companion dimensions (e.g. 300x250).<br>2. Usually safe to ignore if main video revenue is unaffected.'
+  },
+  '900': {
+    sev: 'Medium', cls: 'warning', impact: 'Unknown Failure',
+    plain: 'An unexpected/generic error occurred that did not map to a specific VAST code.',
+    cause: 'Undefined error from player SDK or custom wrapper script.',
+    fix: '1. Inspect browser Console errors alongside the VAST tag response.<br>2. Check VPAID/SIMID verification scripts or third-party ad blockers.'
+  },
+  '901': {
+    sev: 'Very Common', cls: 'error', impact: 'High Revenue Risk',
+    plain: 'An interactive VPAID JavaScript ad script crashed or froze inside the player.',
+    cause: 'General VPAID Error: JS creative threw a runtime exception, timed out, or failed inside a sandboxed iframe/mobile WebView.',
+    fix: '1. Verify player VPAID mode (e.g., <code>VPAIDMode.INSECURE</code> or <code>ENABLED</code> per SSP requirements).<br>2. Migrate from legacy VPAID to <strong>IAB SIMID / OMID</strong>.<br>3. Block offending heavy-script VPAID buyers.'
+  }
+};
+
+function selectVastCode(code) {
+  const sel = document.getElementById('vastErrorCode');
+  const search = document.getElementById('vastCodeSearch');
+  if (sel) sel.value = code;
+  if (search) search.value = code;
+  resolveVastError();
+}
+
+function searchVastCode(val) {
+  const clean = (val || '').trim();
+  if (VAST_CODES[clean]) {
+    const sel = document.getElementById('vastErrorCode');
+    if (sel) sel.value = clean;
+    resolveVastError();
+  }
+}
+
+function askRiaAboutVast() {
+  const code = document.getElementById('vastErrorCode')?.value || '303';
+  const entry = VAST_CODES[code];
+  const label = entry ? entry.plain : 'video ad serving error';
+  askRiaAbout(`We are seeing VAST error ${code} (${label}) in our video player. How do we diagnose which SSP or bidder is causing it and recover lost video revenue?`);
 }
 
 function resolveVastError() {
-  const code = document.getElementById('vastErrorCode').value;
+  const sel = document.getElementById('vastErrorCode');
+  const code = sel ? sel.value : '';
   const box = document.getElementById('vastResultBox');
   const title = document.getElementById('vastErrTitle');
   const severity = document.getElementById('vastErrSeverity');
+  const impact = document.getElementById('vastErrImpact');
+  const plain = document.getElementById('vastErrPlain');
   const cause = document.getElementById('vastErrCause');
   const fix = document.getElementById('vastErrFix');
   
-  if (!code) {
-    box.style.display = 'none';
+  document.querySelectorAll('#vastQuickChips .tool-chip').forEach(ch => {
+    ch.classList.toggle('active', ch.textContent.trim().startsWith(code + ' '));
+  });
+
+  if (!code || !VAST_CODES[code]) {
+    if (box) box.style.display = 'none';
     return;
   }
   
-  box.style.display = 'block';
-  title.textContent = `VAST Code ${code}`;
-  
-  let sevText = '', sevClass = '', causeText = '', fixText = '';
-  
-  if (code === '100') {
-    sevText = 'Common'; sevClass = 'warning';
-    causeText = 'XML Parsing Error. The VAST document returned by the SSP is poorly formatted, contains unescaped HTML characters, or is incomplete.';
-    fixText = `
-      1. Inspect the VAST XML feed URL in a browser to see where the XML parser fails.<br>
-      2. Contact the demand partner and ask them to validate their VAST XML response using an XML parser.<br>
-      3. Ensure no tracking pixel URLs contain unescaped '&amp;' symbols (should be encoded as '&amp;amp;').
-    `;
-  } else if (code === '301') {
-    sevText = 'Critical'; sevClass = 'error';
-    causeText = 'VAST Redirect Timeout. The player requested a wrapper redirect (e.g. from SSP to DSP), but it failed to respond within the player timeout limit.';
-    fixText = `
-      1. Increase the wrapper redirect timeout limit in your video player settings (typically recommend 3000ms–5000ms).<br>
-      2. Audit the wrapper chain length. If an ad redirects more than 3-4 times, CPM yields drop significantly.<br>
-      3. Review bidder latency reports to check if a specific bidder causes redirect loops.
-    `;
-  } else if (code === '303') {
-    sevText = 'High Impact'; sevClass = 'error';
-    causeText = 'No Ad Returned (Empty VAST response). The SSP responded successfully but had zero bid density/creatives to fill the slot. This represents lost opportunity.';
-    fixText = `
-      1. <strong>Review Floor Prices</strong>: Your floor CPM in Google Ad Manager or SSP is too high. Lower CPM floors by 15-20% to capture programmatic filler demand.<br>
-      2. <strong>Add Demand Partners</strong>: Add 2-3 additional SSPs into your video header bidding wrapper to increase bidding competition.<br>
-      3. Check buyer creative approvals in your SSP portal to see if buyers are blocked.
-    `;
-  } else if (code === '400') {
-    sevText = 'Common'; sevClass = 'warning';
-    causeText = 'General Linear Error. The video player is unable to render the creative because of size incompatibilities or media type limitations.';
-    fixText = `
-      1. Verify player size specifications (SSPs require player aspect ratio 16:9, minimum width 400px).<br>
-      2. Ensure player supports target MIME types (e.g., video/mp4, application/javascript for VPAID).<br>
-      3. Contact the buyer to ensure the creative format matches IAB linear specifications.
-    `;
-  } else if (code === '402') {
-    sevText = 'Medium'; sevClass = 'warning';
-    causeText = 'Video Playback Error. The player failed to fetch the video file or the file took too long to load, exceeding the load timeout threshold.';
-    fixText = `
-      1. Optimize page loading speed. Implement lazy-loading for the video player so it only initiates once in viewport.<br>
-      2. Ensure player dimensions match the responsive layout size correctly to avoid rendering recalculations.<br>
-      3. Check if the ad media files are hosted on slow CDN servers.
-    `;
-  } else if (code === '901') {
-    sevText = 'Very Common'; sevClass = 'error';
-    causeText = 'General VPAID Error. The JavaScript wrapper script executing inside the player threw a runtime error, timed out, or requested features the player does not support.';
-    fixText = `
-      1. Ensure player enables VPAID compatibility mode (Set player parameters: VPAIDMode = 'ENABLED').<br>
-      2. Decrease player reliance on heavy VPAID wrappers. Shift towards lighter IAB SIMID formats.<br>
-      3. Block problematic buyers or campaigns that run heavy telemetry scripts inside their creatives.
-    `;
+  const info = VAST_CODES[code];
+  if (box) box.style.display = 'flex';
+  if (title) title.textContent = `VAST Code ${code}`;
+  if (severity) {
+    severity.textContent = info.sev;
+    severity.className = `audit-status ${info.cls}`;
   }
-  
-  severity.textContent = sevText;
-  severity.className = `audit-status ${sevClass}`;
-  cause.textContent = causeText;
-  fix.innerHTML = fixText;
+  if (impact) {
+    impact.textContent = info.impact;
+    impact.className = `audit-status ${info.cls}`;
+  }
+  if (plain) plain.textContent = info.plain;
+  if (cause) cause.innerHTML = info.cause;
+  if (fix) fix.innerHTML = info.fix;
 }
 
 loadNews();
