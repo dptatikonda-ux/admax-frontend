@@ -1,0 +1,347 @@
+{
+  "schema_version": "2.0.0",
+  "data_as_of": "2026-12-03",
+  "records": [
+    {
+      "id": "ana_ctv_cpm",
+      "channel": "CTV",
+      "metric": "Average CPM",
+      "quarters": ["Q2", "Q3"],
+      "unit": "USD",
+      "periods": {
+        "Q2 2026": 19.97,
+        "Q3 2026": 20.37
+      },
+      "display_value": "Q2 $19.97 · Q3 $20.37",
+      "change": "+2.00%",
+      "change_basis": "Q2 to Q3 2026 (+2% headline)",
+      "type": "sourced",
+      "tier": "Trade press",
+      "source": "ANA Programmatic Transparency Benchmark Q3 2026, via Digiday",
+      "source_url": "https://digiday.com/media-buying/ad-tech-briefing-ctv-ad-costs-rose-nearly-20-in-q3-after-adjusting-for-quality/",
+      "source_date": "2026-12-01",
+      "scope": "Panel of 102 marketers, $175.5M spend. Not a market-wide average."
+    },
+    {
+      "id": "ana_ctv_truecpm",
+      "channel": "CTV",
+      "metric": "Quality-adjusted TrueCPM",
+      "quarters": ["Q2", "Q3"],
+      "unit": "USD",
+      "periods": {
+        "Q2 2026": 26.97,
+        "Q3 2026": 32.26
+      },
+      "display_value": "Q2 $26.97 · Q3 $32.26",
+      "change": "+19.61%",
+      "change_basis": "Q2 to Q3 2026 (nearly +20% headline)",
+      "type": "sourced",
+      "tier": "Trade press",
+      "source": "ANA Q3 2026, via urgent.news",
+      "source_url": "https://urgent.news/2026/12/01/ad-tech-briefing-ctv-ad-costs-rose-nearly-20-in-q3-after-adjusting",
+      "source_date": "2026-12-01",
+      "scope": "ANA Q3 2026 benchmark panel adjusted for viewability, IVT, MFA, and measurability."
+    },
+    {
+      "id": "ana_ctv_unmeasurable",
+      "channel": "CTV",
+      "metric": "Share of spend that could not be measured",
+      "quarters": ["Q2", "Q3"],
+      "unit": "%",
+      "periods": {
+        "Q2 2026": 16.9,
+        "Q3 2026": 24.0
+      },
+      "display_value": "Q2 16.9% · Q3 24.0%",
+      "change": "+7.1 pp",
+      "change_basis": "Q2 to Q3 2026 percentage-point change",
+      "type": "sourced",
+      "tier": "Trade press",
+      "source": "ANA Q3 2026, via Digiday",
+      "source_url": "https://digiday.com/media-buying/ad-tech-briefing-ctv-ad-costs-rose-nearly-20-in-q3-after-adjusting-for-quality/",
+      "source_date": "2026-12-01",
+      "scope": "Panel of 102 marketers, $175.5M CTV spend; unmeasurable share of tracked spend."
+    },
+    {
+      "id": "databeat_overall_yoy",
+      "channel": "All programmatic",
+      "metric": "Overall US programmatic CPM, YoY",
+      "quarters": ["Q1", "Q2"],
+      "unit": "% YoY",
+      "periods": {
+        "Jan 2026": 23.6,
+        "Mar 2026": 38.6,
+        "Apr 2026": 33.9,
+        "Jun 2026 (DataBeat via PPC Land & Playwire)": 51.0,
+        "Jun 2026 (MediaPost summary)": 24.2
+      },
+      "display_value": "Jan +23.6% · Mar +38.6% · Apr +33.9% · Jun +51.0% vs +24.2%",
+      "change": "Jun: +51.0% vs +24.2%",
+      "change_basis": "YoY (June 2026 conflict across two trade summaries)",
+      "type": "conflict",
+      "tier": "Trade press",
+      "source": "PPC Land & Playwire (+51.0%) vs MediaPost (+24.2%) on DataBeat June 2026 dataset",
+      "source_url": "https://ppc.land/us-programmatic-cpms-gain-51-year-over-year-databeat-finds/",
+      "source_date": "2026-07-01",
+      "scope": "US programmatic exchange impressions tracked by DataBeat; June 2026 YoY figure conflicts between PPC Land/Playwire (+51.0%) and MediaPost (+24.2%).",
+      "conflict_sources": [
+        {
+          "label": "DataBeat June 2026 (+51.0% YoY)",
+          "value": "+51.0% YoY",
+          "source": "PPC Land & Playwire",
+          "url": "https://ppc.land/us-programmatic-cpms-gain-51-year-over-year-databeat-finds/",
+          "alt_url": "https://www.playwire.com/blog/programmatic-cpms-up-51-yoy"
+        },
+        {
+          "label": "MediaPost summary (+24.2% YoY)",
+          "value": "+24.2% YoY",
+          "source": "MediaPost",
+          "url": "https://www.mediapost.com/publications/article/416271/programmatic-shift-impact-of-agentic-media-buying.html"
+        }
+      ]
+    },
+    {
+      "id": "databeat_jan_mom",
+      "channel": "All programmatic",
+      "metric": "Post-holiday CPM change, Jan 2026 MoM",
+      "quarters": ["Q1"],
+      "unit": "% MoM",
+      "periods": {
+        "Overall Jan 2026 MoM": -32.5,
+        "Display Jan 2026 MoM": -36.6,
+        "Video Jan 2026 MoM": -27.4
+      },
+      "display_value": "Overall -32.5% · Display -36.6% · Video -27.4%",
+      "change": "-32.5% overall",
+      "change_basis": "MoM (Jan 2026 vs Dec 2025)",
+      "type": "sourced",
+      "tier": "Trade press",
+      "source": "DataBeat Feb 2026 report, via PPC Land",
+      "source_url": "https://ppc.land/p/b3de37ea-5446-4c69-83ec-5f2af44e3f6d/",
+      "source_date": "2026-02-26",
+      "scope": "US programmatic inventory; reflects seasonal post-holiday reset."
+    },
+    {
+      "id": "databeat_ctv_yoy",
+      "channel": "CTV",
+      "metric": "CTV CPM, YoY",
+      "quarters": ["Q2"],
+      "unit": "% YoY",
+      "periods": {
+        "Apr 2026 YoY": -25.8,
+        "Jun 2026 YoY": -12.3
+      },
+      "display_value": "Apr -25.8% · Jun -12.3%",
+      "change": "Apr -25.8% · Jun -12.3%",
+      "change_basis": "YoY (same month prior year)",
+      "type": "sourced",
+      "tier": "Trade press",
+      "source": "PPC Land (DataBeat Apr & Jun 2026 reports)",
+      "source_url": "https://ppc.land/us-programmatic-cpms-jump-34-yoy-as-display-surges-and-ctv-stalls/",
+      "secondary_url": "https://ppc.land/us-programmatic-cpms-gain-51-year-over-year-databeat-finds/",
+      "source_date": "2026-05-22",
+      "scope": "US programmatic CTV track within DataBeat index (April dated 2026-05-22; June dated 2026-07)."
+    },
+    {
+      "id": "adroll_display_prospecting",
+      "channel": "Display",
+      "metric": "Display prospecting CPM (partial quarter)",
+      "quarters": ["Q3"],
+      "unit": "%",
+      "periods": {
+        "Jul 1 - Sep 8 2026 YoY": -45.0,
+        "Jul 1 - Sep 8 2026 vs Q2 comparable": -25.5,
+        "Implied Q3 partial index (Q2=100)": 74.5
+      },
+      "display_value": "-45.0% YoY · -25.5% vs Q2 (Index 74.5)",
+      "change": "-45.0% YoY / -25.5% vs Q2",
+      "change_basis": "Jul 1 to Sep 8, 2026 partial quarter",
+      "type": "sourced",
+      "tier": "Trade press",
+      "source": "AdRoll Q3 2026 data, via Search Engine Land & PPC Land",
+      "source_url": "https://searchengineland.com/display-ad-costs-fall-ahead-of-the-holiday-shopping-rush-490265",
+      "secondary_url": "https://ppc.land/adroll-display-ad-prices-for-new-shoppers-drop-45-before-holidays/",
+      "source_date": "2026-09-15",
+      "scope": "Partial quarter (Jul 1 to Sep 8, 2026) across AdRoll display prospecting campaigns; different method from DataBeat. Do not merge with DataBeat."
+    },
+    {
+      "id": "singular_app_q2",
+      "channel": "Mobile app",
+      "metric": "Mobile app advertiser CPM, QoQ (Q2 vs Q1 2026)",
+      "quarters": ["Q2"],
+      "unit": "% QoQ",
+      "periods": {
+        "iOS Q2 vs Q1 2026": -10.5,
+        "Android Q2 vs Q1 2026": 7.3
+      },
+      "display_value": "iOS -10.5% · Android +7.3%",
+      "change": "iOS -10.5% · Android +7.3%",
+      "change_basis": "QoQ (Q2 2026 vs Q1 2026)",
+      "type": "sourced",
+      "tier": "Trade press",
+      "source": "Singular Q2 2026 Quarterly Report",
+      "source_url": "https://www.singular.net/quarterly-report-2026-q2/",
+      "source_date": "2026-Q2",
+      "scope": "Singular mobile app advertiser clients only. Not publisher in-app revenue."
+    },
+    {
+      "id": "singular_app_q3",
+      "channel": "Mobile app",
+      "metric": "Mobile app advertiser CPM, QoQ (Q3 vs Q2 2026)",
+      "quarters": ["Q3"],
+      "unit": "USD / % QoQ",
+      "periods": {
+        "Global CPM USD": 2.86,
+        "Global QoQ": 13.0,
+        "iOS QoQ": 21.36,
+        "Android QoQ": 7.84
+      },
+      "display_value": "Global $2.86 (+13.00%) · iOS +21.36% · Android +7.84%",
+      "change": "+13.00% Global · +21.36% iOS · +7.84% Android",
+      "change_basis": "QoQ (Q3 2026 vs Q2 2026)",
+      "type": "sourced",
+      "tier": "Trade press",
+      "source": "Singular Q3 2026 Quarterly Report",
+      "source_url": "https://www.singular.net/quarterly-report-2026-q3/",
+      "source_date": "2026-Q3",
+      "scope": "Singular mobile app advertiser clients only. Not publisher in-app revenue."
+    },
+    {
+      "id": "upfront_ctv",
+      "channel": "Upfront",
+      "metric": "CTV upfront average CPM (2026-27 primetime)",
+      "quarters": ["Q3"],
+      "unit": "USD / % YoY",
+      "periods": {
+        "2026-27 Primetime CPM USD": 25.90,
+        "YoY": -4.9
+      },
+      "display_value": "$25.90 (-4.9% YoY)",
+      "change": "-4.9%",
+      "change_basis": "YoY (2026-27 upfront vs prior upfront)",
+      "type": "sourced",
+      "tier": "Trade press",
+      "source": "Media Dynamics, Aug 2026, via NA Media Experts",
+      "source_url": "https://www.namediaexperts.com/blog-posts/ctv-advertising-benchmarks-2026-cpm-vcr-roas",
+      "source_date": "2026-08",
+      "scope": "Upfront 2026-27 primetime CTV direct market, not open programmatic."
+    },
+    {
+      "id": "q4_2025_seasonal",
+      "channel": "All programmatic",
+      "metric": "Prior-year November 2025 seasonal movement",
+      "quarters": ["Q4"],
+      "unit": "%",
+      "periods": {
+        "Overall MoM": 10.1,
+        "Display MoM": 12.3,
+        "Video MoM": -2.5,
+        "Overall YoY": -5.6,
+        "Display YoY": -8.8,
+        "Video YoY": 18.9
+      },
+      "display_value": "MoM: Overall +10.1% · Display +12.3% · Video -2.5% | YoY: -5.6% / -8.8% / +18.9%",
+      "change": "Nov 2025 MoM +10.1% overall",
+      "change_basis": "MoM & YoY (November 2025 historical evidence)",
+      "type": "sourced",
+      "tier": "Trade press",
+      "source": "DataBeat November 2025 Report",
+      "source_url": "https://databeat.io/blog/us-programmatic-trends-november-2025/",
+      "source_date": "2025-12",
+      "scope": "Prior-year November 2025 US programmatic benchmark; used as seasonal evidence for Q4 2026 assumptions."
+    },
+    {
+      "id": "adroll_retargeting_q4_2025",
+      "channel": "Display",
+      "metric": "Display retargeting vs prospecting CPM (Sep-Nov 2025)",
+      "quarters": ["Q4"],
+      "unit": "% YoY",
+      "periods": {
+        "Retargeting YoY": 11.0,
+        "Prospecting YoY": 2.0
+      },
+      "display_value": "Retargeting +11% YoY · Prospecting +2% YoY",
+      "change": "Retargeting +11% · Prospecting +2%",
+      "change_basis": "YoY (Sep to Nov 2025 prior-year window)",
+      "type": "sourced",
+      "tier": "Trade press",
+      "source": "AdRoll Q4 2025 report, via PPC Land",
+      "source_url": "https://ppc.land/display-retargeting-cpms-surge-11-as-early-holiday-shopping-intensifies/",
+      "source_date": "2025-12",
+      "scope": "AdRoll advertiser customers in Sep–Nov 2025 (prior-year seasonal context)."
+    },
+    {
+      "id": "ana_q4_2025_to_q1_2026",
+      "channel": "All programmatic",
+      "metric": "Buy-side average programmatic CPM (Q4 2025 to Q1 2026)",
+      "quarters": ["Q1"],
+      "unit": "USD",
+      "periods": {
+        "Q4 2025": 5.55,
+        "Q1 2026": 4.42
+      },
+      "display_value": "Q4 2025 $5.55 · Q1 2026 $4.42",
+      "change": "-20.36%",
+      "change_basis": "Q4 2025 to Q1 2026 (computed from $5.55 to $4.42)",
+      "type": "secondary",
+      "tier": "Secondary",
+      "source": "Christoph Olivier Consulting aggregator citing ANA",
+      "source_url": "https://christopholivierconsulting.com/programmatic-advertising-statistics/",
+      "source_date": "2026-05",
+      "scope": "Secondary aggregator citing ANA buy-side programmatic CPM; verify against original ANA PDF before executive external publication."
+    },
+    {
+      "id": "streaming_q4_2025",
+      "channel": "Video",
+      "metric": "Streaming video CPM outside YouTube (Q4 2025)",
+      "quarters": ["Q4"],
+      "unit": "% YoY",
+      "periods": {
+        "Q4 2025 YoY": -1.0
+      },
+      "display_value": "-1% YoY",
+      "change": "-1.0%",
+      "change_basis": "YoY (Q4 2025 vs Q4 2024)",
+      "type": "sourced",
+      "tier": "Trade press",
+      "source": "Tinuiti Digital Ads Benchmark Q4 2025",
+      "source_url": "https://tinuiti.com/content/research/digital-ads-benchmark-report-q4-2025/",
+      "source_date": "2026-01",
+      "scope": "Tinuiti managed advertiser accounts, non-YouTube streaming video (prior-year Q4 context)."
+    },
+    {
+      "id": "q4_2026_outlook",
+      "channel": "All programmatic",
+      "metric": "Q4 2026 published market outlook",
+      "quarters": ["Q4"],
+      "unit": "N/A",
+      "periods": {},
+      "display_value": "No data — No sourced Q4 2026 figure yet.",
+      "change": "No data",
+      "change_basis": "Q4 2026 (open quarter)",
+      "type": "no_data",
+      "tier": "None",
+      "source": "No sourced report published",
+      "source_url": "",
+      "source_date": "2026-12-03",
+      "scope": "No sourced Q4 2026 market-wide programmatic outlook loaded yet."
+    },
+    {
+      "id": "q4_2026_to_date",
+      "channel": "All programmatic",
+      "metric": "October & November 2026 actual CPMs",
+      "quarters": ["Q4"],
+      "unit": "N/A",
+      "periods": {},
+      "display_value": "No data — No sourced October or November 2026 actuals loaded yet.",
+      "change": "No data",
+      "change_basis": "Oct–Nov 2026 actuals",
+      "type": "no_data",
+      "tier": "None",
+      "source": "No sourced report published",
+      "source_url": "",
+      "source_date": "2026-12-03",
+      "scope": "Monthly October and November 2026 actuals not yet released by verified sources."
+    }
+  ]
+}

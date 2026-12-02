@@ -1,11 +1,1130 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url=dashboard.html">
-<title>AdMax</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<title>AdMax Intelligence — Industry Trends 2026</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<script>window.location.href = "dashboard.html";</script>
+
+<header class="header">
+  <div class="header-brand">
+    <div class="logo" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="13" width="3.5" height="7" rx="1" fill="currentColor" stroke="none"/>
+        <rect x="9.5" y="9" width="3.5" height="11" rx="1" fill="currentColor" stroke="none"/>
+        <rect x="16" y="4" width="3.5" height="16" rx="1" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <div class="brand">
+      <h1>AdMax Intelligence</h1>
+      <p>Industry trends 2026</p>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <span class="status-badge status-info" id="hdrDataAsOf">Data as of 2026-12-03</span>
+    <span class="status-badge status-info" id="hdrSourceCount">0 active sources</span>
+    <span class="status-badge status-warning" id="liveStatusPill" role="status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="liveStatusText">Last updated: Not synced</span>
+    </span>
+    <span class="status-badge status-warning" id="riaStatusPill" role="status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="riaStatusText">Warming up, about 30 seconds</span>
+    </span>
+    <button type="button" class="btn-secondary" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle light or dark color theme">Dark Theme</button>
+    <button type="button" class="btn-primary" id="refreshBtn" onclick="refreshAllFeeds()" aria-label="Refresh latest industry news">Refresh</button>
+    <a href="history.html" class="btn-quiet">Chat History</a>
+  </div>
+</header>
+
+<div class="stale-banner" id="staleBanner" role="status">
+  <span id="staleBannerText">News feed was last updated more than 24 hours ago. Industry trend JSON benchmarks remain pinned to verified sources below.</span>
+  <button type="button" class="btn-secondary" onclick="refreshAllFeeds()">Refresh Feed</button>
+</div>
+
+<main class="main-layout">
+  <div class="news-panel">
+    <div class="news-body">
+      <!-- 1. EXECUTIVE SUMMARY KPI STRIP (4 cards max, derived strictly from industry_trends.json) -->
+      <section aria-label="Key verified market indicators" style="margin-bottom:var(--space-5)">
+        <div class="section-hdr">
+          <h2 class="sec-lbl">Verified Benchmark Snapshot (Q1–Q4 2026)</h2>
+          <span class="sec-sub" id="snapshotMeta">Loaded from data/industry_trends.json</span>
+        </div>
+        <div class="kpi-grid" id="summaryKpiGrid">
+          <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
+          <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
+          <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
+          <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
+        </div>
+      </section>
+
+      <!-- 2. INDUSTRY TRENDS SECTION (PART 3) -->
+      <section id="industryTrendsSection" aria-label="Industry trends by quarter and channel">
+        <div class="section-hdr">
+          <div>
+            <h2 class="sec-lbl">Industry Trends, Q1 to Q4 2026</h2>
+            <p class="sec-sub">Every figure shows its measurement scope, basis, source date, and verified link. Conflicting series are shown side by side.</p>
+          </div>
+          <span class="sec-sub" id="trendsVisibleCount">0 records</span>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="quarter-tabs" role="tablist" aria-label="Quarter filter" id="quarterTabs">
+            <button type="button" class="f-btn active" role="tab" aria-selected="true" data-quarter="ALL" onclick="setQuarterFilter('ALL', this)">All Quarters</button>
+            <button type="button" class="f-btn" role="tab" aria-selected="false" data-quarter="Q1" onclick="setQuarterFilter('Q1', this)">Q1</button>
+            <button type="button" class="f-btn" role="tab" aria-selected="false" data-quarter="Q2" onclick="setQuarterFilter('Q2', this)">Q2</button>
+            <button type="button" class="f-btn" role="tab" aria-selected="false" data-quarter="Q3" onclick="setQuarterFilter('Q3', this)">Q3</button>
+            <button type="button" class="f-btn" role="tab" aria-selected="false" data-quarter="Q4" onclick="setQuarterFilter('Q4', this)">Q4 (to date)</button>
+          </div>
+
+          <div class="quarter-tabs" role="group" aria-label="Channel filter" id="channelFilters">
+            <button type="button" class="f-btn active" data-channel="ALL" onclick="setChannelFilter('ALL', this)">All</button>
+            <button type="button" class="f-btn" data-channel="CTV" onclick="setChannelFilter('CTV', this)">CTV</button>
+            <button type="button" class="f-btn" data-channel="Display" onclick="setChannelFilter('Display', this)">Display</button>
+            <button type="button" class="f-btn" data-channel="Video" onclick="setChannelFilter('Video', this)">Video</button>
+            <button type="button" class="f-btn" data-channel="Mobile app" onclick="setChannelFilter('Mobile app', this)">Mobile app</button>
+            <button type="button" class="f-btn" data-channel="Upfront" onclick="setChannelFilter('Upfront', this)">Upfront</button>
+            <button type="button" class="f-btn" data-channel="All programmatic" onclick="setChannelFilter('All programmatic', this)">All programmatic</button>
+          </div>
+        </div>
+
+        <div id="trendsContainer" class="trends-grid" aria-live="polite">
+          <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line med"></div></div>
+          <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line med"></div></div>
+        </div>
+      </section>
+
+      <!-- 3. Q4 2026 OUTLOOK & FORECAST SECTION (PART 4) -->
+      <section id="q4OutlookSection" aria-label="Q4 2026 outlook forecast" style="margin-bottom:var(--space-5)">
+        <div class="section-hdr">
+          <div>
+            <h2 class="sec-lbl">Q4 2026 Outlook</h2>
+            <p class="sec-sub" id="forecastMethodText">Forecast = Q3 base (one named source per channel) x (1 + seasonal lift assumption)</p>
+          </div>
+          <span class="status-badge status-warning" id="forecastDisclaimerBadge">Forecast, not a published figure. Assumptions can change.</span>
+        </div>
+
+        <div id="forecastCardsGrid" class="forecast-grid">
+          <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
+        </div>
+
+        <div class="method-card" style="margin-bottom:var(--space-4)">
+          <div class="section-hdr" style="margin-bottom:var(--space-2)">
+            <h3 class="sec-lbl">Forecast Accuracy (October &amp; November 2026 Actuals vs Forecast)</h3>
+            <span class="status-badge status-info" id="forecastUpdatedLbl">Updated 2026-12-03</span>
+          </div>
+          <div class="audit-table-wrap">
+            <table class="audit-table" id="forecastAccuracyTable">
+              <thead>
+                <tr>
+                  <th scope="col" tabindex="0" onclick="sortTableByCol('forecastAccuracyTable', 0)">Channel</th>
+                  <th scope="col" tabindex="0" onclick="sortTableByCol('forecastAccuracyTable', 1)">Period</th>
+                  <th scope="col" tabindex="0" onclick="sortTableByCol('forecastAccuracyTable', 2)">Forecast Base / Range</th>
+                  <th scope="col" tabindex="0" onclick="sortTableByCol('forecastAccuracyTable', 3)">Actual Loaded</th>
+                  <th scope="col" tabindex="0" onclick="sortTableByCol('forecastAccuracyTable', 4)">Error (Actual - Forecast %)</th>
+                </tr>
+              </thead>
+              <tbody id="forecastAccuracyBody">
+                <tr><td colspan="5">No sourced October or November 2026 actuals loaded yet. Error (%) will compute once actuals are added.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Unified Policy Reference (Cookie & Prebid Runtime & Floors) -->
+        <div class="method-card">
+          <div class="section-hdr" style="margin-bottom:var(--space-1)">
+            <h3 class="sec-lbl">Operational Environment Notes (2026-12-03)</h3>
+            <span class="status-badge status-success">Unified Guidance</span>
+          </div>
+          <p class="trend-card-meta" id="cookieFactText"></p>
+          <p class="trend-card-meta" id="floorPolicyText"></p>
+          <p class="trend-card-meta">Prebid.js latest official release (live GitHub Releases API): <strong id="prebidLatestLbl">Checking GitHub API...</strong></p>
+        </div>
+      </section>
+
+      <!-- 4. LATEST INDUSTRY NEWS + FEED HEALTH TOGGLE (PART 5) -->
+      <section id="latestNewsSection" aria-label="Latest industry news" style="margin-bottom:var(--space-5)">
+        <div class="section-hdr">
+          <div>
+            <h2 class="sec-lbl">Latest Industry News</h2>
+            <p class="sec-sub">6 to 8 recent articles scored by Tier authority and 48h corroboration. Never displayed as raw percentages.</p>
+          </div>
+          <div class="card-action-btns">
+            <button type="button" class="btn-secondary" id="toggleSavedFilterBtn" onclick="toggleSavedView()" aria-pressed="false">Saved (<span id="savedCountLbl">0</span>)</button>
+            <button type="button" class="btn-secondary" id="toggleFeedHealthBtn" onclick="toggleFeedHealthPanel()" aria-expanded="false">Feed health</button>
+          </div>
+        </div>
+
+        <div id="feedHealthPanel" class="method-card" style="display:none;margin-bottom:var(--space-3)" aria-label="News source feed health">
+          <div class="section-hdr" style="margin-bottom:var(--space-2)">
+            <h3 class="sec-lbl">Feed Health &amp; Source Verification</h3>
+            <span class="sec-sub">Verified XML feeds only; failing or WAF-blocked feeds are marked explicitly</span>
+          </div>
+          <div class="audit-table-wrap">
+            <table class="audit-table" id="feedHealthTable">
+              <thead>
+                <tr>
+                  <th scope="col" tabindex="0" onclick="sortTableByCol('feedHealthTable', 0)">Source</th>
+                  <th scope="col" tabindex="0" onclick="sortTableByCol('feedHealthTable', 1)">Tier</th>
+                  <th scope="col" tabindex="0" onclick="sortTableByCol('feedHealthTable', 2)">Status</th>
+                  <th scope="col" tabindex="0" onclick="sortTableByCol('feedHealthTable', 3)">Items (Last Fetch)</th>
+                  <th scope="col" tabindex="0" onclick="sortTableByCol('feedHealthTable', 4)">Last Successful Fetch</th>
+                  <th scope="col">Notes</th>
+                </tr>
+              </thead>
+              <tbody id="feedHealthBody">
+                <tr><td colspan="6">Loading source health...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="newsFeedContainer" class="news-list" aria-live="polite">
+          <div class="skeleton-stack">
+            <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line med"></div></div>
+            <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line med"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. GET THE DATA (PART 7 ITEM 5 & PART 8) -->
+      <section id="getDataSection" aria-label="Download data and data dictionary" style="margin-bottom:var(--space-5)">
+        <div class="section-hdr">
+          <div>
+            <h2 class="sec-lbl">Get the Data</h2>
+            <p class="sec-sub" id="dataVersionMeta">Data version 2.0.0 · Last updated 2026-12-03</p>
+          </div>
+        </div>
+
+        <div class="method-card" style="margin-bottom:var(--space-3)">
+          <div class="export-bar">
+            <button type="button" class="btn-primary" onclick="downloadExport('current','csv')">Download Current View (CSV)</button>
+            <button type="button" class="btn-secondary" onclick="downloadExport('current','json')">Download Current View (JSON)</button>
+            <button type="button" class="btn-secondary" onclick="downloadExport('all','csv')">Download Whole Dataset (CSV)</button>
+            <button type="button" class="btn-secondary" onclick="downloadExport('all','json')">Download Whole Dataset (JSON)</button>
+            <button type="button" class="btn-quiet" onclick="downloadForecastLog()">Download Forecast Log (JSON)</button>
+          </div>
+          <div class="stable-links">
+            <span>Direct JSON files:</span>
+            <a href="data/industry_trends.json" target="_blank" rel="noopener">data/industry_trends.json</a>
+            <a href="data/seasonality.json" target="_blank" rel="noopener">data/seasonality.json</a>
+            <a href="data/sources.json" target="_blank" rel="noopener">data/sources.json</a>
+            <a href="data/forecast_log.json" target="_blank" rel="noopener">data/forecast_log.json</a>
+            <a href="data/README.md" target="_blank" rel="noopener">data/README.md</a>
+          </div>
+
+          <h3 class="sec-lbl" style="margin-top:var(--space-2);margin-bottom:var(--space-2)">Data Dictionary</h3>
+          <div class="audit-table-wrap">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Plain-Language Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>id</code></td><td>Stable identifier for citing a metric or record (for example <code>ana_ctv_cpm</code>).</td></tr>
+                <tr><td><code>channel</code></td><td>Market segment covered: CTV, Display, Video, Mobile app, Upfront, or All programmatic.</td></tr>
+                <tr><td><code>metric</code></td><td>Exact statistic measured (for example Average CPM vs quality-adjusted TrueCPM).</td></tr>
+                <tr><td><code>value</code> / <code>periods</code></td><td>Exact numeric value(s) keyed by named period — matches cards and CSV/JSON exports identically.</td></tr>
+                <tr><td><code>unit</code></td><td>Measurement unit: USD, % YoY, % QoQ, % MoM, or Index (Q2 = 100).</td></tr>
+                <tr><td><code>change</code> &amp; <code>change_basis</code></td><td>Comparison movement and its named period or comparison baseline.</td></tr>
+                <tr><td><code>type</code></td><td>One of: <code>sourced</code>, <code>secondary</code>, <code>conflict</code>, <code>forecast</code>, <code>assumption</code>, <code>calculated</code>, or <code>no_data</code>.</td></tr>
+                <tr><td><code>source</code>, <code>source_url</code>, <code>source_date</code></td><td>Publisher/research attribution, direct link, and release date.</td></tr>
+                <tr><td><code>scope</code></td><td>Who the panel covers, sample size, and exclusions (prevents misreading across buyers/publishers).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 & 7. METHOD & NOTES FOOTER + SUGGEST CORRECTION + LAB LINK -->
+      <footer class="site-footer" aria-label="Methodology notes and footer links">
+        <div>
+          <h2 class="sec-lbl" style="margin-bottom:var(--space-1)">Method, Scope &amp; Known Conflicts</h2>
+          <p><strong>ANA CTV Benchmark (Q2–Q3 2026):</strong> Measures 102 marketers representing $175.5M spend — reflects advertiser panel buys, not market-wide publisher CPMs. TrueCPM isolates spend adjusted for viewability, IVT, MFA, and measurability.</p>
+          <p><strong>DataBeat vs AdRoll:</strong> DataBeat tracks US programmatic exchange impressions month-over-month and year-over-year. AdRoll tracks partial-quarter (Jul 1 – Sep 8, 2026) display prospecting campaigns using a different methodology and is kept in its own channel series.</p>
+          <p><strong>Singular &amp; Media Dynamics Upfront:</strong> Singular Q2/Q3 reflects mobile app advertiser campaigns, not publisher in-app ad revenue. Media Dynamics ($25.90) covers 2026–27 primetime CTV upfront direct contracts.</p>
+          <p><strong>Resolved June 2026 Conflict (databeat_overall_yoy):</strong> PPC Land &amp; Playwire report DataBeat June 2026 overall US programmatic CPM at <strong>+51.0% YoY</strong>; MediaPost summarizes the same dataset at <strong>+24.2% YoY</strong>. Both values and both URLs are displayed side-by-side.</p>
+          <p><strong>Secondary Aggregator Flag (ana_q4_2025_to_q1_2026):</strong> Q4 2025 ($5.55) to Q1 2026 ($4.42) buy-side CPM is sourced via an aggregator citing ANA and is badged <code>Secondary</code> pending verification against the primary ANA report.</p>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-2);border-top:1px solid var(--border-subtle);padding-top:var(--space-3)">
+          <div>
+            <strong>Suggest a source or correction:</strong>
+            <a id="suggestLink" href="mailto:adops-benchmarks@admax-intelligence.example?subject=AdMax%20Benchmark%20Suggestion">Submit via email</a>
+            <span> — No personal data is collected here. Suggestions are reviewed before they appear.</span>
+          </div>
+          <div>
+            <a href="lab.html" class="btn-secondary">AdOps Tools Lab (Under construction)</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- RIGHT WORKSPACE — RIA AI COPILOT -->
+  <aside class="ria-panel" aria-label="Ria AI Copilot">
+    <div class="ria-header">
+      <div class="ria-avatar" aria-hidden="true">R</div>
+      <div class="ria-info">
+        <h3>Ria AI Copilot</h3>
+        <p>Verified Data &amp; AdOps Assistant</p>
+      </div>
+      <button type="button" class="ria-new-chat-btn" onclick="startNewChat()" aria-label="Start new chat session">New Chat</button>
+    </div>
+
+    <div class="ria-messages" id="riaMessages" aria-live="polite"></div>
+
+    <div class="ria-wake" id="riaWake" role="status">
+      Warming up, about 30 seconds (90s request timeout active for cold backend start).
+    </div>
+
+    <div class="ria-quick" id="riaQuick">
+      <button type="button" class="qbtn" onclick="riaQuick(this)">Explain ANA CTV CPM vs TrueCPM [ana_ctv_cpm]</button>
+      <button type="button" class="qbtn" onclick="riaQuick(this)">Why do June 2026 YoY CPM figures conflict?</button>
+      <button type="button" class="qbtn" onclick="riaQuick(this)">What is the Q4 2026 outlook and which channels have No data?</button>
+      <button type="button" class="qbtn" onclick="riaQuick(this)">How should AdOps protect Safari and Firefox yield?</button>
+    </div>
+
+    <div class="ria-input-area">
+      <textarea id="riaInput" aria-label="Ask Ria about industry trends or AdOps data" placeholder="Ask Ria about Q1-Q4 trends, sources, conflicts, or AdOps..." rows="2" onkeydown="riaKey(event)" oninput="riaResize(this)"></textarea>
+      <button type="button" class="ria-send" id="riaSend" onclick="riaSend()" aria-label="Send message to Ria">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+      </button>
+    </div>
+  </aside>
+</main>
+
+<script>
+const HOSTNAME = (window.location && window.location.hostname) || '';
+const PROTO = (window.location && window.location.protocol) || '';
+let API = 'https://admax-adtech-agent.onrender.com/api';
+
+let TRENDS_DATA = { data_as_of: '2026-12-03', records: [] };
+let SEASONALITY_DATA = { channels: [], method: '', disclaimer: '' };
+let SOURCES_DATA = { sources: [] };
+let METRICS_DATA = null;
+let FORECAST_ROWS = [];
+let FORECAST_LOG = [];
+let allNews = [];
+let sourcesHealth = [];
+
+let activeQuarter = 'ALL';
+let activeChannel = 'ALL';
+let showSavedOnly = false;
+let bookmarks = JSON.parse(localStorage.getItem('admax_bookmarks') || '[]');
+let riaSession = new URLSearchParams(window.location.search).get('session') || ('ria-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
+let riaHistory = [];
+let riaLoading = false;
+let lastRiaPayload = null;
+let backendWarm = false;
+
+function escapeHtmlSafe(text) {
+  if (text === null || text === undefined) return '';
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('dark');
+  const isDark = document.body.classList.contains('dark');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) btn.textContent = isDark ? 'Light Theme' : 'Dark Theme';
+}
+
+(function initTheme() {
+  const qp = new URLSearchParams(window.location.search).get('theme');
+  const isDark = qp ? qp === 'dark' : (localStorage.getItem('theme') === 'dark');
+  document.body.classList.toggle('dark', isDark);
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) btn.textContent = isDark ? 'Light Theme' : 'Dark Theme';
+})();
+
+function formatLocalDateTime(iso) {
+  if (!iso) return 'Not available';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  return d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+function setRiaStatus(mode, customText) {
+  const pill = document.getElementById('riaStatusPill');
+  const txt = document.getElementById('riaStatusText');
+  if (!pill || !txt) return;
+  if (mode === 'online') {
+    pill.className = 'status-badge status-success';
+    txt.textContent = customText || 'Online';
+  } else if (mode === 'warming') {
+    pill.className = 'status-badge status-warning';
+    txt.textContent = customText || 'Warming up, about 30 seconds';
+  } else if (mode === 'limited') {
+    pill.className = 'status-badge status-warning';
+    txt.textContent = customText || 'Limited (quota)';
+  } else {
+    pill.className = 'status-badge status-danger';
+    txt.textContent = customText || 'Unavailable';
+  }
+}
+
+function setFreshnessStatus(latestIso) {
+  const pill = document.getElementById('liveStatusPill');
+  const txt = document.getElementById('liveStatusText');
+  const staleBanner = document.getElementById('staleBanner');
+  const staleText = document.getElementById('staleBannerText');
+  if (!pill || !txt) return;
+
+  const freshHours = METRICS_DATA?.runtime_thresholds?.live_freshness_hours?.value || 24;
+  const latestMs = latestIso ? new Date(latestIso).getTime() : 0;
+  const isFresh = latestMs > 0 && (Date.now() - latestMs) <= freshHours * 3600 * 1000;
+  const formattedTime = latestIso ? formatLocalDateTime(latestIso) : 'Not available';
+
+  if (isFresh) {
+    pill.className = 'status-badge status-success';
+    txt.textContent = `Live · Updated ${formattedTime}`;
+    if (staleBanner) staleBanner.classList.remove('show');
+  } else {
+    pill.className = 'status-badge status-warning';
+    txt.textContent = latestIso ? `Last updated ${formattedTime}` : 'Last updated Not available';
+    if (staleBanner) staleBanner.classList.add('show');
+    if (staleText) staleText.textContent = `Stale data: news feed was last updated ${formattedTime}. Verified dataset metrics remain pinned as of ${TRENDS_DATA.data_as_of || '2026-12-03'}.`;
+  }
+}
+
+/** Deterministic Part 4 Q4 Forecast computation — never merges sources or invents bases. */
+function computeForecastRows(seasonality, trends) {
+  const recMap = {};
+  (trends.records || []).forEach(r => { recMap[r.id] = r; });
+  const rows = [];
+  (seasonality.channels || []).forEach(ch => {
+    const baseRec = ch.base_record_id ? recMap[ch.base_record_id] : null;
+    const hasBase = ch.base_value !== null && ch.base_value !== undefined && ch.assumptions && ch.assumptions.base_pct !== null;
+    let lowVal = null, baseForecast = null, highVal = null;
+    if (hasBase) {
+      lowVal = Number((ch.base_value * (1 + ch.assumptions.low_pct / 100)).toFixed(1));
+      baseForecast = Number((ch.base_value * (1 + ch.assumptions.base_pct / 100)).toFixed(1));
+      highVal = Number((ch.base_value * (1 + ch.assumptions.high_pct / 100)).toFixed(1));
+    }
+    rows.push({
+      id: `q4_forecast_${ch.id}`,
+      channel: ch.channel,
+      metric: 'Q4 2026 Forecast Range',
+      period: 'Q4 2026 (Forecast)',
+      unit: hasBase ? ch.base_unit : 'N/A',
+      type: hasBase ? 'forecast' : (ch.type === 'no_data' ? 'no_data' : 'assumption'),
+      status: ch.status,
+      base_value: hasBase ? ch.base_value : null,
+      base_label: ch.base_label,
+      low_val: lowVal,
+      base_val: baseForecast,
+      high_val: highVal,
+      low_pct: ch.assumptions?.low_pct,
+      base_pct: ch.assumptions?.base_pct,
+      high_pct: ch.assumptions?.high_pct,
+      evidence: ch.assumptions?.evidence || '',
+      evidence_source: ch.assumptions?.evidence_source || '',
+      evidence_url: ch.assumptions?.evidence_url || '',
+      source: baseRec ? baseRec.source : (ch.base_source || 'No base source'),
+      source_url: (baseRec && baseRec.source_url) || ch.base_source_url || ch.assumptions?.evidence_url || '',
+      source_date: (baseRec && baseRec.source_date) || ch.base_source_date || seasonality.data_as_of || '2026-12-03',
+      scope: `${ch.forecast_message} Seasonal evidence: ${ch.assumptions?.evidence || 'None'}`,
+      display_value: hasBase
+        ? `Forecast Index Low ${lowVal} (${ch.assumptions.low_pct >= 0 ? '+' : ''}${ch.assumptions.low_pct}%) · Base ${baseForecast} (+${ch.assumptions.base_pct}%) · High ${highVal} (+${ch.assumptions.high_pct}%)`
+        : ch.base_label
+    });
+  });
+  return rows;
+}
+
+function formatTrendCitation(rec) {
+  const periodStr = rec.change_basis || (rec.quarters || []).join(', ');
+  return `${rec.source}, "${rec.metric} (${periodStr})", dated ${rec.source_date}: ${rec.source_url || 'No external URL'}`;
+}
+
+function buildExportDataset(mode) {
+  const visibleRecords = getFilteredTrendRecords();
+  const trendList = mode === 'current' ? visibleRecords : (TRENDS_DATA.records || []);
+  const rows = [];
+
+  trendList.forEach(r => {
+    rows.push({
+      id: r.id,
+      section: 'industry_trends',
+      channel: r.channel,
+      metric: r.metric,
+      value: r.display_value,
+      unit: r.unit,
+      period: (r.quarters || []).join('/'),
+      change: r.change,
+      change_basis: r.change_basis,
+      type: r.type,
+      source: r.source,
+      source_url: r.source_url || '',
+      source_date: r.source_date,
+      scope: r.scope
+    });
+  });
+
+  if (mode === 'all' || activeQuarter === 'ALL' || activeQuarter === 'Q4') {
+    FORECAST_ROWS.filter(fr => mode === 'all' || activeChannel === 'ALL' || fr.channel.toLowerCase().includes(activeChannel.toLowerCase())).forEach(fr => {
+      rows.push({
+        id: fr.id,
+        section: 'q4_2026_outlook',
+        channel: fr.channel,
+        metric: fr.metric,
+        value: fr.display_value,
+        unit: fr.unit,
+        period: fr.period,
+        change: fr.base_pct !== null && fr.base_pct !== undefined ? `Forecast +${fr.base_pct}% base` : fr.base_label,
+        change_basis: 'Forecast vs Q3 base (Assumption)',
+        type: fr.type === 'forecast' ? 'forecast' : fr.type,
+        source: fr.source,
+        source_url: fr.source_url,
+        source_date: fr.source_date,
+        scope: fr.scope
+      });
+    });
+  }
+  return rows;
+}
+
+function toCsvString(rows) {
+  const headers = ['id', 'section', 'channel', 'metric', 'value', 'unit', 'period', 'change', 'change_basis', 'type', 'source', 'source_url', 'source_date', 'scope'];
+  const esc = (v) => {
+    const s = String(v === null || v === undefined ? '' : v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  return [headers.join(','), ...rows.map(r => headers.map(h => esc(r[h])).join(','))].join('\n');
+}
+
+function triggerDownload(filename, mime, content) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+}
+
+function downloadExport(mode, fmt) {
+  const rows = buildExportDataset(mode);
+  const stamp = TRENDS_DATA.data_as_of || '2026-12-03';
+  if (fmt === 'csv') {
+    triggerDownload(`admax-trends-${mode}-${stamp}.csv`, 'text/csv;charset=utf-8;', toCsvString(rows));
+  } else {
+    triggerDownload(`admax-trends-${mode}-${stamp}.json`, 'application/json', JSON.stringify({ data_as_of: stamp, schema_version: '2.0.0', count: rows.length, rows }, null, 2));
+  }
+}
+
+function downloadForecastLog() {
+  triggerDownload('forecast_log.json', 'application/json', JSON.stringify(FORECAST_LOG, null, 2));
+}
+
+function getFilteredTrendRecords() {
+  return (TRENDS_DATA.records || []).filter(r => {
+    const qOk = activeQuarter === 'ALL' || (r.quarters || []).includes(activeQuarter);
+    const cOk = activeChannel === 'ALL' || r.channel === activeChannel;
+    return qOk && cOk;
+  });
+}
+
+function setQuarterFilter(q, btn) {
+  activeQuarter = q;
+  document.querySelectorAll('#quarterTabs .f-btn').forEach(b => {
+    const act = b === btn;
+    b.classList.toggle('active', act);
+    b.setAttribute('aria-selected', act ? 'true' : 'false');
+  });
+  renderTrendCards();
+}
+
+function setChannelFilter(ch, btn) {
+  activeChannel = ch;
+  document.querySelectorAll('#channelFilters .f-btn').forEach(b => b.classList.toggle('active', b === btn));
+  renderTrendCards();
+}
+
+function renderSummaryKpis() {
+  const grid = document.getElementById('summaryKpiGrid');
+  if (!grid) return;
+  const recs = {};
+  (TRENDS_DATA.records || []).forEach(r => { recs[r.id] = r; });
+
+  const c1 = recs.ana_ctv_cpm;
+  const c2 = recs.ana_ctv_truecpm;
+  const c3 = recs.databeat_overall_yoy;
+  const c4 = recs.q4_2026_to_date;
+
+  const cards = [
+    {
+      title: 'ANA CTV Avg CPM',
+      badge: 'Sourced · Q3',
+      badgeCls: 'status-success',
+      val: c1 ? `$${c1.periods['Q3 2026'].toFixed(2)} USD` : 'No data',
+      sub: c1 ? `Q2 $19.97 -> Q3 $20.37 (${c1.change} Q2 to Q3)` : 'No data',
+      asOf: c1 ? c1.source_date : '2026-12-03'
+    },
+    {
+      title: 'ANA CTV TrueCPM',
+      badge: 'Sourced · Q3',
+      badgeCls: 'status-success',
+      val: c2 ? `$${c2.periods['Q3 2026'].toFixed(2)} USD` : 'No data',
+      sub: c2 ? `Quality-adjusted (${c2.change} Q2 to Q3)` : 'No data',
+      asOf: c2 ? c2.source_date : '2026-12-03'
+    },
+    {
+      title: 'Jun 2026 US YoY CPM',
+      badge: 'Conflict',
+      badgeCls: 'status-warning',
+      val: '+51.0% vs +24.2%',
+      sub: 'PPC Land/Playwire vs MediaPost',
+      asOf: c3 ? c3.source_date : '2026-07-01'
+    },
+    {
+      title: 'Oct–Nov 2026 Actuals',
+      badge: 'No data',
+      badgeCls: 'status-info',
+      val: 'No data',
+      sub: c4 ? c4.scope : 'No sourced Q4 actuals loaded yet',
+      asOf: c4 ? c4.source_date : '2026-12-03'
+    }
+  ];
+
+  grid.innerHTML = cards.map(c => `
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-title">${escapeHtmlSafe(c.title)}</span>
+        <span class="status-badge ${c.badgeCls}">${escapeHtmlSafe(c.badge)}</span>
+      </div>
+      <div class="kpi-value">${escapeHtmlSafe(c.val)}</div>
+      <div class="kpi-meta-row">
+        <span>${escapeHtmlSafe(c.sub)}</span>
+        <span>As of ${escapeHtmlSafe(c.asOf)}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTrendCards() {
+  const container = document.getElementById('trendsContainer');
+  const countEl = document.getElementById('trendsVisibleCount');
+  if (!container) return;
+  const list = getFilteredTrendRecords();
+  if (countEl) countEl.textContent = `${list.length} record${list.length === 1 ? '' : 's'}`;
+
+  if (!list.length) {
+    container.innerHTML = `<div class="state-panel"><p>No records match ${escapeHtmlSafe(activeQuarter)} and ${escapeHtmlSafe(activeChannel)}.</p><button type="button" class="btn-secondary" onclick="setQuarterFilter('ALL', document.querySelector('#quarterTabs .f-btn')); setChannelFilter('ALL', document.querySelector('#channelFilters .f-btn'))">Reset Filters</button></div>`;
+    return;
+  }
+
+  const badgeMap = {
+    sourced: { cls: 'status-success', text: 'Sourced' },
+    secondary: { cls: 'status-info', text: 'Secondary' },
+    conflict: { cls: 'status-warning', text: 'Conflict' },
+    no_data: { cls: 'status-info', text: 'No data' }
+  };
+
+  container.innerHTML = list.map(rec => {
+    const b = badgeMap[rec.type] || badgeMap.sourced;
+    const cardCls = rec.type === 'conflict' ? 'is-conflict' : (rec.type === 'no_data' ? 'is-nodata' : 'is-sourced');
+
+    let conflictHtml = '';
+    if (rec.type === 'conflict' && Array.isArray(rec.conflict_sources)) {
+      conflictHtml = `<div class="conflict-split">${rec.conflict_sources.map(cs => `
+        <div class="conflict-box">
+          <strong>${escapeHtmlSafe(cs.value)}</strong>
+          <div><a href="${escapeHtmlSafe(cs.url)}" target="_blank" rel="noopener">${escapeHtmlSafe(cs.source)}</a></div>
+          ${cs.alt_url ? `<div><a href="${escapeHtmlSafe(cs.alt_url)}" target="_blank" rel="noopener">Secondary corroborating link</a></div>` : ''}
+        </div>`).join('')}</div>`;
+    }
+
+    return `
+      <article class="trend-card ${cardCls}" data-record-id="${escapeHtmlSafe(rec.id)}">
+        <div class="card-header-row">
+          <div class="card-meta-group">
+            <span class="card-source-badge">${escapeHtmlSafe(rec.channel)}</span>
+            <span class="card-tier-pill">${escapeHtmlSafe((rec.quarters || []).join(', '))}</span>
+          </div>
+          <span class="status-badge ${b.cls}">${escapeHtmlSafe(b.text)}</span>
+        </div>
+
+        <h3 class="card-title">${escapeHtmlSafe(rec.metric)}</h3>
+        <div class="trend-card-val">${escapeHtmlSafe(rec.display_value)}</div>
+        ${conflictHtml}
+
+        <div class="trend-card-meta">
+          <strong>Basis:</strong> ${escapeHtmlSafe(rec.change_basis)} · <strong>Unit:</strong> ${escapeHtmlSafe(rec.unit)}
+        </div>
+
+        <div class="trend-scope-line">
+          <strong>Scope:</strong> ${escapeHtmlSafe(rec.scope)}
+        </div>
+
+        <div class="trend-source-row">
+          <strong>Source:</strong>
+          ${rec.source_url
+            ? `<a href="${escapeHtmlSafe(rec.source_url)}" target="_blank" rel="noopener">${escapeHtmlSafe(rec.source)}</a>`
+            : escapeHtmlSafe(rec.source)}
+          ${rec.secondary_url ? ` · <a href="${escapeHtmlSafe(rec.secondary_url)}" target="_blank" rel="noopener">Alternate source link</a>` : ''}
+          · Dated: <strong>${escapeHtmlSafe(rec.source_date)}</strong>
+        </div>
+
+        <div class="card-footer">
+          <button type="button" class="btn-primary" onclick="askRiaWithRecord('${escapeHtmlSafe(rec.id)}')">Ask Ria</button>
+          <button type="button" class="btn-quiet" onclick="copyRecordCitation('${escapeHtmlSafe(rec.id)}', this)">Copy citation</button>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function renderForecastSection() {
+  const grid = document.getElementById('forecastCardsGrid');
+  const methodEl = document.getElementById('forecastMethodText');
+  const updEl = document.getElementById('forecastUpdatedLbl');
+  if (!grid) return;
+
+  if (methodEl && SEASONALITY_DATA.method) methodEl.textContent = SEASONALITY_DATA.method;
+  if (updEl) updEl.textContent = `Updated ${SEASONALITY_DATA.data_as_of || '2026-12-03'}`;
+
+  grid.innerHTML = FORECAST_ROWS.map(fr => {
+    const isComputed = fr.type === 'forecast';
+    const badgeCls = isComputed ? 'status-warning' : 'status-info';
+    const badgeTxt = isComputed ? 'Forecast (Partial Quarter Index)' : (fr.status === 'insufficient_seasonal_data' ? 'Insufficient seasonal data' : 'No forecast / No base');
+    return `
+      <article class="forecast-card">
+        <div class="card-header-row">
+          <h3 class="card-title">${escapeHtmlSafe(fr.channel)}</h3>
+          <span class="status-badge ${badgeCls}">${escapeHtmlSafe(badgeTxt)}</span>
+        </div>
+        <div class="trend-card-meta"><strong>Base:</strong> ${escapeHtmlSafe(fr.base_label)}</div>
+        ${isComputed ? `
+          <div class="forecast-range" aria-label="Forecast low, base, and high range">
+            <div class="forecast-range-cell"><span>Low (${fr.low_pct >= 0 ? '+' : ''}${fr.low_pct}%)</span><strong>${fr.low_val}</strong></div>
+            <div class="forecast-range-cell"><span>Base (+${fr.base_pct}%)</span><strong>${fr.base_val}</strong></div>
+            <div class="forecast-range-cell"><span>High (+${fr.high_pct}%)</span><strong>${fr.high_val}</strong></div>
+          </div>` : `<div class="trend-card-val">${escapeHtmlSafe(fr.display_value)}</div>`}
+        <div class="trend-scope-line"><strong>Assumption evidence:</strong> ${escapeHtmlSafe(fr.evidence || 'None')}</div>
+        <div class="trend-source-row">
+          <strong>Base source:</strong>
+          ${fr.source_url ? `<a href="${escapeHtmlSafe(fr.source_url)}" target="_blank" rel="noopener">${escapeHtmlSafe(fr.source)}</a>` : escapeHtmlSafe(fr.source)}
+          · ${escapeHtmlSafe(fr.source_date)}
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function renderFeedHealthTable() {
+  const tbody = document.getElementById('feedHealthBody');
+  const hdrCount = document.getElementById('hdrSourceCount');
+  const list = sourcesHealth.length ? sourcesHealth : (SOURCES_DATA.sources || []);
+  const workingCount = list.filter(s => s.active && s.status === 'working').length;
+  if (hdrCount) hdrCount.textContent = `${workingCount} active sources`;
+  if (!tbody) return;
+
+  tbody.innerHTML = list.map(s => {
+    const stCls = s.status === 'working' ? 'valid' : (s.status === 'failing' ? 'error' : 'warning');
+    return `
+      <tr>
+        <td><strong>${escapeHtmlSafe(s.name)}</strong></td>
+        <td>Tier ${s.tier} (${escapeHtmlSafe(s.tier_label)})</td>
+        <td><span class="audit-status ${stCls}">${escapeHtmlSafe(s.status)}</span></td>
+        <td>${s.items_last_fetch ?? 0}</td>
+        <td>${s.last_successful_fetch ? escapeHtmlSafe(formatLocalDateTime(s.last_successful_fetch)) : 'Never'}</td>
+        <td>${escapeHtmlSafe(s.notes || '')}</td>
+      </tr>`;
+  }).join('');
+}
+
+function renderNewsCards() {
+  const container = document.getElementById('newsFeedContainer');
+  const savedCountLbl = document.getElementById('savedCountLbl');
+  if (savedCountLbl) savedCountLbl.textContent = String(bookmarks.length);
+  if (!container) return;
+
+  const base = showSavedOnly ? allNews.filter(n => bookmarks.includes(n.id)) : allNews.slice(0, 8);
+  if (!base.length) {
+    container.innerHTML = showSavedOnly
+      ? `<div class="state-panel"><p>No saved news articles yet. Click Save on any news card below to bookmark it.</p><button type="button" class="btn-secondary" onclick="toggleSavedView()">Show All Latest News</button></div>`
+      : `<div class="state-panel"><p>No recent AdTech news items loaded yet.</p><button type="button" class="btn-secondary" onclick="refreshAllFeeds()">Fetch Latest News</button></div>`;
+    return;
+  }
+
+  container.innerHTML = base.map(item => {
+    const isSaved = bookmarks.includes(item.id);
+    const tierLbl = item.tier_label || 'Trade press';
+    const corrob = Number(item.corroborated_count || 1);
+    const corrobTxt = `Corroborated by ${corrob} source${corrob === 1 ? '' : 's'}`;
+    const localDate = formatLocalDateTime(item.published_at || item.created_at);
+    return `
+      <article class="news-card ${escapeHtmlSafe(item.importance || 'medium')}">
+        <div class="card-header-row">
+          <div class="card-meta-group">
+            <span class="card-source-badge">${escapeHtmlSafe(item.source || 'AdTech')}</span>
+            <span class="card-tier-pill">${escapeHtmlSafe(tierLbl)}</span>
+            <span class="status-badge status-info">${escapeHtmlSafe(corrobTxt)}</span>
+          </div>
+          <span class="sec-sub" title="${escapeHtmlSafe(item.published_at || '')}">${escapeHtmlSafe(localDate)}</span>
+        </div>
+        <h3 class="card-title"><a href="${escapeHtmlSafe(item.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${escapeHtmlSafe(item.title)}</a></h3>
+        ${item.summary ? `<p class="card-summary">${escapeHtmlSafe(item.summary)}</p>` : ''}
+        <div class="card-footer">
+          <button type="button" class="btn-primary" onclick="askRiaAbout('${escapeHtmlSafe('Analyze the AdOps impact of: ' + item.title + ' (Source: ' + (item.source || 'News') + ')')}')">Ask Ria</button>
+          <div class="card-action-btns">
+            <button type="button" class="btn-quiet" onclick="copyText('${escapeHtmlSafe((item.source || 'News') + ', ' + item.title + ' (' + localDate + '): ' + (item.url || ''))}', this)">Copy citation</button>
+            <button type="button" class="card-bm ${isSaved ? 'saved' : ''}" onclick="toggleBookmark('${escapeHtmlSafe(item.id)}')" aria-pressed="${isSaved}">${isSaved ? 'Saved' : 'Save'}</button>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function toggleBookmark(id) {
+  const idx = bookmarks.indexOf(id);
+  if (idx > -1) bookmarks.splice(idx, 1); else bookmarks.push(id);
+  localStorage.setItem('admax_bookmarks', JSON.stringify(bookmarks));
+  renderNewsCards();
+}
+
+function toggleSavedView() {
+  showSavedOnly = !showSavedOnly;
+  const btn = document.getElementById('toggleSavedFilterBtn');
+  if (btn) btn.setAttribute('aria-pressed', showSavedOnly ? 'true' : 'false');
+  renderNewsCards();
+}
+
+function toggleFeedHealthPanel() {
+  const panel = document.getElementById('feedHealthPanel');
+  const btn = document.getElementById('toggleFeedHealthBtn');
+  if (!panel) return;
+  const open = panel.style.display === 'none';
+  panel.style.display = open ? 'block' : 'none';
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function copyText(str, btnEl) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(str).then(() => {
+      if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.textContent = 'Copied';
+        setTimeout(() => { btnEl.textContent = orig; }, 1400);
+      }
+    }).catch(() => {});
+  }
+}
+
+function copyRecordCitation(recordId, btnEl) {
+  const rec = (TRENDS_DATA.records || []).find(r => r.id === recordId);
+  if (rec) copyText(formatTrendCitation(rec), btnEl);
+}
+
+function sortTableByCol(tableId, colIdx) {
+  const tbl = document.getElementById(tableId);
+  if (!tbl || !tbl.tBodies[0]) return;
+  const tbody = tbl.tBodies[0];
+  const rows = Array.from(tbody.rows);
+  if (rows.length <= 1) return;
+  const dir = tbl.getAttribute('data-sort-dir') === 'asc' ? -1 : 1;
+  tbl.setAttribute('data-sort-dir', dir === 1 ? 'asc' : 'desc');
+  rows.sort((a, b) => (a.cells[colIdx]?.textContent || '').trim().localeCompare((b.cells[colIdx]?.textContent || '').trim(), undefined, { numeric: true }) * dir);
+  rows.forEach(r => tbody.appendChild(r));
+}
+
+function askRiaWithRecord(recordId) {
+  const rec = (TRENDS_DATA.records || []).find(r => r.id === recordId);
+  if (!rec) return;
+  askRiaAbout(`Explain record [${rec.id}] (${rec.channel} - ${rec.metric}: ${rec.display_value}) including its scope and caveats.`);
+}
+
+function askRiaAbout(query) {
+  const inp = document.getElementById('riaInput');
+  if (!inp) return;
+  inp.value = query;
+  riaResize(inp);
+  inp.focus();
+  riaSend();
+}
+
+function riaResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 96) + 'px';
+}
+
+function riaKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); riaSend(); }
+}
+
+function riaQuick(btn) {
+  askRiaAbout(btn.textContent);
+  const q = document.getElementById('riaQuick');
+  if (q) q.style.display = 'none';
+}
+
+function riaFormat(text) {
+  const s = escapeHtmlSafe(text || '');
+  return s
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\n/g, '<br>');
+}
+
+function riaAddMsg(role, content, meta) {
+  const area = document.getElementById('riaMessages');
+  if (!area) return;
+  const div = document.createElement('div');
+  div.className = `ria-msg ${role}`;
+  const av = document.createElement('div');
+  av.className = 'ria-av';
+  av.textContent = role === 'user' ? 'You' : 'R';
+  const bubble = document.createElement('div');
+  bubble.className = 'ria-bubble';
+  let inner = riaFormat(content);
+  if (role === 'assistant' && meta && meta.modelUsed) {
+    inner += `<div class="ria-model-tag">Model: <strong>${escapeHtmlSafe(meta.modelUsed)}</strong></div>`;
+  }
+  bubble.innerHTML = inner;
+  div.appendChild(av);
+  div.appendChild(bubble);
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+}
+
+function riaAddError(msg) {
+  const area = document.getElementById('riaMessages');
+  if (!area) return;
+  const div = document.createElement('div');
+  div.className = 'ria-error-card';
+  div.innerHTML = `<div>${escapeHtmlSafe(msg)}</div><button type="button" class="btn-secondary" onclick="riaRetryLast()">Retry</button>`;
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+}
+
+function riaRetryLast() {
+  if (!lastRiaPayload) return;
+  const inp = document.getElementById('riaInput');
+  if (inp) inp.value = lastRiaPayload.message;
+  riaSend();
+}
+
+async function riaSend() {
+  const inp = document.getElementById('riaInput');
+  const message = (inp?.value || '').trim();
+  if (!message || riaLoading) return;
+  riaLoading = true;
+  lastRiaPayload = { message };
+  document.getElementById('riaSend').disabled = true;
+  document.getElementById('riaQuick').style.display = 'none';
+  inp.value = '';
+  riaResize(inp);
+  riaAddMsg('user', message);
+
+  const wakeEl = document.getElementById('riaWake');
+  let wakeTimer = null;
+  if (!backendWarm && wakeEl) wakeEl.classList.add('show');
+  else wakeTimer = setTimeout(() => wakeEl?.classList.add('show'), 4000);
+
+  const riaTimeoutMs = METRICS_DATA?.runtime_thresholds?.ria_timeout_ms?.value || 90000;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), riaTimeoutMs);
+    const res = await fetch(`${API}/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message, session_id: riaSession, history: riaHistory }),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    if (wakeTimer) clearTimeout(wakeTimer);
+    wakeEl?.classList.remove('show');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    backendWarm = true;
+
+    if (data.status === 'unavailable') {
+      setRiaStatus('unavailable', `Unavailable (retry ~${data.retry_after_seconds || 49}s)`);
+      riaAddError(data.reply || 'Ria is temporarily unavailable. Please try again shortly.');
+    } else {
+      setRiaStatus(data.status === 'limited' ? 'limited' : 'online', data.status === 'limited' ? 'Limited (quota)' : 'Online');
+      riaAddMsg('assistant', data.reply, { modelUsed: data.model_used || 'Backend AI' });
+      riaHistory.push({ role: 'user', content: message }, { role: 'assistant', content: data.reply });
+      if (riaHistory.length > 20) riaHistory = riaHistory.slice(-20);
+    }
+  } catch (e) {
+    if (wakeTimer) clearTimeout(wakeTimer);
+    wakeEl?.classList.remove('show');
+    setRiaStatus('unavailable', 'Unavailable');
+    riaAddError(e.name === 'AbortError'
+      ? 'Request timed out after 90 seconds while warming up the server.'
+      : 'Ria backend could not be reached right now.');
+  }
+  riaLoading = false;
+  document.getElementById('riaSend').disabled = false;
+}
+
+function startNewChat() {
+  riaSession = 'ria-' + Date.now();
+  riaHistory = [];
+  document.getElementById('riaMessages').innerHTML = '';
+  document.getElementById('riaQuick').style.display = 'flex';
+  riaAddMsg('assistant', 'Hello, I am Ria. Ask me about any Q1-Q4 2026 CPM benchmark, June 2026 YoY conflicts, Q4 outlook assumptions, or AdOps workflows.');
+}
+
+async function detectAPIAndHealth() {
+  if (HOSTNAME === 'localhost' || HOSTNAME === '127.0.0.1' || PROTO === 'file:') {
+    try {
+      const r = await fetch('http://localhost:8000/api/chat/health', { signal: AbortSignal.timeout(1200) });
+      if (r.ok) {
+        API = 'http://localhost:8000/api';
+        backendWarm = true;
+      }
+    } catch (e) {}
+  }
+  try {
+    const res = await fetch(`${API}/chat/health`, { signal: AbortSignal.timeout(10000) });
+    if (res.ok) {
+      const d = await res.json();
+      backendWarm = true;
+      setRiaStatus(d.status || 'online');
+      return;
+    }
+  } catch (e) {}
+  setRiaStatus('warming', 'Warming up, about 30 seconds');
+}
+
+async function loadStaticDataFiles() {
+  try {
+    const [tr, se, so, me, fl] = await Promise.all([
+      fetch('./data/industry_trends.json?v=' + Date.now(), { signal: AbortSignal.timeout(10000) }),
+      fetch('./data/seasonality.json?v=' + Date.now(), { signal: AbortSignal.timeout(10000) }),
+      fetch('./data/sources.json?v=' + Date.now(), { signal: AbortSignal.timeout(10000) }),
+      fetch('./data/metrics.json?v=' + Date.now(), { signal: AbortSignal.timeout(10000) }),
+      fetch('./data/forecast_log.json?v=' + Date.now(), { signal: AbortSignal.timeout(10000) })
+    ]);
+    if (tr.ok) TRENDS_DATA = await tr.json();
+    if (se.ok) SEASONALITY_DATA = await se.json();
+    if (so.ok) SOURCES_DATA = await so.json();
+    if (me.ok) METRICS_DATA = await me.json();
+    if (fl.ok) FORECAST_LOG = await fl.json();
+  } catch (e) {
+    document.getElementById('trendsContainer').innerHTML = `<div class="state-panel state-error"><p>Failed loading static benchmark data at ${formatLocalDateTime(new Date().toISOString())}.</p><button type="button" class="btn-secondary" onclick="loadStaticDataFiles()">Retry</button></div>`;
+  }
+
+  FORECAST_ROWS = computeForecastRows(SEASONALITY_DATA, TRENDS_DATA);
+  FORECAST_LOG = Array.isArray(FORECAST_LOG) ? FORECAST_LOG : [];
+  FORECAST_LOG.push({
+    run_at: new Date().toISOString(),
+    data_as_of: TRENDS_DATA.data_as_of || '2026-12-03',
+    forecasts: FORECAST_ROWS.map(r => ({ id: r.id, channel: r.channel, type: r.type, display_value: r.display_value }))
+  });
+
+  const cookieEl = document.getElementById('cookieFactText');
+  const floorEl = document.getElementById('floorPolicyText');
+  if (cookieEl && METRICS_DATA?.industry_references?.cookie_status_fact) {
+    const cf = METRICS_DATA.industry_references.cookie_status_fact;
+    cookieEl.textContent = `${cf.value} (Dated: ${cf.source_date})`;
+  }
+  if (floorEl && METRICS_DATA?.industry_references?.unified_floor_policy) {
+    floorEl.textContent = `Floor policy: ${METRICS_DATA.industry_references.unified_floor_policy.value}`;
+  }
+  if (METRICS_DATA?.contact_config?.suggestion_email) {
+    const sl = document.getElementById('suggestLink');
+    if (sl) sl.href = `mailto:${METRICS_DATA.contact_config.suggestion_email}?subject=AdMax%20Benchmark%20Suggestion`;
+  }
+  document.getElementById('hdrDataAsOf').textContent = `Data as of ${TRENDS_DATA.data_as_of || '2026-12-03'}`;
+  renderSummaryKpis();
+  renderTrendCards();
+  renderForecastSection();
+  renderFeedHealthTable();
+}
+
+async function fetchPrebidLatestRelease() {
+  const lbl = document.getElementById('prebidLatestLbl');
+  const url = METRICS_DATA?.industry_references?.prebid_releases_api?.value || 'https://api.github.com/repos/prebid/Prebid.js/releases/latest';
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (lbl && j.tag_name) lbl.textContent = `${j.tag_name} (released ${String(j.published_at || '').slice(0, 10)})`;
+  } catch (e) {
+    if (lbl) lbl.textContent = 'No data (GitHub API unreachable)';
+  }
+}
+
+async function loadNews() {
+  const timeoutMs = METRICS_DATA?.runtime_thresholds?.panel_timeout_ms?.value || 10000;
+  const container = document.getElementById('newsFeedContainer');
+  try {
+    const r = await fetch(`${API}/news`, { signal: AbortSignal.timeout(timeoutMs) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    allNews = data.news || [];
+    if (Array.isArray(data.sources_health) && data.sources_health.length) sourcesHealth = data.sources_health;
+    setFreshnessStatus(allNews[0]?.published_at || allNews[0]?.created_at || null);
+    renderFeedHealthTable();
+    renderNewsCards();
+  } catch (e) {
+    setFreshnessStatus(null);
+    if (container) {
+      container.innerHTML = `<div class="state-panel state-error"><p>News feed load failed at ${formatLocalDateTime(new Date().toISOString())}.</p><button type="button" class="btn-secondary" onclick="loadNews()">Retry</button></div>`;
+    }
+  }
+}
+
+async function refreshAllFeeds() {
+  const btn = document.getElementById('refreshBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Refreshing...'; }
+  try {
+    await fetch(`${API}/news/fetch`, { method: 'POST', signal: AbortSignal.timeout(15000) });
+  } catch (e) {}
+  await loadNews();
+  if (btn) { btn.disabled = false; btn.textContent = 'Refresh'; }
+}
+
+async function restoreRiaSession() {
+  const resumeId = new URLSearchParams(window.location.search).get('session');
+  if (!resumeId) {
+    startNewChat();
+    return;
+  }
+  try {
+    const r = await fetch(`${API}/history/session?session_id=${encodeURIComponent(resumeId)}`, { signal: AbortSignal.timeout(10000) });
+    if (!r.ok) { startNewChat(); return; }
+    const d = await r.json();
+    const msgs = d.messages || [];
+    if (!msgs.length) { startNewChat(); return; }
+    document.getElementById('riaMessages').innerHTML = '';
+    document.getElementById('riaQuick').style.display = 'none';
+    riaHistory = [];
+    msgs.forEach(m => {
+      riaAddMsg(m.role === 'user' ? 'user' : 'assistant', m.content);
+      riaHistory.push({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content });
+    });
+    if (riaHistory.length > 20) riaHistory = riaHistory.slice(-20);
+  } catch (e) {
+    startNewChat();
+  }
+}
+
+(async function bootstrap() {
+  await loadStaticDataFiles();
+  await detectAPIAndHealth();
+  await restoreRiaSession();
+  await Promise.all([loadNews(), fetchPrebidLatestRelease()]);
+})();
+</script>
 </body>
 </html>
