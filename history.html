@@ -6,569 +6,76 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<title>AdMax — Chat History</title>
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #F8FAFC;
-  color: #0F172A;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-/* Custom Scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(99, 102, 241, 0.2);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.45);
-}
-
-/* HEADER */
-.header {
-  background: #FFFFFF;
-  border-bottom: 1px solid #E2E8F0;
-  padding: 0 20px;
-  height: 54px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-  z-index: 50;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
-}
-.logo {
-  width: 32px;
-  height: 32px;
-  background: linear-gradient(135deg, #7C3AED, #06B6D4);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 12px;
-  color: #fff;
-  flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
-}
-.brand h1 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  color: #0F172A;
-  letter-spacing: -0.2px;
-}
-.brand p {
-  font-size: 10px;
-  color: #64748B;
-  font-weight: 500;
-}
-.nav {
-  display: flex;
-  gap: 4px;
-  margin-left: 20px;
-}
-.nav a {
-  padding: 6px 14px;
-  border-radius: 8px;
-  font-size: 12.5px;
-  text-decoration: none;
-  color: #64748B;
-  font-weight: 500;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.nav a:hover {
-  background: rgba(99, 102, 241, 0.05);
-  color: #0F172A;
-}
-.nav a.active {
-  background: rgba(99, 102, 241, 0.08);
-  color: #4F46E5;
-  border: 1px solid rgba(99, 102, 241, 0.15);
-  font-weight: 600;
-}
-
-/* MAIN LAYOUT */
-.main {
-  display: flex;
-  flex: 1;
-  overflow: hidden;
-}
-.sidebar {
-  width: 320px;
-  border-right: 1px solid rgba(99, 102, 241, 0.08);
-  display: flex;
-  flex-direction: column;
-  background: rgba(238, 242, 255, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  flex-shrink: 0;
-}
-.sidebar-header {
-  padding: 18px 20px;
-  border-bottom: 1px solid rgba(99, 102, 241, 0.08);
-}
-.sidebar-header h2 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: #0F172A;
-  margin-bottom: 4px;
-}
-.sidebar-header p {
-  font-size: 11.5px;
-  color: #64748B;
-  font-weight: 500;
-}
-.search-box {
-  padding: 12px;
-  border-bottom: 1px solid rgba(99, 102, 241, 0.08);
-}
-.search-box input {
-  width: 100%;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(99, 102, 241, 0.1);
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 12px;
-  color: #0F172A;
-  outline: none;
-  transition: all 0.2s;
-}
-.search-box input:focus {
-  border-color: #6366F1;
-  background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
-}
-.search-box input::placeholder {
-  color: #94A3B8;
-}
-
-.session-list {
-  flex: 1;
-  overflow-y: auto;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.session-item {
-  padding: 12px 14px;
-  border-radius: 10px;
-  cursor: pointer;
-  border: 1px solid rgba(99, 102, 241, 0.08);
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(238, 242, 255, 0.65));
-  position: relative;
-}
-.session-item:hover {
-  background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(99, 102, 241, 0.25);
-  transform: translateY(-0.5px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-}
-.session-item.active {
-  background: rgba(99, 102, 241, 0.08);
-  border-color: rgba(99, 102, 241, 0.2);
-  border-left: 4px solid #6366F1;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.08);
-}
-.session-preview {
-  font-size: 12.5px;
-  color: #1E293B;
-  margin-bottom: 6px;
-  line-height: 1.45;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  font-weight: 500;
-}
-.session-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.session-time {
-  font-size: 10.5px;
-  color: #64748B;
-  font-weight: 500;
-}
-.session-count {
-  font-size: 10px;
-  background: rgba(99, 102, 241, 0.06);
-  color: #4F46E5;
-  padding: 2px 8px;
-  border-radius: 20px;
-  font-weight: 600;
-  border: 1px solid rgba(99, 102, 241, 0.15);
-}
-.session-item.active .session-count {
-  background: linear-gradient(135deg, #6366F1, #06B6D4);
-  color: #fff;
-  border-color: transparent;
-}
-
-.chat-view {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: transparent;
-}
-.chat-view-header {
-  padding: 14px 24px;
-  border-bottom: 1px solid rgba(99, 102, 241, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(245, 243, 255, 0.75);
-  flex-shrink: 0;
-  height: 56px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-.chat-view-header h3 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 13px;
-  color: #475569;
-  font-weight: 600;
-}
-.new-chat-btn {
-  background: linear-gradient(135deg, #6366F1, #06B6D4);
-  border: none;
-  border-radius: 8px;
-  padding: 8px 16px;
-  color: #fff;
-  font-size: 12px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
-  transition: all 0.2s;
-}
-.new-chat-btn:hover {
-  background: linear-gradient(135deg, #4F46E5, #0891B2);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
-}
-
-.messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background: rgba(238, 242, 255, 0.35);
-}
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  color: #64748B;
-  text-align: center;
-  gap: 10px;
-}
-.empty-state h3 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 15px;
-  color: #475569;
-  font-weight: 700;
-}
-.empty-icon {
-  font-size: 40px;
-  margin-bottom: 8px;
-}
-
-.message {
-  display: flex;
-  gap: 10px;
-  max-width: 760px;
-  width: 100%;
-}
-.message.user {
-  margin-left: auto;
-  flex-direction: row-reverse;
-}
-.avatar {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-.message.user .avatar {
-  background: linear-gradient(135deg, #6366F1, #06B6D4);
-  color: #fff;
-}
-.message.assistant .avatar {
-  background: #ffffff;
-  border: 1px solid rgba(99, 102, 241, 0.15);
-  color: #6366F1;
-  font-size: 13px;
-}
-.bubble {
-  padding: 10px 14px;
-  border-radius: 12px;
-  font-size: 12.5px;
-  line-height: 1.55;
-  max-width: calc(100% - 42px);
-}
-.message.user .bubble {
-  background: linear-gradient(135deg, #6366F1, #06B6D4);
-  color: #fff;
-  border-bottom-right-radius: 3px;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.18);
-}
-.message.assistant .bubble {
-  background: linear-gradient(135deg, #ffffff, #F5F3FF);
-  border: 1px solid rgba(99, 102, 241, 0.08);
-  color: #0F172A;
-  border-bottom-left-radius: 3px;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.03);
-}
-.msg-time {
-  font-size: 9.5px;
-  color: #94A3B8;
-  margin-top: 6px;
-  text-align: right;
-  font-weight: 500;
-}
-.message.user .msg-time {
-  color: rgba(255, 255, 255, 0.85);
-}
-.loading {
-  text-align: center;
-  padding: 40px;
-  color: #64748B;
-  font-size: 13px;
-  font-weight: 500;
-}
-  @media (max-width: 768px) {
-    .header {
-      padding: 0 14px;
-      height: 52px;
-    }
-    .brand p {
-      display: none;
-    }
-    .main {
-      flex-direction: column;
-    }
-    .sidebar {
-      width: 100%;
-      max-height: 260px;
-      border-right: none;
-      border-bottom: 1px solid rgba(99, 102, 241, 0.08);
-    }
-    .session-list {
-      max-height: 190px;
-    }
-  }
-
-  /* DARK MODE OVERRIDES */
-  body.dark {
-    background: radial-gradient(at 0% 0%, #1E1B4B 0px, transparent 50%), 
-                radial-gradient(at 100% 0%, #311042 0px, transparent 50%), 
-                radial-gradient(at 50% 100%, #0F172A 0px, transparent 50%), 
-                #0B0F19;
-    color: #E2E8F0;
-  }
-  body.dark .header {
-    background: rgba(15, 23, 42, 0.85);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  body.dark .brand h1 {
-    color: #F8FAFC;
-  }
-  body.dark .brand p {
-    color: #94A3B8;
-  }
-  body.dark .nav a {
-    color: #94A3B8;
-  }
-  body.dark .nav a:hover {
-    background: rgba(255, 255, 255, 0.05);
-    color: #F8FAFC;
-  }
-  body.dark .nav a.active {
-    background: rgba(99, 102, 241, 0.15);
-    color: #818CF8;
-    border-color: rgba(99, 102, 241, 0.3);
-  }
-  body.dark #themeToggleBtn {
-    background: rgba(255, 255, 255, 0.05) !important;
-    color: #818CF8 !important;
-    border-color: rgba(99, 102, 241, 0.3) !important;
-  }
-  body.dark .sidebar {
-    background: rgba(15, 23, 42, 0.6);
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  body.dark .sidebar-header h2 {
-    color: #F8FAFC;
-  }
-  body.dark .sidebar-header p {
-    color: #94A3B8;
-  }
-  body.dark .search-box input {
-    background: rgba(30, 41, 59, 0.8);
-    border-color: rgba(255, 255, 255, 0.08);
-    color: #F8FAFC;
-  }
-  body.dark .search-box input:focus {
-    border-color: #818CF8;
-    background: #1E293B;
-    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
-  }
-  body.dark .session-item {
-    border-color: rgba(255, 255, 255, 0.08);
-    background: linear-gradient(135deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.65));
-  }
-  body.dark .session-item:hover {
-    background: rgba(30, 41, 59, 0.95);
-    border-color: rgba(99, 102, 241, 0.4);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  }
-  body.dark .session-item.active {
-    background: rgba(99, 102, 241, 0.15);
-    border-color: rgba(99, 102, 241, 0.3);
-    border-left: 4px solid #818CF8;
-  }
-  body.dark .session-preview {
-    color: #F1F5F9;
-  }
-  body.dark .session-time {
-    color: #94A3B8;
-  }
-  body.dark .session-count {
-    background: rgba(255, 255, 255, 0.05);
-    color: #818CF8;
-    border-color: rgba(99, 102, 241, 0.25);
-  }
-  body.dark .chat-view-header {
-    background: rgba(15, 23, 42, 0.85);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  body.dark .chat-view-header h3 {
-    color: #94A3B8;
-  }
-  body.dark .messages {
-    background: rgba(15, 23, 42, 0.4);
-  }
-  body.dark .empty-state h3 {
-    color: #F8FAFC;
-  }
-  body.dark .empty-state p {
-    color: #94A3B8;
-  }
-  body.dark .message.assistant .avatar {
-    background: #1E293B;
-    border-color: rgba(255, 255, 255, 0.08);
-    color: #818CF8;
-  }
-  body.dark .message.assistant .bubble {
-    background: linear-gradient(135deg, #1E293B, #151D30);
-    border-color: rgba(255, 255, 255, 0.08);
-    color: #F8FAFC;
-  }
-  body.dark .message.assistant .bubble code {
-    background: #1E1B4B;
-    color: #A5B4FC;
-  }
-  body.dark .message.assistant .bubble pre {
-    background: #0F172A !important;
-    color: #F1F5F9;
-  }
-  body.dark .message.assistant .bubble div {
-    color: #F8FAFC !important;
-    border-top-color: rgba(255, 255, 255, 0.08) !important;
-  }
-</style>
+<link rel="stylesheet" href="styles.css">
+<title>AdMax Intelligence — Chat History</title>
 </head>
 <body>
 
-<div class="header">
-  <div class="logo" title="AdMax Intelligence — Programmatic AdTech Platform">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="3" y="13" width="3.5" height="7" rx="1" fill="currentColor" stroke="none" opacity="0.85"/>
-      <rect x="9.5" y="9" width="3.5" height="11" rx="1" fill="currentColor" stroke="none" opacity="0.95"/>
-      <rect x="16" y="4" width="3.5" height="16" rx="1" fill="currentColor" stroke="none"/>
-      <path d="M3.5 9.5L10 5.5L16.5 3" stroke="#A5F3FC" stroke-width="2"/>
-      <circle cx="17.8" cy="2.8" r="1.6" fill="#A5F3FC" stroke="none"/>
-    </svg>
-  </div>
-  <div class="brand">
-    <h1>AdMax Intelligence</h1>
-    <p>Chat History</p>
-  </div>
-  <nav class="nav">
-    <a href="dashboard.html">Dashboard</a>
-    <a href="history.html" class="active">History</a>
-  </nav>
-  <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" style="margin-left:auto;background:#F1F5F9;border:1px solid #E2E8F0;padding:5px 10px;border-radius:7px;font-size:11px;font-weight:600;color:#475569;cursor:pointer;display:flex;align-items:center;gap:4px" title="Toggle Light/Dark Theme">🌓 Theme</button>
-</div>
-
-<div class="main">
-  <div class="sidebar">
-    <div class="sidebar-header">
-      <h2>Past Conversations</h2>
-      <p id="sessionCount">Loading...</p>
+<header class="header">
+  <div class="header-brand">
+    <div class="logo" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="13" width="3.5" height="7" rx="1" fill="currentColor" opacity="0.85"/>
+        <rect x="9.5" y="9" width="3.5" height="11" rx="1" fill="currentColor" opacity="0.95"/>
+        <rect x="16" y="4" width="3.5" height="16" rx="1" fill="currentColor"/>
+        <path d="M3.5 9.5L10 5.5L16.5 3" stroke="#E0E7FF" stroke-width="2" stroke-linecap="round"/>
+      </svg>
     </div>
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Search conversations..." oninput="filterSessions(this.value)">
+    <div class="brand">
+      <h1>AdMax Intelligence</h1>
+      <p>AdTech Operations Platform</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <button type="button" class="btn-secondary" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Light or Dark Theme">Dark Theme</button>
+    <a href="index.html" class="btn-primary">New Chat with Ria</a>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Primary navigation">
+  <div class="tab-buttons">
+    <a href="index.html" class="tab">Industry Trends 2026</a>
+    <a href="history.html" class="tab active" aria-current="page">Chat History</a>
+  </div>
+  <a href="lab.html" class="tab">AdOps Lab (Under construction)</a>
+</nav>
+
+<main class="history-main">
+  <aside class="history-sidebar" aria-label="Saved conversations">
+    <div class="history-sidebar-header">
+      <h2>Past Conversations</h2>
+      <p class="sec-sub" id="sessionCount">Checking sessions</p>
+    </div>
+    <div style="padding:12px;border-bottom:1px solid var(--border-subtle)">
+      <label for="searchInput" class="sr-only">Search conversations</label>
+      <input type="text" id="searchInput" class="form-control" placeholder="Search conversations..." oninput="filterSessions(this.value)">
     </div>
     <div class="session-list" id="sessionList">
-      <div class="loading">Loading...</div>
+      <div class="skeleton-stack" aria-busy="true" aria-label="Loading sessions">
+        <div class="skeleton-card"><div class="skeleton-line med"></div><div class="skeleton-line short"></div></div>
+        <div class="skeleton-card"><div class="skeleton-line med"></div><div class="skeleton-line short"></div></div>
+        <div class="skeleton-card"><div class="skeleton-line med"></div><div class="skeleton-line short"></div></div>
+      </div>
     </div>
-  </div>
+  </aside>
 
-  <div class="chat-view">
-    <div class="chat-view-header">
-      <h3 id="chatTitle">Select a conversation to view</h3>
+  <section class="chat-area" aria-label="Conversation transcript">
+    <div class="chat-header">
+      <h2 class="sec-lbl" id="chatTitle">Select a conversation to view</h2>
       <div style="display:flex;gap:8px;align-items:center">
-        <a href="#" id="resumeChatBtn" class="new-chat-btn" style="display:none;background:rgba(99,102,241,0.1);color:#4F46E5;border:1px solid rgba(99,102,241,0.25);box-shadow:none">Resume Chat ↗</a>
-        <a href="dashboard.html?new=true" class="new-chat-btn">+ New Chat with Ria</a>
+        <a href="#" id="resumeChatBtn" class="btn-primary" style="display:none">Resume Chat</a>
       </div>
     </div>
     <div class="messages" id="messages">
-      <div class="empty-state">
-        <div class="empty-icon">💬</div>
-        <h3>Select a conversation</h3>
-        <p>Click any conversation on the left to view the full chat</p>
+      <div class="state-panel">
+        <strong style="color:var(--text-primary)">No conversation selected</strong>
+        <span>Choose any past thread on the left to inspect messages or resume with Ria.</span>
       </div>
     </div>
-  </div>
-</div>
+  </section>
+</main>
 
 <script>
-// ===== THEME TOGGLE =====
 function toggleTheme() {
   document.body.classList.toggle('dark');
   const isDark = document.body.classList.contains('dark');
@@ -578,23 +85,16 @@ function toggleTheme() {
 
 function updateThemeButton(isDark) {
   const btn = document.getElementById('themeToggleBtn');
-  if (btn) {
-    btn.innerHTML = isDark ? '☀️ Light' : '🌙 Dark';
-  }
+  if (btn) btn.textContent = isDark ? 'Light Theme' : 'Dark Theme';
 }
 
 (function initTheme() {
   const saved = localStorage.getItem('theme');
-  const isDark = saved !== 'light';
-  if (isDark) {
-    document.body.classList.add('dark');
-  } else {
-    document.body.classList.remove('dark');
-  }
+  const isDark = saved === 'dark';
+  document.body.classList.toggle('dark', isDark);
   updateThemeButton(isDark);
 })();
 
-// ===== API DETECTION =====
 let API = 'https://admax-adtech-agent.onrender.com/api';
 
 async function detectAPI() {
@@ -608,15 +108,20 @@ async function detectAPI() {
       const res = await fetch('http://localhost:8000/', { signal: controller.signal });
       if (res.ok) {
         API = 'http://localhost:8000/api';
-        console.log('Using local backend:', API);
         return;
       }
     } catch (e) {}
   }
-  console.log('Using hosted backend:', API);
 }
 
 let allSessions = [];
+
+function historySkeletonHtml() {
+  return `<div class="skeleton-stack" aria-busy="true" aria-label="Loading">
+    <div class="skeleton-card"><div class="skeleton-line med"></div><div class="skeleton-line short"></div></div>
+    <div class="skeleton-card"><div class="skeleton-line med"></div><div class="skeleton-line short"></div></div>
+  </div>`;
+}
 
 async function init() {
   await detectAPI();
@@ -626,7 +131,7 @@ setTimeout(init, 100);
 
 async function loadSessions() {
   const listEl = document.getElementById('sessionList');
-  if (listEl) listEl.innerHTML = '<div style="text-align:center;padding:24px;color:#64748B;font-size:12px">Loading saved conversations...</div>';
+  if (listEl) listEl.innerHTML = historySkeletonHtml();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 10000);
   try {
@@ -643,13 +148,14 @@ async function loadSessions() {
     allSessions = data.sessions || [];
     document.getElementById('sessionCount').textContent = `${allSessions.length} conversation${allSessions.length !== 1 ? 's' : ''}`;
     renderSessions(allSessions);
-  } catch(e) {
+  } catch (e) {
     clearTimeout(timer);
+    const when = new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
     const reason = e.name === 'AbortError' ? 'Timed out after 10s' : (e.message || 'Network error');
-    console.error('[AdMax History Failure]', new Date().toISOString(), '/api/history/sessions', reason);
+    console.error('[AdMax History Failure]', when, '/api/history/sessions', reason);
     document.getElementById('sessionCount').textContent = 'Not available';
     if (listEl) {
-      listEl.innerHTML = `<div style="text-align:center;padding:20px;color:#DC2626;font-size:12.5px">⚠️ Failed to load sessions (${esc(reason)}).<br><button onclick="loadSessions()" style="margin-top:8px;padding:5px 12px;border-radius:6px;border:1px solid #4F46E5;background:#4F46E5;color:#fff;font-size:11.5px;font-weight:700;cursor:pointer">↻ Retry</button></div>`;
+      listEl.innerHTML = `<div class="retry-box"><strong>Failed to load sessions</strong><span>${esc(reason)} at ${when}</span><button type="button" class="btn-primary" onclick="loadSessions()">Retry</button></div>`;
     }
   }
 }
@@ -662,89 +168,83 @@ function filterSessions(query) {
 }
 
 function renderSessions(sessions) {
+  const listEl = document.getElementById('sessionList');
   if (!sessions.length) {
-    document.getElementById('sessionList').innerHTML = '<div style="text-align:center;padding:30px 16px;color:#94A3B8;font-size:13px">No conversations found.<br><br><a href="dashboard.html" style="color:#2563EB">Start chatting with Ria →</a></div>';
+    listEl.innerHTML = `<div class="state-panel"><strong>No conversations found</strong><span>Start a new session with Ria to save threads here.</span><a href="index.html" class="btn-primary">Start Chatting</a></div>`;
     return;
   }
-  document.getElementById('sessionList').innerHTML = sessions.map(s => `
-    <div class="session-item" onclick="loadSession('${encodeURIComponent(s.session_id)}', this)">
+  listEl.innerHTML = sessions.map(s => `
+    <button type="button" class="session-item" onclick="loadSession('${encodeURIComponent(s.session_id)}', this)">
       <div class="session-preview">${esc(s.first_message)}</div>
       <div class="session-meta">
-        <span class="session-time">${timeAgo(s.created_at)}</span>
-        <span class="session-count">${s.message_count} msgs</span>
+        <span>${timeAgo(s.created_at)}</span>
+        <span>${s.message_count} msgs</span>
       </div>
-    </div>`).join('');
+    </button>`).join('');
 }
 
 async function loadSession(rawId, el) {
   document.querySelectorAll('.session-item').forEach(i => i.classList.remove('active'));
   if (el) el.classList.add('active');
-  document.getElementById('messages').innerHTML = '<div class="loading">Loading conversation...</div>';
+  document.getElementById('messages').innerHTML = historySkeletonHtml();
 
   const sessionId = decodeURIComponent(rawId);
   const resumeBtn = document.getElementById('resumeChatBtn');
   if (resumeBtn) {
-    resumeBtn.href = `dashboard.html?session=${encodeURIComponent(sessionId)}`;
-    resumeBtn.style.display = 'inline-block';
+    resumeBtn.href = `index.html?session=${encodeURIComponent(sessionId)}`;
+    resumeBtn.style.display = 'inline-flex';
   }
 
   try {
     const encoded = encodeURIComponent(sessionId);
     const url = `${API}/history/session?session_id=${encoded}`;
     const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
-
-    if (!res.ok) {
-      const errorText = await res.text();
-      console.error('Error response:', errorText);
-      throw new Error(`Server returned ${res.status}`);
-    }
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
     const data = await res.json();
     const msgs = data.messages || [];
-
-    document.getElementById('chatTitle').textContent =
-      `${msgs.length} messages · ${timeAgo(msgs[0]?.created_at)}`;
+    document.getElementById('chatTitle').textContent = `${msgs.length} messages · ${formatIsoShort(msgs[0]?.created_at)}`;
 
     if (!msgs.length) {
-      document.getElementById('messages').innerHTML =
-        '<div class="empty-state"><h3>No messages found</h3></div>';
+      document.getElementById('messages').innerHTML = '<div class="state-panel"><strong>No messages in this thread</strong><span>Select another session or resume chatting in Dashboard.</span></div>';
       return;
     }
 
-    const RIA_AVATAR_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L14.6 8.6L21.5 11.2L14.6 13.8L12 20.5L9.4 13.8L2.5 11.2L9.4 8.6L12 2Z" fill="currentColor"/><circle cx="19" cy="5" r="1.8" fill="#A5F3FC"/></svg>';
+    const RIA_AVATAR_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L14.6 8.6L21.5 11.2L14.6 13.8L12 20.5L9.4 13.8L2.5 11.2L9.4 8.6L12 2Z" fill="currentColor"/></svg>';
     const USER_AVATAR_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+
     document.getElementById('messages').innerHTML = msgs.map(m => `
-      <div class="message ${m.role}">
-        <div class="avatar" aria-label="${m.role === 'user' ? 'You' : 'Ria AI'}">${m.role === 'user' ? USER_AVATAR_SVG : RIA_AVATAR_SVG}</div>
-        <div class="bubble">
+      <div class="ria-msg ${m.role === 'user' ? 'user' : 'assistant'}">
+        <div class="ria-av" role="img" aria-label="${m.role === 'user' ? 'User message' : 'Ria AI response'}">${m.role === 'user' ? USER_AVATAR_SVG : RIA_AVATAR_SVG}</div>
+        <div class="ria-bubble">
           ${riaFormat(esc(m.content))}
-          <div class="msg-time">${timeAgo(m.created_at)}</div>
+          <div class="ria-model-tag">${formatIsoShort(m.created_at)}</div>
         </div>
       </div>`).join('');
 
     document.getElementById('messages').scrollTop = 99999;
-
-  } catch(e) {
-    console.error('loadSession error:', e);
-    document.getElementById('messages').innerHTML =
-      `<div class="empty-state">
-        <h3>Failed to load conversation</h3>
-        <p>Error: ${e.message}</p>
-        <p style="margin-top:8px;font-size:12px">Open browser console (F12) for details</p>
-      </div>`;
+  } catch (e) {
+    const when = new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
+    document.getElementById('messages').innerHTML = `<div class="retry-box"><strong>Failed to load conversation</strong><span>${esc(e.message)} at ${when}</span><button type="button" class="btn-primary" onclick="loadSession('${encodeURIComponent(sessionId)}')">Retry</button></div>`;
   }
 }
 
 function esc(t) {
   if (!t) return '';
-  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function formatIsoShort(d) {
+  if (!d) return '';
+  const dt = new Date(d);
+  return isNaN(dt.getTime()) ? '' : dt.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
 }
 
 function riaFormat(text) {
   const codeBlocks = [];
   text = (text || '').replace(/```[\w]*\n?([\s\S]*?)```/g, (_, code) => {
     const idx = codeBlocks.length;
-    codeBlocks.push(`<pre style="background:#F1F5F9;color:#0F172A;border-radius:6px;padding:8px;font-size:10.5px;margin:6px 0;overflow-x:auto;font-family:monospace;white-space:pre-wrap">${code}</pre>`);
+    codeBlocks.push(`<pre class="code-display">${code}</pre>`);
     return `__CODE_BLOCK_${idx}__`;
   });
   text = text.replace(/((?:^\|.+\|[ \t]*(?:\n|$)){2,})/gm, (tableBlock) => {
@@ -754,18 +254,17 @@ function riaFormat(text) {
     const hasSep = /^\s*\|?\s*:?-{2,}:?\s*(\||$)/.test(lines[1]);
     const hdrCells = parseCells(lines[0]);
     const bodyLines = hasSep ? lines.slice(2) : lines.slice(1);
-    const thead = `<thead><tr>${hdrCells.map(c => `<th style="border:1px solid #CBD5E1;padding:4px 6px;background:rgba(79,70,229,0.08)">${c}</th>`).join('')}</tr></thead>`;
-    const tbody = `<tbody>${bodyLines.map(r => `<tr>${parseCells(r).map(c => `<td style="border:1px solid #CBD5E1;padding:4px 6px">${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
-    return `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:6px 0;font-size:11px">${thead}${tbody}</table></div>`;
+    const thead = `<thead><tr>${hdrCells.map(c => `<th>${c}</th>`).join('')}</tr></thead>`;
+    const tbody = `<tbody>${bodyLines.map(r => `<tr>${parseCells(r).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    return `<div style="overflow-x:auto"><table class="ria-table">${thead}${tbody}</table></div>`;
   });
-  text = text.replace(/^---+$/gm, '<hr style="border:none;border-top:1px solid #E2E8F0;margin:8px 0">');
-  text = text.replace(/^#{1,4}\s+(.*)$/gm, '<div style="font-weight:700;color:#0F172A;margin:8px 0 4px;font-size:12.5px">$1</div>');
-  text = text.replace(/^[•\-\*]\s+(.*)$/gm, '<div style="padding:1px 0 1px 8px;font-size:12px">• $1</div>');
+  text = text.replace(/^---+$/gm, '<hr style="border:none;border-top:1px solid var(--border-subtle);margin:8px 0">');
+  text = text.replace(/^#{1,4}\s+(.*)$/gm, '<div style="font-weight:700;margin:8px 0 4px">$1</div>');
+  text = text.replace(/^[•\-\*]\s+(.*)$/gm, '<div style="padding:1px 0 1px 8px">• $1</div>');
   text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
   text = text.replace(/\*([^\*\n]+)\*/g, '<em>$1</em>');
-  text = text.replace(/`([^`]+)`/g, '<code style="background:#EFF6FF;color:#1E40AF;padding:1px 4px;border-radius:3px;font-size:10.5px;font-family:monospace">$1</code>');
-  text = text.replace(/^([🔍🎯✅🔧📊💰⚠️🔴🟡].*)$/gm, '<div style="font-weight:700;color:#0F172A;margin:8px 0 3px;padding-top:5px;border-top:1px solid #E2E8F0;font-size:12px">$1</div>');
-  text = text.replace(/^\d+\.\s+(.*)$/gm, '<div style="padding:1px 0;font-size:12px">$&</div>');
+  text = text.replace(/`([^`]+)`/g, '<code style="background:var(--bg-surface);padding:1px 4px;border-radius:3px;font-family:var(--font-mono)">$1</code>');
+  text = text.replace(/^\d+\.\s+(.*)$/gm, '<div style="padding:1px 0">$&</div>');
   text = text.replace(/\n/g, '<br>');
   text = text.replace(/__CODE_BLOCK_(\d+)__/g, (_, i) => codeBlocks[Number(i)] || '');
   return text;
@@ -774,7 +273,7 @@ function riaFormat(text) {
 function timeAgo(d) {
   if (!d) return '';
   const diff = Date.now() - new Date(d).getTime();
-  const m = Math.floor(diff/60000), h = Math.floor(diff/3600000), days = Math.floor(diff/86400000);
+  const m = Math.floor(diff / 60000), h = Math.floor(diff / 3600000), days = Math.floor(diff / 86400000);
   if (m < 1) return 'just now';
   if (m < 60) return m + 'm ago';
   if (h < 24) return h + 'h ago';

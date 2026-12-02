@@ -1,0 +1,129 @@
+{
+  "schema_version": "2.0.0",
+  "data_as_of": "2026-12-03",
+  "method": "Q4 2026 Forecast = Q3 base (one named source per channel) * (1 + seasonal lift assumption). Displayed as Low, Base, High range. Assumptions are never published figures.",
+  "disclaimer": "Forecast, not a published figure. Assumptions can change.",
+  "channels": [
+    {
+      "id": "all_programmatic_us",
+      "channel": "All programmatic (US)",
+      "status": "no_base_data",
+      "base_record_id": null,
+      "base_label": "No base data",
+      "base_value": null,
+      "base_unit": "USD",
+      "base_source": "None — DataBeat Q3 dollar CPM not published; June YoY (+51.0% vs +24.2%) is conflicted and relative only.",
+      "base_source_date": "2026-12-03",
+      "type": "assumption",
+      "assumptions": {
+        "low_pct": 0.0,
+        "base_pct": 5.0,
+        "high_pct": 10.0,
+        "evidence": "DataBeat Nov 2025 overall MoM +10.1% (one month), averaged with flat (0%).",
+        "evidence_source": "DataBeat November 2025 report",
+        "evidence_url": "https://databeat.io/blog/us-programmatic-trends-november-2025/"
+      },
+      "forecast_message": "No base data — Q4 range cannot be computed without a sourced Q3 base."
+    },
+    {
+      "id": "display_prospecting",
+      "channel": "Display (Prospecting, Partial Quarter Index)",
+      "status": "partial_quarter_index",
+      "base_record_id": "adroll_display_prospecting",
+      "base_label": "Partial quarter (Jul 1 - Sep 8, 2026): -25.5% vs Q2 (Index 74.5 where Q2 = 100)",
+      "base_value": 74.5,
+      "base_unit": "Index (Q2 2026 = 100)",
+      "base_source": "AdRoll Q3 data via Search Engine Land & PPC Land (partial quarter)",
+      "base_source_url": "https://searchengineland.com/display-ad-costs-fall-ahead-of-the-holiday-shopping-rush-490265",
+      "base_source_date": "2026-09-15",
+      "type": "forecast",
+      "assumptions": {
+        "low_pct": 0.0,
+        "base_pct": 6.0,
+        "high_pct": 12.0,
+        "evidence": "DataBeat Nov 2025 display MoM +12.3% (capped at +12% high, +6% base, 0% low).",
+        "evidence_source": "DataBeat November 2025 report",
+        "evidence_url": "https://databeat.io/blog/us-programmatic-trends-november-2025/"
+      },
+      "forecast_message": "Computed strictly on Q2=100 index using AdRoll partial-quarter Q3 movement (-25.5% -> 74.5); never merged with DataBeat."
+    },
+    {
+      "id": "video_programmatic",
+      "channel": "Video",
+      "status": "no_base_data",
+      "base_record_id": null,
+      "base_label": "No base data",
+      "base_value": null,
+      "base_unit": "USD",
+      "base_source": "None — no Q3 2026 open programmatic video base in verified dataset.",
+      "base_source_date": "2026-12-03",
+      "type": "assumption",
+      "assumptions": {
+        "low_pct": -3.0,
+        "base_pct": 0.0,
+        "high_pct": 3.0,
+        "evidence": "DataBeat Nov 2025 video MoM -2.5%.",
+        "evidence_source": "DataBeat November 2025 report",
+        "evidence_url": "https://databeat.io/blog/us-programmatic-trends-november-2025/"
+      },
+      "forecast_message": "No base data — Q4 range cannot be computed without a sourced Q3 base."
+    },
+    {
+      "id": "ctv",
+      "channel": "CTV",
+      "status": "insufficient_seasonal_data",
+      "base_record_id": null,
+      "base_label": "Insufficient seasonal data",
+      "base_value": null,
+      "base_unit": "USD",
+      "base_source": "No CTV Q4 seasonal series loaded; ANA Q3 $20.37 applies only to 102-marketer panel.",
+      "base_source_date": "2026-12-03",
+      "type": "no_data",
+      "assumptions": {
+        "low_pct": null,
+        "base_pct": null,
+        "high_pct": null,
+        "evidence": "No CTV seasonal lift assumption configured per methodology rules."
+      },
+      "forecast_message": "Insufficient seasonal data — no CTV forecast generated."
+    },
+    {
+      "id": "mobile_app",
+      "channel": "Mobile app",
+      "status": "no_forecast",
+      "base_record_id": null,
+      "base_label": "No forecast",
+      "base_value": null,
+      "base_unit": "USD",
+      "base_source": "Singular Q3 $2.86 covers Singular app advertisers only.",
+      "base_source_date": "2026-12-03",
+      "type": "no_data",
+      "assumptions": {
+        "low_pct": null,
+        "base_pct": null,
+        "high_pct": null,
+        "evidence": "Mobile app excluded from Q4 forecast per Part 4 rules."
+      },
+      "forecast_message": "No forecast — excluded per Part 4 methodology."
+    },
+    {
+      "id": "upfront",
+      "channel": "Upfront",
+      "status": "no_forecast",
+      "base_record_id": null,
+      "base_label": "No forecast",
+      "base_value": null,
+      "base_unit": "USD",
+      "base_source": "Upfront 2026-27 ($25.90) is fixed contract pricing, not Q4 seasonal auction movement.",
+      "base_source_date": "2026-12-03",
+      "type": "no_data",
+      "assumptions": {
+        "low_pct": null,
+        "base_pct": null,
+        "high_pct": null,
+        "evidence": "Upfront excluded from Q4 forecast per Part 4 rules."
+      },
+      "forecast_message": "No forecast — fixed upfront contracts are excluded per Part 4 methodology."
+    }
+  ]
+}
