@@ -1,6 +1,7 @@
 {
   "schema_version": "2.0.0",
   "data_as_of": "2026-12-03",
+  "last_verified_date": "2026-12-03",
   "scoring_formula": {
     "tier_bases": {
       "1": 95,
@@ -13,12 +14,13 @@
       "vendor_content": -15
     },
     "clamp": [0, 100],
-    "display_policy": "Display tier label and corroboration count only; never display raw score as a percentage."
+    "display_policy": "Display tier label and corroboration count only; never display raw score or confidence as a percentage."
   },
   "sources": [
     {
       "name": "Prebid.js Releases",
       "feed_url": "https://github.com/prebid/Prebid.js/releases.atom",
+      "type": "rss",
       "tier": 1,
       "tier_label": "Primary",
       "category": "Prebid",
@@ -27,12 +29,14 @@
       "active": true,
       "status": "working",
       "items_last_fetch": 10,
-      "last_successful_fetch": "2026-12-03T00:58:30Z",
-      "notes": "Verified valid Atom XML"
+      "last_successful_fetch": "2026-12-03T01:40:45Z",
+      "verified_at": "2026-12-03",
+      "notes": "HTTP 200 valid Atom XML (checked 2026-12-03). Note: live Render feed may emit source label 'Prebid GitHub'."
     },
     {
       "name": "IAB Tech Lab",
       "feed_url": "https://iabtechlab.com/feed/",
+      "type": "rss",
       "tier": 1,
       "tier_label": "Primary",
       "category": "Standards",
@@ -41,12 +45,14 @@
       "active": true,
       "status": "working",
       "items_last_fetch": 10,
-      "last_successful_fetch": "2026-12-03T00:58:30Z",
-      "notes": "Verified valid RSS XML"
+      "last_successful_fetch": "2026-12-03T01:40:45Z",
+      "verified_at": "2026-12-03",
+      "notes": "HTTP 200 valid RSS XML (checked 2026-12-03)."
     },
     {
       "name": "WebKit Blog",
       "feed_url": "https://webkit.org/feed/",
+      "type": "rss",
       "tier": 1,
       "tier_label": "Primary",
       "category": "Privacy",
@@ -55,12 +61,14 @@
       "active": true,
       "status": "working",
       "items_last_fetch": 10,
-      "last_successful_fetch": "2026-12-03T00:58:30Z",
-      "notes": "Verified valid RSS XML (vendor blog; -15 scoring weight)"
+      "last_successful_fetch": "2026-12-03T01:40:45Z",
+      "verified_at": "2026-12-03",
+      "notes": "HTTP 200 valid RSS XML (checked 2026-12-03; vendor blog)."
     },
     {
       "name": "Chromium Blog",
       "feed_url": "https://blog.chromium.org/feeds/posts/default",
+      "type": "rss",
       "tier": 1,
       "tier_label": "Primary",
       "category": "Privacy",
@@ -69,12 +77,14 @@
       "active": true,
       "status": "working",
       "items_last_fetch": 25,
-      "last_successful_fetch": "2026-12-03T00:58:30Z",
-      "notes": "Verified valid Atom XML (vendor blog; -15 scoring weight)"
+      "last_successful_fetch": "2026-12-03T01:40:45Z",
+      "verified_at": "2026-12-03",
+      "notes": "HTTP 200 valid Atom XML (checked 2026-12-03; vendor blog)."
     },
     {
       "name": "IAB",
       "feed_url": "https://www.iab.com/feed/",
+      "type": "rss",
       "tier": 1,
       "tier_label": "Primary",
       "category": "Standards",
@@ -83,54 +93,30 @@
       "active": true,
       "status": "working",
       "items_last_fetch": 10,
-      "last_successful_fetch": "2026-12-03T00:58:30Z",
-      "notes": "Verified valid RSS XML"
+      "last_successful_fetch": "2026-12-03T01:40:45Z",
+      "verified_at": "2026-12-03",
+      "notes": "HTTP 200 valid RSS XML (checked 2026-12-03)."
     },
     {
       "name": "Google Ad Manager Release Notes",
       "feed_url": "https://support.google.com/admanager/answer/179039",
+      "type": "page_watch",
       "tier": 1,
       "tier_label": "Primary",
       "category": "GAM",
       "is_vendor_content": true,
-      "mode": "html_change_watch",
+      "mode": "page_watch",
       "active": true,
       "status": "working",
       "items_last_fetch": 1,
-      "last_successful_fetch": "2026-12-03T00:58:30Z",
-      "notes": "No RSS published by Google; monitored via HTTP 200 HTML hash change detection"
-    },
-    {
-      "name": "Privacy Sandbox Blog",
-      "feed_url": "https://privacysandbox.com/rss/",
-      "tier": 1,
-      "tier_label": "Primary",
-      "category": "Privacy",
-      "is_vendor_content": true,
-      "mode": "disabled",
-      "active": false,
-      "status": "failing",
-      "items_last_fetch": 0,
-      "last_successful_fetch": null,
-      "notes": "Returns HTML page instead of valid RSS/Atom XML; disabled until official XML feed is available"
-    },
-    {
-      "name": "Prebid.org",
-      "feed_url": "https://prebid.org/feed.xml",
-      "tier": 1,
-      "tier_label": "Primary",
-      "category": "Prebid",
-      "is_vendor_content": false,
-      "mode": "disabled",
-      "active": false,
-      "status": "failing",
-      "items_last_fetch": 0,
-      "last_successful_fetch": null,
-      "notes": "HTTP 404 on /feed.xml and 403 on root; covered via Prebid.js Releases Atom"
+      "last_successful_fetch": "2026-12-03T01:40:45Z",
+      "verified_at": "2026-12-03",
+      "notes": "type=page_watch (not an RSS feed). Checked via HTTP 200 HTML change detection on backend (checked 2026-12-03)."
     },
     {
       "name": "AdExchanger",
       "feed_url": "https://www.adexchanger.com/feed/",
+      "type": "rss",
       "tier": 2,
       "tier_label": "Trade press",
       "category": "Industry",
@@ -139,12 +125,14 @@
       "active": true,
       "status": "working",
       "items_last_fetch": 10,
-      "last_successful_fetch": "2026-12-03T00:58:30Z",
-      "notes": "Verified valid RSS XML"
+      "last_successful_fetch": "2026-12-03T01:40:45Z",
+      "verified_at": "2026-12-03",
+      "notes": "HTTP 200 valid RSS XML (checked 2026-12-03)."
     },
     {
       "name": "Digiday",
       "feed_url": "https://digiday.com/feed/",
+      "type": "rss",
       "tier": 2,
       "tier_label": "Trade press",
       "category": "Industry",
@@ -153,12 +141,14 @@
       "active": true,
       "status": "working",
       "items_last_fetch": 15,
-      "last_successful_fetch": "2026-12-03T00:58:30Z",
-      "notes": "Verified valid RSS XML"
+      "last_successful_fetch": "2026-12-03T01:40:45Z",
+      "verified_at": "2026-12-03",
+      "notes": "HTTP 200 valid RSS XML (checked 2026-12-03)."
     },
     {
       "name": "ExchangeWire",
       "feed_url": "https://www.exchangewire.com/feed/",
+      "type": "rss",
       "tier": 2,
       "tier_label": "Trade press",
       "category": "Industry",
@@ -167,12 +157,14 @@
       "active": true,
       "status": "working",
       "items_last_fetch": 10,
-      "last_successful_fetch": "2026-12-03T00:58:30Z",
-      "notes": "Verified valid RSS XML"
+      "last_successful_fetch": "2026-12-03T01:40:45Z",
+      "verified_at": "2026-12-03",
+      "notes": "HTTP 200 valid RSS XML (checked 2026-12-03)."
     },
     {
       "name": "Adweek",
       "feed_url": "https://www.adweek.com/feed/",
+      "type": "rss",
       "tier": 2,
       "tier_label": "Trade press",
       "category": "Industry",
@@ -181,12 +173,14 @@
       "active": true,
       "status": "working",
       "items_last_fetch": 10,
-      "last_successful_fetch": "2026-12-03T00:58:30Z",
-      "notes": "Verified valid RSS XML"
+      "last_successful_fetch": "2026-12-03T01:40:45Z",
+      "verified_at": "2026-12-03",
+      "notes": "HTTP 200 valid RSS XML (checked 2026-12-03)."
     },
     {
       "name": "PPC Land",
       "feed_url": "https://ppc.land/rss/",
+      "type": "rss",
       "tier": 2,
       "tier_label": "Trade press",
       "category": "Industry",
@@ -195,12 +189,14 @@
       "active": true,
       "status": "working",
       "items_last_fetch": 100,
-      "last_successful_fetch": "2026-12-03T00:58:30Z",
-      "notes": "Verified valid RSS XML"
+      "last_successful_fetch": "2026-12-03T01:40:45Z",
+      "verified_at": "2026-12-03",
+      "notes": "HTTP 200 valid RSS XML (checked 2026-12-03)."
     },
     {
       "name": "Nieman Lab",
       "feed_url": "https://www.niemanlab.org/feed/",
+      "type": "rss",
       "tier": 2,
       "tier_label": "Trade press",
       "category": "Publishing",
@@ -209,50 +205,89 @@
       "active": true,
       "status": "working",
       "items_last_fetch": 30,
-      "last_successful_fetch": "2026-12-03T00:58:30Z",
-      "notes": "Verified valid RSS XML"
+      "last_successful_fetch": "2026-12-03T01:40:45Z",
+      "verified_at": "2026-12-03",
+      "notes": "HTTP 200 valid RSS XML (checked 2026-12-03)."
+    },
+    {
+      "name": "Privacy Sandbox Blog",
+      "feed_url": "https://privacysandbox.com/rss/",
+      "type": "rss",
+      "tier": 1,
+      "tier_label": "Primary",
+      "category": "Privacy",
+      "is_vendor_content": true,
+      "mode": "disabled",
+      "active": false,
+      "status": "Disabled: feed not found",
+      "items_last_fetch": 0,
+      "last_successful_fetch": null,
+      "verified_at": "2026-12-03",
+      "notes": "Disabled: feed not found — /rss/ returns HTML and /news/feed/ returns 404 (checked 2026-12-03)."
+    },
+    {
+      "name": "Prebid.org",
+      "feed_url": "https://prebid.org/feed.xml",
+      "type": "rss",
+      "tier": 1,
+      "tier_label": "Primary",
+      "category": "Prebid",
+      "is_vendor_content": false,
+      "mode": "disabled",
+      "active": false,
+      "status": "Disabled: feed not found",
+      "items_last_fetch": 0,
+      "last_successful_fetch": null,
+      "verified_at": "2026-12-03",
+      "notes": "Disabled: feed not found — /feed.xml returns 404 and /feed/ returns 403 to standard UAs (checked 2026-12-03); covered via Prebid.js Releases."
     },
     {
       "name": "MediaPost",
       "feed_url": "https://www.mediapost.com/rss/",
+      "type": "rss",
       "tier": 2,
       "tier_label": "Trade press",
       "category": "Industry",
       "is_vendor_content": false,
       "mode": "disabled",
       "active": false,
-      "status": "failing",
+      "status": "Disabled: feed not found",
       "items_last_fetch": 0,
       "last_successful_fetch": null,
-      "notes": "HTTP 403 Forbidden from server/WAF"
+      "verified_at": "2026-12-03",
+      "notes": "Disabled: feed not found — HTTP 403 Forbidden from server/WAF (checked 2026-12-03)."
     },
     {
       "name": "The Drum",
       "feed_url": "https://www.thedrum.com/rss",
+      "type": "rss",
       "tier": 2,
       "tier_label": "Trade press",
       "category": "Industry",
       "is_vendor_content": false,
       "mode": "disabled",
       "active": false,
-      "status": "failing",
+      "status": "Disabled: feed not found",
       "items_last_fetch": 0,
       "last_successful_fetch": null,
-      "notes": "Returns HTTP 202 anti-bot challenge instead of XML"
+      "verified_at": "2026-12-03",
+      "notes": "Disabled: feed not found — HTTP 202 anti-bot challenge instead of XML on /rss and /feeds/all.xml (checked 2026-12-03)."
     },
     {
       "name": "INMA",
       "feed_url": "https://www.inma.org/rss/news.cfm",
+      "type": "rss",
       "tier": 2,
       "tier_label": "Trade press",
       "category": "Publishing",
       "is_vendor_content": false,
       "mode": "disabled",
       "active": false,
-      "status": "failing",
+      "status": "Disabled: feed not found",
       "items_last_fetch": 0,
       "last_successful_fetch": null,
-      "notes": "HTTP 403 Forbidden from server"
+      "verified_at": "2026-12-03",
+      "notes": "Disabled: feed not found — HTTP 404 Not Found on /rss/news.cfm and /rss/ (checked 2026-12-03)."
     }
   ]
 }

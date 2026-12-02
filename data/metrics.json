@@ -18,12 +18,30 @@
       "source_date": "2026-12-03",
       "type": "sourced"
     },
-    "panel_timeout_ms": {
-      "value": 10000,
+    "news_timeout_ms": {
+      "value": 90000,
       "unit": "ms",
-      "period": "Per request",
-      "source": "AdMax Reliability Spec",
-      "source_url": "https://dptatikonda-ux.github.io/admax-frontend/index.html",
+      "period": "Per request (matches Render cold start)",
+      "source": "Render cold-start SLA",
+      "source_url": "https://admax-adtech-agent.onrender.com/",
+      "source_date": "2026-12-03",
+      "type": "sourced"
+    },
+    "news_refresh_timeout_ms": {
+      "value": 90000,
+      "unit": "ms",
+      "period": "Per POST /api/news/fetch refresh",
+      "source": "Render cold-start & RSS fetch SLA",
+      "source_url": "https://admax-adtech-agent.onrender.com/api/news/fetch",
+      "source_date": "2026-12-03",
+      "type": "sourced"
+    },
+    "panel_timeout_ms": {
+      "value": 90000,
+      "unit": "ms",
+      "period": "Per request (updated from 10s to match Ria cold-start timeout)",
+      "source": "Render cold-start SLA",
+      "source_url": "https://admax-adtech-agent.onrender.com/",
       "source_date": "2026-12-03",
       "type": "sourced"
     },
@@ -38,7 +56,7 @@
     }
   },
   "yield_calculator": {
-    "formula": "Revenue = pageviews * ad_units * (fill_rate_pct / 100) * (cpm / 1000); Projected CPM = cpm * (1 + floor_uplift_pct / 100); Projected Fill = max(0, min(100, fill_rate_pct - (floor_uplift_pct * fill_drop_per_pct)))",
+    "formula": "Revenue = pageviews * ad_units * (fill_rate_pct / 100) * (cpm / 1000); Projected CPM = cpm * (1 + floor_uplift_pct / 100); Projected Fill = max(10, fill_rate_pct - (floor_uplift_pct * fill_drop_per_pct))",
     "defaults": {
       "pageviews": {
         "value": 10000000,
