@@ -45,9 +45,9 @@
 
 <nav class="tabs" aria-label="Main sections">
   <div class="tab-buttons" role="tablist" aria-label="AdMax Intelligence tabs">
-    <button type="button" class="tab active" role="tab" id="tabUpdatesBtn" aria-selected="true" aria-controls="pane-updates" onclick="switchMainTab('updates')">Latest updates</button>
-    <button type="button" class="tab" role="tab" id="tabTrendsBtn" aria-selected="false" aria-controls="pane-trends" onclick="switchMainTab('trends')">Industry trends</button>
-    <a href="lab.html" class="tab" id="tabToolsLink">AI tools and builds</a>
+    <button type="button" class="tab active" role="tab" id="tabUpdatesBtn" aria-selected="true" aria-controls="pane-updates" onclick="switchMainTab('updates')">Latest AdTech News</button>
+    <button type="button" class="tab" role="tab" id="tabTrendsBtn" aria-selected="false" aria-controls="pane-trends" onclick="switchMainTab('trends')">Industry Benchmarks</button>
+    <a href="lab.html" class="tab" id="tabToolsLink">AdOps Tools</a>
   </div>
 </nav>
 
@@ -59,16 +59,16 @@
 <main class="main-layout">
   <div class="news-panel">
     <div class="news-body">
-      <!-- TAB 1: LATEST UPDATES (DEFAULT) -->
+      <!-- TAB 1: LATEST ADTECH NEWS (DEFAULT) -->
       <section class="tab-pane active" id="pane-updates" role="tabpanel" aria-labelledby="tabUpdatesBtn">
         <div class="section-hdr">
           <div>
-            <h2 class="sec-lbl">Latest Updates</h2>
-            <p class="sec-sub">6 to 8 most recent industry articles sorted by publish date, tagged by source tier and 48h corroboration.</p>
+            <h2 class="sec-lbl">Latest AdTech Industry News</h2>
+            <p class="sec-sub">AdTech &amp; programmatic publishing news only. Click any card for complete details, or click the source tag at the bottom to open the original article.</p>
           </div>
           <div class="card-action-btns">
             <button type="button" class="btn-secondary" id="toggleSavedFilterBtn" onclick="toggleSavedView()" aria-pressed="false">Saved (<span id="savedCountLbl">0</span>)</button>
-            <button type="button" class="btn-quiet" onclick="loadNews()">Retry Fetch</button>
+            <button type="button" class="btn-primary" onclick="refreshAllFeeds()">Refresh Now</button>
           </div>
         </div>
 
@@ -111,12 +111,12 @@
           </div>
         </div>
 
-        <div id="feedHealthPanel" class="method-card" style="margin-top:var(--space-5)" aria-label="News feed health panel">
-          <div class="section-hdr" style="margin-bottom:var(--space-2)">
-            <div>
-              <h3 class="sec-lbl">Feed Health &amp; Source Verification</h3>
-              <p class="sec-sub" id="feedHealthSummary">Checking feed registry and backend source health...</p>
-            </div>
+        <details id="feedHealthPanel" class="bottom-sources-section" style="margin-top:var(--space-5)" aria-label="Feed health and active AdTech sources">
+          <summary class="sec-lbl" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <span>Feed Health &amp; Active AdTech Sources</span>
+            <span class="sec-sub" id="feedHealthSummary">Checking feed registry...</span>
+          </summary>
+          <div style="display:flex;justify-content:flex-end;margin:var(--space-2) 0">
             <button type="button" class="btn-secondary" onclick="loadFeedHealth()">Recheck Health</button>
           </div>
           <div class="audit-table-wrap">
@@ -137,24 +137,24 @@
               </tbody>
             </table>
           </div>
-        </div>
+        </details>
       </section>
 
-      <!-- TAB 2: INDUSTRY TRENDS (PLAIN-ENGLISH EXECUTIVE VIEW) -->
+      <!-- TAB 2: INDUSTRY BENCHMARKS (EXECUTIVE PRESENTATION VIEW) -->
       <section class="tab-pane" id="pane-trends" role="tabpanel" aria-labelledby="tabTrendsBtn">
         <div class="exec-intro">
           <div>
-            <h2 class="sec-lbl">How ad prices moved across 2026</h2>
-            <p>CPM (cost per 1,000 ad views) is the standard price paid by advertisers—or earned by publishers—per thousand views shown. All prices below are in dollars ($).</p>
+            <h2 class="sec-lbl">2026 Industry Benchmarks</h2>
+            <p>CPM (cost per 1,000 ad views) shows what buyers pay—or publishers earn—for every 1,000 ad views shown ($). Select any channel below to inspect its 2026 trend.</p>
           </div>
           <div class="exec-legend" aria-label="Chart color legend">
             <span class="legend-item"><span class="legend-swatch buyer" aria-hidden="true"></span> Buyer side</span>
-            <span class="legend-item"><span class="legend-swatch publisher" aria-hidden="true"></span> Publisher side</span>
+            <span class="legend-item"><span class="legend-swatch publisher" aria-hidden="true"></span> What publishers earn</span>
             <span class="legend-item"><span class="legend-swatch missing" aria-hidden="true"></span> No verified figure</span>
           </div>
         </div>
 
-        <!-- 1. HEADLINE STRIP (4 plain cards) -->
+        <!-- 1. HEADLINE STRIP (4 cards) -->
         <section aria-label="Key 2026 takeaways">
           <div class="headline-strip" id="headlineStrip">
             <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
@@ -164,14 +164,26 @@
           </div>
         </section>
 
-        <!-- 2. CHANNEL CHARTS -->
+        <!-- 2. QUICK CHANNEL SELECTOR + CHANNEL CHARTS -->
         <section id="industryTrendsSection" aria-label="2026 ad price trends by channel">
           <div class="section-hdr">
             <div>
-              <h2 class="sec-lbl">Channel Trends (Q1 to Q4 2026)</h2>
-              <p class="sec-sub">Only verified values are plotted. Missing quarters are left empty—never estimated or filled in.</p>
+              <h2 class="sec-lbl">Channel Benchmarks (Q1 to Q4 2026)</h2>
+              <p class="sec-sub">Filter by channel to compare your Q3 trend against verified market benchmarks. Source links live at the bottom of each card and in the Sources section below.</p>
             </div>
           </div>
+
+          <div class="channel-filter-strip" id="benchChannelNav" role="group" aria-label="Benchmark channel filter">
+            <button type="button" class="f-btn active" data-bench-ch="ALL" onclick="setBenchChannel('ALL', this)">All Channels</button>
+            <button type="button" class="f-btn" data-bench-ch="display" onclick="setBenchChannel('display', this)">Display</button>
+            <button type="button" class="f-btn" data-bench-ch="ctv" onclick="setBenchChannel('ctv', this)">CTV</button>
+            <button type="button" class="f-btn" data-bench-ch="mobile_app" onclick="setBenchChannel('mobile_app', this)">Mobile App</button>
+            <button type="button" class="f-btn" data-bench-ch="mob_desk" onclick="setBenchChannel('mob_desk', this)">Mobile vs Desktop</button>
+            <button type="button" class="f-btn" data-bench-ch="in_app" onclick="setBenchChannel('in_app', this)">In-App</button>
+            <button type="button" class="f-btn" data-bench-ch="video" onclick="setBenchChannel('video', this)">Video</button>
+            <button type="button" class="f-btn" data-bench-ch="upfront" onclick="setBenchChannel('upfront', this)">Upfront CTV</button>
+          </div>
+
           <div id="channelChartsGrid" class="channel-charts-grid" aria-live="polite">
             <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
             <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
@@ -185,12 +197,16 @@
           </div>
         </section>
 
-        <!-- 4. Q4 2026 OUTLOOK -->
-        <section id="q4OutlookSection" aria-label="Q4 2026 outlook" style="margin-bottom:var(--space-4)">
-          <div class="method-card">
+        <!-- 4–8: COMPACT BOTTOM REFERENCE (Q4 OUTLOOK, SOURCES, DISAGREEMENTS, GAPS & EXPORT) -->
+        <section id="bottomSourcesSection" class="bottom-sources-section" aria-label="Sources, Q4 outlook, disagreements, missing data, and downloads">
+          <h2 class="sec-lbl" style="margin-bottom:var(--space-2)">Sources, Q4 2026 Outlook &amp; Data Notes</h2>
+          <p class="sec-sub" style="margin-bottom:var(--space-3)">Full attribution, disagreements across reports, Q4 assumptions, unverified quarter gaps, and raw data downloads.</p>
+
+          <!-- Q4 2026 Outlook -->
+          <div id="q4OutlookSection" style="margin-bottom:var(--space-4)">
             <div class="section-hdr" style="margin-bottom:var(--space-2)">
               <div>
-                <h2 class="sec-lbl" id="q4Headline">Q4 is still in progress. No October or November figures are verified yet.</h2>
+                <h3 class="sec-lbl" id="q4Headline">Q4 is still in progress. No October or November figures are verified yet.</h3>
                 <p class="sec-sub" id="forecastMethodText">Q4 estimate = Q3 value × seasonal lift from last year's November.</p>
               </div>
               <span class="status-badge status-warning" id="forecastDisclaimerBadge">Forecast, not a published figure.</span>
@@ -199,38 +215,50 @@
               <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
             </div>
           </div>
-        </section>
 
-        <!-- 5. WHERE SOURCES DISAGREE -->
-        <section id="disagreementsSection" class="disagree-box" aria-label="Where sources disagree">
-          <h2 class="sec-lbl" style="margin-bottom:var(--space-2)">Where Sources Disagree</h2>
-          <div id="disagreementsBody"></div>
-        </section>
-
-        <!-- 6. WHAT IS STILL MISSING -->
-        <section id="missingDataSection" class="missing-box" aria-label="What is still missing">
-          <h2 class="sec-lbl" style="margin-bottom:var(--space-1)">What Is Still Missing</h2>
-          <p class="sec-sub">We never replace missing periods with guesses. Below is each gap and where it is normally published:</p>
-          <ul class="missing-list" id="missingList"></ul>
-        </section>
-
-        <!-- 8. GET THE DATA (footer, one row) -->
-        <section id="getDataSection" class="get-data-row" aria-label="Get the chart data">
-          <div class="get-data-actions">
-            <button type="button" class="btn-primary" onclick="downloadExport('all','csv')">Download CSV</button>
-            <button type="button" class="btn-secondary" onclick="downloadExport('all','json')">Download JSON</button>
-            <a href="data/industry_trends.json" target="_blank" rel="noopener">data/industry_trends.json</a>
-            <a href="data/README.md" target="_blank" rel="noopener">Data dictionary (data/README.md)</a>
+          <!-- Disagreements & Missing -->
+          <div id="disagreementsSection" class="disagree-box" aria-label="Where sources disagree">
+            <h3 class="sec-lbl" style="margin-bottom:var(--space-2)">Where Sources Disagree</h3>
+            <div id="disagreementsBody"></div>
           </div>
-          <span class="sec-sub" id="dataLastUpdatedNote">Last updated 2026-12-03.</span>
-        </section>
 
-        <!-- Operational Environment Reference (live Prebid & cookie policy kept concise) -->
-        <div class="method-card" style="margin-bottom:var(--space-4)">
-          <p class="trend-card-meta" id="cookieFactText"></p>
-          <p class="trend-card-meta" id="floorPolicyText"></p>
-          <p class="trend-card-meta">Prebid.js latest release (GitHub Releases API): <strong id="prebidLatestLbl">Checking...</strong></p>
-        </div>
+          <div id="missingDataSection" class="missing-box" aria-label="What is still missing">
+            <h3 class="sec-lbl" style="margin-bottom:var(--space-1)">What Is Still Missing</h3>
+            <p class="sec-sub">We never fill missing periods with estimates. Where each missing figure will appear once published:</p>
+            <ul class="missing-list" id="missingList"></ul>
+          </div>
+
+          <!-- Compact All-Sources Reference Table -->
+          <div style="margin-bottom:var(--space-4)">
+            <h3 class="sec-lbl" style="margin-bottom:var(--space-2)">Sources Used For These Benchmarks</h3>
+            <div class="audit-table-wrap">
+              <table class="audit-table">
+                <thead>
+                  <tr><th>Channel / Item</th><th>Source</th><th>Date</th><th>Scope</th></tr>
+                </thead>
+                <tbody id="bottomSourcesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Operational Notes (Live Prebid + Safari/Firefox Cookies + Floor Advice) -->
+          <div style="margin-bottom:var(--space-3);font-size:var(--text-sm);color:var(--text-secondary)">
+            <p id="cookieFactText" style="margin-bottom:4px"></p>
+            <p id="floorPolicyText" style="margin-bottom:4px"></p>
+            <p>Prebid.js latest official release (live GitHub API): <strong id="prebidLatestLbl">Checking...</strong></p>
+          </div>
+
+          <!-- Get the Data (one row) -->
+          <div id="getDataSection" class="get-data-row" style="margin-bottom:0" aria-label="Get the chart data">
+            <div class="get-data-actions">
+              <button type="button" class="btn-primary" onclick="downloadExport('all','csv')">Download CSV</button>
+              <button type="button" class="btn-secondary" onclick="downloadExport('all','json')">Download JSON</button>
+              <a href="data/industry_trends.json" target="_blank" rel="noopener">data/industry_trends.json</a>
+              <a href="data/README.md" target="_blank" rel="noopener">Data dictionary (data/README.md)</a>
+            </div>
+            <span class="sec-sub" id="dataLastUpdatedNote">Last updated 2026-12-03.</span>
+          </div>
+        </section>
       </section>
 
       <footer class="site-footer" aria-label="Site footer links">
@@ -281,6 +309,25 @@
   </aside>
 </main>
 
+<div id="newsDetailModal" class="news-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle" onclick="if (event.target === this) closeNewsModal()">
+  <div class="news-modal-card">
+    <div class="section-hdr" style="margin-bottom:0">
+      <div class="card-meta-group" id="newsModalBadges"></div>
+      <button type="button" class="btn-secondary" onclick="closeNewsModal()" aria-label="Close article details">Close</button>
+    </div>
+    <h2 id="newsModalTitle" style="font-family:var(--font-display);font-size:20px;line-height:1.3"></h2>
+    <div class="sec-sub" id="newsModalMeta"></div>
+    <div class="news-modal-body" id="newsModalBody"></div>
+    <div class="news-modal-footer">
+      <a id="newsModalSourceLink" href="#" target="_blank" rel="noopener" class="news-source-tag" style="font-size:13px">Source ↗</a>
+      <div class="card-action-btns">
+        <button type="button" class="btn-secondary" id="newsModalAskRiaBtn">Ask Ria</button>
+        <button type="button" class="btn-quiet" id="newsModalSaveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 const HOSTNAME = (window.location && window.location.hostname) || '';
 const PROTO = (window.location && window.location.protocol) || '';
@@ -297,9 +344,9 @@ let sourcesHealth = [];
 let lastHealthSourceNote = '';
 
 let activeMainTab = 'updates';
-let activeQuarter = 'ALL';
-let activeChannel = 'ALL';
+let activeBenchChannel = 'ALL';
 let showSavedOnly = false;
+let didAutoDailyRefresh = false;
 let bookmarks = JSON.parse(localStorage.getItem('admax_bookmarks') || '[]');
 let riaSession = new URLSearchParams(window.location.search).get('session') || ('ria-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
 let riaHistory = [];
@@ -785,6 +832,12 @@ function buildQuarterLineSvg({ id, maxY, stepY, seriesList, ariaLabel }) {
   return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtmlSafe(ariaLabel)}">${gridSvg}${xAxisSvg}${seriesSvg}</svg>`;
 }
 
+function setBenchChannel(ch, btn) {
+  activeBenchChannel = ch || 'ALL';
+  document.querySelectorAll('#benchChannelNav .f-btn').forEach(b => b.classList.toggle('active', b === btn));
+  renderChannelCharts();
+}
+
 function renderChannelCharts() {
   const grid = document.getElementById('channelChartsGrid');
   if (!grid) return;
@@ -792,11 +845,12 @@ function renderChannelCharts() {
   (TRENDS_DATA.records || []).forEach(r => { recs[r.id] = r; });
 
   const cardsHtml = [];
+  const showCh = (key) => activeBenchChannel === 'ALL' || activeBenchChannel === key;
 
   // 1. CTV (buyer side line + separate "What publishers earn" line)
   const ctvBuyer = recs.ana_ctv_cpm;
   const ctvPub = recs.ctv_publisher_cpm;
-  if (ctvBuyer) {
+  if (ctvBuyer && showCh('ctv')) {
     const q2B = ctvBuyer.series_usd?.Q2;
     const q3B = ctvBuyer.series_usd?.Q3;
     const aprP = ctvPub?.periods?.['Apr 2026'];
@@ -831,15 +885,15 @@ function renderChannelCharts() {
       ]
     });
     cardsHtml.push(`
-      <article class="chart-card">
+      <article class="chart-card" data-bench-ch="ctv">
         <div class="chart-card-head">
           <span class="chart-channel-tag">CTV (Connected TV)</span>
-          <span class="sec-sub">Separate lines: Buyer vs What publishers earn</span>
+          <span class="sec-sub">Q3 avg: $${q3B.toFixed(2)} (buyer)</span>
         </div>
         <h3 class="chart-headline">${escapeHtmlSafe(headline)}</h3>
-        <p class="chart-meaning"><strong>What this means:</strong> Advertisers paid about the same per 1,000 views in Q3 ($${q3B.toFixed(2)}) as in Q2 ($${q2B.toFixed(2)}); publisher open-exchange floors are separate ($${aprP.toFixed(2)} in Apr to $${junP.toFixed(2)} in Jun, secondary source).</p>
+        <p class="chart-meaning"><strong>What this means:</strong> Advertisers paid about the same per 1,000 views in Q3 ($${q3B.toFixed(2)}) as in Q2 ($${q2B.toFixed(2)}); publisher open-exchange floors sit separately ($${aprP.toFixed(2)} Apr → $${junP.toFixed(2)} Jun).</p>
         <div class="chart-svg-wrap">${svg}</div>
-        <p class="sr-only">CTV chart data: Buyer Q1 missing, Q2 $${q2B.toFixed(2)}, Q3 $${q3B.toFixed(2)}, Q4 missing. What publishers earn: April $${aprP.toFixed(2)}, June $${junP.toFixed(2)} (secondary source).</p>
+        <p class="sr-only">CTV chart data: Buyer Q1 missing, Q2 $${q2B.toFixed(2)}, Q3 $${q3B.toFixed(2)}, Q4 missing. What publishers earn: April $${aprP.toFixed(2)}, June $${junP.toFixed(2)}.</p>
         <table class="chart-data-table">
           <thead><tr><th>Series</th><th>Period</th><th>Price</th></tr></thead>
           <tbody>
@@ -851,15 +905,17 @@ function renderChannelCharts() {
           </tbody>
         </table>
         <div class="chart-footer-row">
-          <div>Sources: <a href="${escapeHtmlSafe(ctvBuyer.source_url)}" target="_blank" rel="noopener">ANA panel</a> (${escapeHtmlSafe(ctvBuyer.source_date)})${ctvPub ? ` · <a href="${escapeHtmlSafe(ctvPub.source_url)}" target="_blank" rel="noopener">Publisher secondary</a> (${escapeHtmlSafe(ctvPub.source_date)})` : ''}</div>
-          <div>Note: ${escapeHtmlSafe(ctvBuyer.scope)} Publisher April figure is from a secondary summary—verify before external citation.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="chart-source-tag" href="${escapeHtmlSafe(ctvBuyer.source_url)}" target="_blank" rel="noopener">Source: ANA panel (${escapeHtmlSafe(ctvBuyer.source_date)}) ↗</a>
+            ${ctvPub ? `<a class="chart-source-tag" href="${escapeHtmlSafe(ctvPub.source_url)}" target="_blank" rel="noopener">Publisher secondary ↗</a>` : ''}
+          </div>
         </div>
       </article>`);
   }
 
   // 2. Mobile app (Singular Q3 $2.86 only)
   const mobApp = recs.singular_app_q3;
-  if (mobApp) {
+  if (mobApp && showCh('mobile_app')) {
     const q3 = mobApp.series_usd?.Q3;
     const svg = buildQuarterLineSvg({
       id: 'mobile-app-chart',
@@ -875,13 +931,13 @@ function renderChannelCharts() {
       }]
     });
     cardsHtml.push(`
-      <article class="chart-card">
+      <article class="chart-card" data-bench-ch="mobile_app">
         <div class="chart-card-head">
           <span class="chart-channel-tag">Mobile App</span>
-          <span class="sec-sub">Advertiser campaigns</span>
+          <span class="sec-sub">Q3 avg: $${q3.toFixed(2)} (+13% QoQ)</span>
         </div>
         <h3 class="chart-headline">Mobile app advertiser prices averaged $${q3.toFixed(2)} in Q3, up 13% from Q2.</h3>
-        <p class="chart-meaning"><strong>What this means:</strong> App marketers paid 13% more per 1,000 ad views in Q3 than Q2, driven by iOS (+21.36%), though earlier dollar levels are unpublished.</p>
+        <p class="chart-meaning"><strong>What this means:</strong> App marketers paid 13% more per 1,000 ad views in Q3 than Q2, led by iOS (+21.36%), while Q1–Q2 dollar levels remain unpublished.</p>
         <div class="chart-svg-wrap">${svg}</div>
         <p class="sr-only">Mobile app advertiser chart: Q1 missing, Q2 dollar level missing (+13.00% QoQ change reported), Q3 $${q3.toFixed(2)}, Q4 missing.</p>
         <table class="chart-data-table">
@@ -894,15 +950,14 @@ function renderChannelCharts() {
           </tbody>
         </table>
         <div class="chart-footer-row">
-          <div>Source: <a href="${escapeHtmlSafe(mobApp.source_url)}" target="_blank" rel="noopener">Singular Q3 2026 (clients only)</a> (${escapeHtmlSafe(mobApp.source_date)})</div>
-          <div>Note: ${escapeHtmlSafe(mobApp.scope)}</div>
+          <a class="chart-source-tag" href="${escapeHtmlSafe(mobApp.source_url)}" target="_blank" rel="noopener">Source: Singular Q3 (${escapeHtmlSafe(mobApp.source_date)}) ↗</a>
         </div>
       </article>`);
   }
 
   // 3. Mobile vs desktop (publisher side June 2026)
   const mobDesk = recs.databeat_mobile_desktop_jun2026;
-  if (mobDesk) {
+  if (mobDesk && showCh('mob_desk')) {
     const mob = mobDesk.periods?.['Mobile (Jun 2026)'];
     const desk = mobDesk.periods?.['Desktop (Jun 2026)'];
     const svg = buildQuarterLineSvg({
@@ -930,10 +985,10 @@ function renderChannelCharts() {
       ]
     });
     cardsHtml.push(`
-      <article class="chart-card">
+      <article class="chart-card" data-bench-ch="mob_desk">
         <div class="chart-card-head">
           <span class="chart-channel-tag">Mobile vs Desktop</span>
-          <span class="sec-sub">Publisher side</span>
+          <span class="sec-sub">Jun: $${mob.toFixed(2)} vs $${desk.toFixed(2)}</span>
         </div>
         <h3 class="chart-headline">Mobile ($${mob.toFixed(2)}) and desktop ($${desk.toFixed(2)}) earned nearly identical prices in June.</h3>
         <p class="chart-meaning"><strong>What this means:</strong> Publishers received almost the same rate per 1,000 phone and computer views in June ($0.05 difference), with Q1 and Q3 unpublished.</p>
@@ -949,24 +1004,23 @@ function renderChannelCharts() {
           </tbody>
         </table>
         <div class="chart-footer-row">
-          <div>Source: <a href="${escapeHtmlSafe(mobDesk.source_url)}" target="_blank" rel="noopener">DataBeat June 2026</a> (${escapeHtmlSafe(mobDesk.source_date)})</div>
-          <div>Note: ${escapeHtmlSafe(mobDesk.scope)}</div>
+          <a class="chart-source-tag" href="${escapeHtmlSafe(mobDesk.source_url)}" target="_blank" rel="noopener">Source: DataBeat (${escapeHtmlSafe(mobDesk.source_date)}) ↗</a>
         </div>
       </article>`);
   }
 
   // 4. In-app (Growth, not price — NO line)
   const inApp = recs.databeat_in_app_growth;
-  if (inApp) {
+  if (inApp && showCh('in_app')) {
     const gVal = inApp.periods?.['Jun 2026 YoY'];
     cardsHtml.push(`
-      <article class="chart-card">
+      <article class="chart-card" data-bench-ch="in_app">
         <div class="chart-card-head">
           <span class="chart-channel-tag">In-App</span>
           <span class="status-badge status-info">Growth, not price</span>
         </div>
         <h3 class="chart-headline">In-app prices jumped ${gVal}% year over year in June 2026.</h3>
-        <p class="chart-meaning"><strong>What this means:</strong> In-app inventory grew fast compared with June 2025, but reports only share the percentage growth—no dollar price level is available.</p>
+        <p class="chart-meaning"><strong>What this means:</strong> In-app inventory grew rapidly versus June 2025, but reports publish percentage growth only—no dollar level is available.</p>
         <div class="chart-big-callout" role="region" aria-label="In-app growth rate">
           <span class="sec-sub">Growth, not price (no quarter-by-quarter dollar line)</span>
           <strong>+${gVal}% YoY</strong>
@@ -980,15 +1034,14 @@ function renderChannelCharts() {
           </tbody>
         </table>
         <div class="chart-footer-row">
-          <div>Source: <a href="${escapeHtmlSafe(inApp.source_url)}" target="_blank" rel="noopener">DataBeat June 2026</a> (${escapeHtmlSafe(inApp.source_date)})</div>
-          <div>Note: ${escapeHtmlSafe(inApp.scope)}</div>
+          <a class="chart-source-tag" href="${escapeHtmlSafe(inApp.source_url)}" target="_blank" rel="noopener">Source: DataBeat (${escapeHtmlSafe(inApp.source_date)}) ↗</a>
         </div>
       </article>`);
   }
 
   // 5. Display (prospecting — Bar chart of YoY change, NOT a price line)
   const disp = recs.adroll_display_prospecting;
-  if (disp && Array.isArray(disp.series_bars_pct)) {
+  if (disp && Array.isArray(disp.series_bars_pct) && showCh('display')) {
     const bars = disp.series_bars_pct;
     const W = 440, H = 200, padL = 42, padR = 16, padT = 28, padB = 40;
     const plotW = W - padL - padR, plotH = H - padT - padB;
@@ -1014,13 +1067,13 @@ function renderChannelCharts() {
     const svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Display prospecting percentage drops: Jan-Feb -11% YoY, Apr-May -48% YoY, Jul 1-Sep 8 -45% YoY, and -25.5% vs comparable Q2.">${svgBars}</svg>`;
     const latestDrop = bars[2].value;
     cardsHtml.push(`
-      <article class="chart-card">
+      <article class="chart-card" data-bench-ch="display">
         <div class="chart-card-head">
           <span class="chart-channel-tag">Display (Prospecting)</span>
-          <span class="sec-sub">Year-over-year &amp; Q2 % changes</span>
+          <span class="sec-sub">Q3 trend: ${latestDrop}% YoY</span>
         </div>
         <h3 class="chart-headline">Display prospecting prices dropped ${Math.abs(latestDrop)}% year over year from July to early September.</h3>
-        <p class="chart-meaning"><strong>What this means:</strong> Reaching new shoppers on web banner ads became much cheaper throughout 2026 compared with 2025 (percentages only; dollar levels unpublished).</p>
+        <p class="chart-meaning"><strong>What this means:</strong> Web display banner prospecting stayed sharply cheaper across Q1–Q3 vs 2025 (-11% in Q1, -48% in Q2, -45% in Jul–Sep).</p>
         <div class="chart-svg-wrap">${svg}</div>
         <p class="sr-only">Display prospecting percentage bar chart: ${bars.map(b => `${b.label} ${b.value}% (${b.basis})`).join('; ')}.</p>
         <table class="chart-data-table">
@@ -1030,17 +1083,16 @@ function renderChannelCharts() {
           </tbody>
         </table>
         <div class="chart-footer-row">
-          <div>Source: <a href="${escapeHtmlSafe(disp.source_url)}" target="_blank" rel="noopener">AdRoll Q3 data</a> (${escapeHtmlSafe(disp.source_date)})</div>
-          <div>Note: ${escapeHtmlSafe(disp.scope)}</div>
+          <a class="chart-source-tag" href="${escapeHtmlSafe(disp.source_url)}" target="_blank" rel="noopener">Source: AdRoll Q3 (${escapeHtmlSafe(disp.source_date)}) ↗</a>
         </div>
       </article>`);
   }
 
   // 6. Video (No verified figures yet)
   const vid = recs.video_no_verified;
-  if (vid) {
+  if (vid && showCh('video')) {
     cardsHtml.push(`
-      <article class="chart-card">
+      <article class="chart-card" data-bench-ch="video">
         <div class="chart-card-head">
           <span class="chart-channel-tag">Video (Programmatic)</span>
           <span class="sec-sub">Q1 to Q4 2026</span>
@@ -1058,25 +1110,24 @@ function renderChannelCharts() {
           </tbody>
         </table>
         <div class="chart-footer-row">
-          <div>Expected source: <a href="${escapeHtmlSafe(vid.source_url)}" target="_blank" rel="noopener">DataBeat monthly report</a></div>
-          <div>Note: ${escapeHtmlSafe(vid.scope)}</div>
+          <a class="chart-source-tag" href="${escapeHtmlSafe(vid.source_url)}" target="_blank" rel="noopener">Expected source: DataBeat ↗</a>
         </div>
       </article>`);
   }
 
   // 7. Upfront CTV (One-point card, not a chart)
   const upf = recs.upfront_ctv;
-  if (upf) {
+  if (upf && showCh('upfront')) {
     const p = upf.periods?.['2026-27 Primetime CPM'];
     const y = upf.periods?.YoY;
     cardsHtml.push(`
-      <article class="chart-card">
+      <article class="chart-card" data-bench-ch="upfront">
         <div class="chart-card-head">
           <span class="chart-channel-tag">Upfront CTV</span>
-          <span class="sec-sub">One-point annual contract rate</span>
+          <span class="sec-sub">Annual contract: $${p.toFixed(2)}</span>
         </div>
         <h3 class="chart-headline">Upfront CTV contracts averaged $${p.toFixed(2)}, down ${Math.abs(y)}% from last year.</h3>
-        <p class="chart-meaning"><strong>What this means:</strong> Big annual TV commitments locked in slightly lower prices for 2026–27 compared with last year's upfront season (fixed annual rate, not a quarterly line).</p>
+        <p class="chart-meaning"><strong>What this means:</strong> Big annual TV commitments locked in slightly lower prices for 2026–27 than last year (one fixed annual rate, not a quarterly line).</p>
         <div class="chart-big-callout" role="region" aria-label="Upfront CTV price">
           <span class="sec-sub">2026-27 Primetime Upfront Average (one-point rate)</span>
           <strong>$${p.toFixed(2)} (${y}% YoY)</strong>
@@ -1088,8 +1139,7 @@ function renderChannelCharts() {
           </tbody>
         </table>
         <div class="chart-footer-row">
-          <div>Source: <a href="${escapeHtmlSafe(upf.source_url)}" target="_blank" rel="noopener">Media Dynamics</a> (${escapeHtmlSafe(upf.source_date)})</div>
-          <div>Note: ${escapeHtmlSafe(upf.scope)}</div>
+          <a class="chart-source-tag" href="${escapeHtmlSafe(upf.source_url)}" target="_blank" rel="noopener">Source: Media Dynamics (${escapeHtmlSafe(upf.source_date)}) ↗</a>
         </div>
       </article>`);
   }
@@ -1146,8 +1196,7 @@ function renderTtdRevenueCard() {
       </tbody>
     </table>
     <div class="chart-footer-row">
-      <div>Source: <a href="${escapeHtmlSafe(ttd.source_url)}" target="_blank" rel="noopener">TTD quarterly results</a> (${escapeHtmlSafe(ttd.source_date)})</div>
-      <div>Note: ${escapeHtmlSafe(ttd.scope)}</div>
+      <a class="chart-source-tag" href="${escapeHtmlSafe(ttd.source_url)}" target="_blank" rel="noopener">Source: TTD quarterly results (${escapeHtmlSafe(ttd.source_date)}) ↗</a>
     </div>`;
   bindChartTooltips(card);
 }
@@ -1257,6 +1306,17 @@ function renderDisagreementsAndMissing() {
     mList.innerHTML = missingItems.map(item =>
       `<li><strong>${escapeHtmlSafe(item.label)}:</strong> Not verified yet — check <a href="${escapeHtmlSafe(item.url)}" target="_blank" rel="noopener">${escapeHtmlSafe(item.place)}</a>.</li>`
     ).join('');
+  }
+
+  const srcBody = document.getElementById('bottomSourcesTableBody');
+  if (srcBody) {
+    srcBody.innerHTML = (TRENDS_DATA.records || []).map(r => `
+      <tr>
+        <td>${escapeHtmlSafe(r.channel)}: ${escapeHtmlSafe(r.metric)}</td>
+        <td>${r.source_url ? `<a href="${escapeHtmlSafe(r.source_url)}" target="_blank" rel="noopener">${escapeHtmlSafe(r.source)}</a>` : escapeHtmlSafe(r.source)}</td>
+        <td>${escapeHtmlSafe(r.source_date)}</td>
+        <td>${escapeHtmlSafe(r.scope)}</td>
+      </tr>`).join('');
   }
 }
 
@@ -1402,6 +1462,71 @@ function renderFeedHealthTable() {
   }).join('');
 }
 
+const STRICT_ADTECH_RX = /\b(ad[\s-]?tech|adtech|programmatic|prebid|header bidding|ssp|dsp|ctv|connected tv|cpm|ecpm|yield|monetiz|ad server|ad manager|gam|openrtb|vast|vpaid|omid|ads\.txt|sellers\.json|pubmatic|magnite|trade desk|rubicon|xandr|appnexus|index exchange|triplelift|openx|inmobi|applovin|unity ads|bidder|bidding|viewability|ivt|ad fraud|tcf|gpp|uid2|id5|cookie|webkit|privacy sandbox|retail media|curat|ad exchange|ad network|amazon ads|apple ads|ad revenue|in-app|mediavine|raptive|freestar)\b/i;
+
+function isStrictAdTechArticle(item) {
+  const src = String(item.source || '').toLowerCase();
+  if (src.includes('prebid') || src.includes('iab') || src.includes('adexchanger')) {
+    const t = `${item.title || ''} ${item.summary || ''}`.toLowerCase();
+    return STRICT_ADTECH_RX.test(t) || src.includes('prebid') || src.includes('iab');
+  }
+  const blob = `${item.title || ''} ${item.summary || ''} ${item.category || ''}`;
+  return STRICT_ADTECH_RX.test(blob);
+}
+
+function openNewsModal(itemId) {
+  const item = enrichNewsCorroboration(allNews).find(x => String(x.id) === String(itemId));
+  if (!item) return;
+  const modal = document.getElementById('newsDetailModal');
+  if (!modal) return;
+  const cleanTitle = decodeHtmlEntities(item.title);
+  const cleanSummary = decodeHtmlEntities(item.summary || 'Full summary is available at the publisher link below.');
+  const pubDate = formatLocalDateTime(item.published_at || item.created_at);
+  const corrob = Number(item.corroborated_count || 1);
+
+  document.getElementById('newsModalBadges').innerHTML = [
+    `<span class="card-source-badge">${escapeHtmlSafe(item.source || 'AdTech')}</span>`,
+    `<span class="card-tier-pill">${escapeHtmlSafe(item.tier_label || 'Trade press')}</span>`,
+    item.category ? `<span class="card-tier-pill">${escapeHtmlSafe(item.category)}</span>` : '',
+    corrob >= 2 ? `<span class="status-badge status-info">Corroborated by ${corrob} sources</span>` : ''
+  ].join('');
+  document.getElementById('newsModalTitle').textContent = cleanTitle;
+  document.getElementById('newsModalMeta').textContent = `Published: ${pubDate}`;
+  document.getElementById('newsModalBody').textContent = cleanSummary;
+
+  const srcLink = document.getElementById('newsModalSourceLink');
+  if (srcLink) {
+    srcLink.href = item.url || '#';
+    srcLink.textContent = `Open Source: ${item.source || 'Original Article'} ↗`;
+  }
+  const askBtn = document.getElementById('newsModalAskRiaBtn');
+  if (askBtn) {
+    askBtn.onclick = () => {
+      closeNewsModal();
+      askRiaAbout(`Analyze the AdOps impact of: ${cleanTitle} (Source: ${item.source || 'News'})`);
+    };
+  }
+  const saveBtn = document.getElementById('newsModalSaveBtn');
+  if (saveBtn) {
+    const isSaved = bookmarks.includes(item.id);
+    saveBtn.textContent = isSaved ? 'Saved' : 'Save';
+    saveBtn.onclick = () => {
+      toggleBookmark(item.id);
+      saveBtn.textContent = bookmarks.includes(item.id) ? 'Saved' : 'Save';
+    };
+  }
+  modal.classList.add('open');
+}
+
+function closeNewsModal() {
+  const modal = document.getElementById('newsDetailModal');
+  if (modal) modal.classList.remove('open');
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeNewsModal();
+});
+
 function renderNewsCards() {
   const container = document.getElementById('newsFeedContainer');
   const savedCountLbl = document.getElementById('savedCountLbl');
@@ -1412,7 +1537,8 @@ function renderNewsCards() {
   const srcVal = document.getElementById('newsFilterSource')?.value || 'ALL';
   const tierVal = document.getElementById('newsFilterTier')?.value || 'ALL';
 
-  const enriched = enrichNewsCorroboration(allNews)
+  const adtechOnly = allNews.filter(isStrictAdTechArticle);
+  const enriched = enrichNewsCorroboration(adtechOnly.length ? adtechOnly : allNews)
     .sort((a, b) => new Date(b.published_at || b.created_at || 0).getTime() - new Date(a.published_at || a.created_at || 0).getTime());
 
   const filtered = enriched.filter(n => {
@@ -1438,7 +1564,7 @@ function renderNewsCards() {
     } else if (showSavedOnly) {
       container.innerHTML = `<div class="state-panel"><p>No saved news articles match current filters. Click Save on any news card to bookmark it.</p><button type="button" class="btn-secondary" onclick="resetNewsFilters()">Show All Latest Updates</button></div>`;
     } else {
-      container.innerHTML = `<div class="state-panel"><p>No articles match the selected filters.</p><button type="button" class="btn-secondary" onclick="resetNewsFilters()">Reset Filters</button></div>`;
+      container.innerHTML = `<div class="state-panel"><p>No AdTech articles match the selected filters.</p><button type="button" class="btn-secondary" onclick="resetNewsFilters()">Reset Filters</button></div>`;
     }
     return;
   }
@@ -1454,7 +1580,7 @@ function renderNewsCards() {
     const cleanTitle = decodeHtmlEntities(item.title);
     const cleanSummary = decodeHtmlEntities(item.summary);
     return `
-      <article class="news-card ${escapeHtmlSafe(item.importance || 'medium')}">
+      <article class="news-card is-clickable ${escapeHtmlSafe(item.importance || 'medium')}" tabindex="0" role="button" aria-label="${escapeHtmlSafe('Read full details: ' + cleanTitle)}" onclick="openNewsModal('${escapeHtmlSafe(item.id)}')" onkeydown="if (event.key==='Enter'||event.key===' '){event.preventDefault();openNewsModal('${escapeHtmlSafe(item.id)}');}">
         <div class="card-header-row">
           <div class="card-meta-group">
             <span class="card-source-badge">${escapeHtmlSafe(item.source || 'AdTech')}</span>
@@ -1464,13 +1590,14 @@ function renderNewsCards() {
           </div>
           <span class="sec-sub" title="${escapeHtmlSafe(item.published_at || '')}">Published: ${escapeHtmlSafe(pubDate)}</span>
         </div>
-        <h3 class="card-title"><a href="${escapeHtmlSafe(item.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${escapeHtmlSafe(cleanTitle)}</a></h3>
+        <h3 class="card-title">${escapeHtmlSafe(cleanTitle)}</h3>
         ${cleanSummary ? `<p class="card-summary">${escapeHtmlSafe(cleanSummary)}</p>` : ''}
         <div class="card-footer">
-          <button type="button" class="btn-primary" onclick="askRiaAbout('${escapeHtmlSafe('Analyze the AdOps impact of: ' + cleanTitle + ' (Source: ' + (item.source || 'News') + ')')}')">Ask Ria</button>
+          <a class="news-source-tag" href="${escapeHtmlSafe(item.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Source: ${escapeHtmlSafe(item.source || 'Article')} ↗</a>
           <div class="card-action-btns">
-            <button type="button" class="btn-quiet" onclick="copyText('${escapeHtmlSafe((item.source || 'News') + ', ' + cleanTitle + ' (' + pubDate + '): ' + (item.url || ''))}', this)">Copy citation</button>
-            <button type="button" class="card-bm ${isSaved ? 'saved' : ''}" onclick="toggleBookmark('${escapeHtmlSafe(item.id)}')" aria-pressed="${isSaved}">${isSaved ? 'Saved' : 'Save'}</button>
+            <button type="button" class="btn-quiet" onclick="event.stopPropagation(); openNewsModal('${escapeHtmlSafe(item.id)}')">Read Details</button>
+            <button type="button" class="btn-quiet" onclick="event.stopPropagation(); askRiaAbout('${escapeHtmlSafe('Analyze the AdOps impact of: ' + cleanTitle + ' (Source: ' + (item.source || 'News') + ')')}')">Ask Ria</button>
+            <button type="button" class="card-bm ${isSaved ? 'saved' : ''}" onclick="event.stopPropagation(); toggleBookmark('${escapeHtmlSafe(item.id)}')" aria-pressed="${isSaved}">${isSaved ? 'Saved' : 'Save'}</button>
           </div>
         </div>
       </article>`;
@@ -1863,6 +1990,15 @@ async function restoreRiaSession() {
   detectAPIAndHealth();
   await restoreRiaSession();
   await Promise.all([loadNews(), loadFeedHealth(), fetchPrebidLatestRelease()]);
+
+  // Daily auto-refresh check: if newest item fetch is older than 24 hours, trigger backend fetch once
+  const freshHours = METRICS_DATA?.runtime_thresholds?.live_freshness_hours?.value || 24;
+  const latestIso = computeMostRecentFetchIso(allNews) || localStorage.getItem('admax_last_news_fetch');
+  const latestMs = latestIso ? new Date(latestIso).getTime() : 0;
+  if (!didAutoDailyRefresh && (!latestMs || (Date.now() - latestMs) > freshHours * 3600 * 1000)) {
+    didAutoDailyRefresh = true;
+    refreshAllFeeds();
+  }
 })();
 </script>
 </body>

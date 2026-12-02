@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<title>AdMax Intelligence — AI Tools and Builds</title>
+<title>AdMax Intelligence — AdOps Tools</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -22,13 +22,12 @@
     </div>
     <div class="brand">
       <h1>AdMax Intelligence</h1>
-      <p>AI tools and builds (AdOps workbench)</p>
+      <p>Practical AdOps verification tools</p>
     </div>
   </div>
 
   <div class="header-right">
     <span class="status-badge status-info" id="hdrDataAsOf">Data as of 2026-12-03</span>
-    <span class="status-badge status-warning">Tools Lab</span>
     <span class="status-badge status-info" id="labSavedBadge">Saved (<span id="labSavedCount">0</span>)</span>
     <button type="button" class="btn-secondary" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle light or dark color theme">Dark Theme</button>
     <a href="history.html" class="btn-quiet">Chat History</a>
@@ -37,123 +36,85 @@
 
 <nav class="tabs" aria-label="Main sections">
   <div class="tab-buttons" role="tablist" aria-label="AdMax Intelligence tabs">
-    <a href="index.html?tab=updates" class="tab">Latest updates</a>
-    <a href="index.html?tab=trends" class="tab">Industry trends</a>
-    <button type="button" class="tab active" role="tab" aria-selected="true" aria-current="page">AI tools and builds</button>
+    <a href="index.html?tab=updates" class="tab">Latest AdTech News</a>
+    <a href="index.html?tab=trends" class="tab">Industry Benchmarks</a>
+    <button type="button" class="tab active" role="tab" aria-selected="true" aria-current="page">AdOps Tools</button>
   </div>
 </nav>
 
 <main class="main-layout">
   <div class="news-panel">
     <div class="news-body">
-      <section aria-label="Tools status directory" style="margin-bottom:var(--space-4)">
-        <div class="section-hdr">
-          <div>
-            <h2 class="sec-lbl">AI Tools and Builds — Status Registry</h2>
-            <p class="sec-sub">Only tools verified end-to-end on real test inputs on 2026-12-03 are marked <strong>Working</strong>.</p>
-          </div>
-          <span class="sec-sub">5 Working · 1 In progress (1 capability Planned)</span>
-        </div>
-        <div class="tool-overview-grid">
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-title">Ads.txt Validator</span><span class="status-badge status-success">Working</span></div>
-            <div class="sec-sub">IAB 1.1 syntax &amp; TAG ID line audit · Tested 2026-12-03</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-title">Prebid Config Generator</span><span class="status-badge status-success">Working</span></div>
-            <div class="sec-sub">Multi-SSP wrapper + GitHub API check · Tested 2026-12-03</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-title">VAST Error Resolver</span><span class="status-badge status-success">Working</span></div>
-            <div class="sec-sub">IAB video codes 100–901 lookup · Tested 2026-12-03</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-title">Request Inspector</span><span class="status-badge status-success">Working</span></div>
-            <div class="sec-sub">GAM, VAST &amp; OpenRTB decoder · Tested 2026-12-03</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-title">Yield Calculator</span><span class="status-badge status-success">Working</span></div>
-            <div class="sec-sub">Revenue &amp; elasticity simulator · Tested 2026-12-03</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-title">Ria (AI Assistant)</span><span class="status-badge status-warning">In progress</span></div>
-            <div class="sec-sub">Live chat works (90s SLA); XLSX parser Planned</div>
-          </div>
-        </div>
-      </section>
-
       <div class="tools-layout">
-        <nav class="tools-sidebar" aria-label="AI Tools Menu">
+        <nav class="tools-sidebar" aria-label="AdOps Tools Menu">
           <button type="button" class="tool-menu-item active" data-tool="adstxt" onclick="selectTool('adstxt')">
-            <div class="tool-menu-top"><span>Ads.txt Validator</span><span class="audit-status valid">Working</span></div>
-            <span class="tool-menu-sub">IAB 1.1 syntax &amp; line checks</span>
-          </button>
-          <button type="button" class="tool-menu-item" data-tool="prebid" onclick="selectTool('prebid')">
-            <div class="tool-menu-top"><span>Prebid Config Generator</span><span class="audit-status valid">Working</span></div>
-            <span class="tool-menu-sub">Live GitHub version + JS check</span>
-          </button>
-          <button type="button" class="tool-menu-item" data-tool="vast" onclick="selectTool('vast')">
-            <div class="tool-menu-top"><span>VAST Error Resolver</span><span class="audit-status valid">Working</span></div>
-            <span class="tool-menu-sub">IAB codes 100–901 lookup</span>
+            <div class="tool-menu-top"><span>Ads.txt Website Checker</span><span class="audit-status valid">Working</span></div>
+            <span class="tool-menu-sub">Check if lines exist on a live website</span>
           </button>
           <button type="button" class="tool-menu-item" data-tool="request" onclick="selectTool('request')">
-            <div class="tool-menu-top"><span>Request Inspector</span><span class="audit-status valid">Working</span></div>
-            <span class="tool-menu-sub">GAM, VAST &amp; OpenRTB payload</span>
+            <div class="tool-menu-top"><span>Request Analysis</span><span class="audit-status valid">Working</span></div>
+            <span class="tool-menu-sub">Inspect GAM, VAST &amp; OpenRTB</span>
           </button>
-          <button type="button" class="tool-menu-item" data-tool="yield" onclick="selectTool('yield')">
-            <div class="tool-menu-top"><span>Yield Calculator</span><span class="audit-status valid">Working</span></div>
-            <span class="tool-menu-sub">RPM &amp; floor elasticity model</span>
-          </button>
-          <button type="button" class="tool-menu-item" data-tool="ria" onclick="selectTool('ria')">
-            <div class="tool-menu-top"><span>Ria (AI Assistant)</span><span class="audit-status warning">In progress</span></div>
-            <span class="tool-menu-sub">Render AI chat &amp; roadmap</span>
+          <button type="button" class="tool-menu-item" data-tool="vast" onclick="selectTool('vast')">
+            <div class="tool-menu-top"><span>VAST Error Lookup</span><span class="audit-status valid">Working</span></div>
+            <span class="tool-menu-sub">IAB video error codes 100–901</span>
           </button>
           <button type="button" class="tool-menu-item" data-tool="saved" onclick="selectTool('saved')">
-            <div class="tool-menu-top"><span>Saved Bookmarks</span><span class="audit-status valid">Working</span></div>
-            <span class="tool-menu-sub">Local article bookmarks</span>
+            <div class="tool-menu-top"><span>Saved Articles</span><span class="audit-status valid">Working</span></div>
+            <span class="tool-menu-sub">Bookmarked news from Tab 1</span>
           </button>
         </nav>
 
         <div class="tool-content">
-          <!-- 1. ADS.TXT VALIDATOR -->
-          <section class="tool-pane active" id="tool-adstxt" aria-label="Ads.txt Validator">
+          <!-- 1. LIVE ADS.TXT WEBSITE LINE CHECKER -->
+          <section class="tool-pane active" id="tool-adstxt" aria-label="Live Ads.txt Website Line Checker">
             <div class="tool-hdr-row">
-              <h2 class="tool-title">Ads.txt Validator</h2>
+              <h2 class="tool-title">Ads.txt Website Line Checker</h2>
               <span class="status-badge status-success">Working</span>
             </div>
-            <div class="tool-meta-grid">
-              <div class="tool-meta-item"><strong>What it does</strong><span>Parses ads.txt lines against IAB Tech Lab 1.1 rules, flagging lowercase relationship types, missing fields, duplicates, and missing TAG IDs by line number.</span></div>
-              <div class="tool-meta-item"><strong>Who it helps</strong><span>Publisher AdOps and Supply Quality teams auditing unauthorized sellers or reseller formatting.</span></div>
-              <div class="tool-meta-item"><strong>Input needed</strong><span>Raw ads.txt lines (<code>domain, publisher_id, DIRECT|RESELLER, cert_id</code>) or <code>OWNERDOMAIN=</code> metadata lines.</span></div>
-              <div class="tool-meta-item"><strong>Last tested</strong><span>2026-12-03 (verified on 5 sample records: 2 Valid, 2 Warnings, 1 Error).</span></div>
-              <div class="tool-meta-item" style="grid-column:1 / -1"><strong>Known limits</strong><span>Runs syntax and duplicate validation locally in browser; does not fetch live remote <code>/ads.txt</code> files or verify account IDs against live <code>sellers.json</code> APIs.</span></div>
-            </div>
+            <p class="sec-sub" style="margin-bottom:var(--space-3)">Enter a website domain (or <code>/ads.txt</code> URL) and the authorized seller lines you want to verify. We fetch the site's live <code>ads.txt</code> and check whether each line is present.</p>
+
             <div class="form-group">
-              <label for="adstxtInput">Ads.txt Records (domain, publisher_id, DIRECT/RESELLER, cert_id)</label>
-              <textarea id="adstxtInput" class="form-control" rows="6"></textarea>
+              <label for="adstxtSiteUrl">Website Domain or Ads.txt URL</label>
+              <input type="text" id="adstxtSiteUrl" class="form-control" placeholder="e.g. cnn.com or https://www.theguardian.com/ads.txt" value="cnn.com">
             </div>
+
+            <div class="form-group">
+              <label for="adstxtTargetLines">Lines to Check Against Website Ads.txt (one entry per line)</label>
+              <textarea id="adstxtTargetLines" class="form-control" rows="5" placeholder="google.com, pub-7439281311086140, DIRECT, f08c47fec0942fa0&#10;rubiconproject.com, 11078, DIRECT, 0bfd66d529a55803"></textarea>
+            </div>
+
             <div class="tool-btn-row">
-              <button type="button" class="tool-btn" onclick="runAdsTxtAudit()">Audit Records</button>
-              <button type="button" class="tool-btn-sec" onclick="loadSampleAdsTxt()">Load Sample</button>
-              <button type="button" class="tool-btn-sec" onclick="autoFixAdsTxt()">Auto-Fix Issues</button>
-              <button type="button" class="tool-btn-sec" id="copyCleanAdsTxtBtn" onclick="copyCleanAdsTxt()">Copy Clean File</button>
-              <button type="button" class="tool-btn-sec" onclick="clearAdsTxt()">Clear</button>
+              <button type="button" class="tool-btn" id="checkWebsiteAdsTxtBtn" onclick="checkWebsiteAdsTxt()">Check Website Ads.txt</button>
+              <button type="button" class="tool-btn-sec" onclick="loadLiveAdsTxtDemo()">Load Demo (cnn.com)</button>
+              <button type="button" class="tool-btn-sec" onclick="clearWebsiteAdsTxt()">Clear</button>
             </div>
-            <div id="adstxtResults" class="audit-results">
+
+            <details style="margin:var(--space-2) 0 var(--space-3);font-size:var(--text-sm)">
+              <summary style="cursor:pointer;color:var(--text-secondary);font-weight:600">Optional fallback: Paste live website ads.txt manually (if site blocks CORS/proxies)</summary>
+              <div class="form-group" style="margin-top:var(--space-2)">
+                <textarea id="adstxtManualLive" class="form-control" rows="4" placeholder="Paste full /ads.txt contents here only if live website fetch is blocked..."></textarea>
+              </div>
+            </details>
+
+            <div id="adstxtFetchStatus" class="news-status-strip" style="display:none" role="status"></div>
+
+            <div id="adstxtResults" class="audit-results" style="display:none">
               <div class="audit-summary">
-                <div class="audit-stat">Scanned: <span class="num" id="statScanned">0</span></div>
-                <div class="audit-stat">Valid: <span class="num" id="statValid">0</span></div>
-                <div class="audit-stat">Warnings: <span class="num" id="statWarn">0</span></div>
-                <div class="audit-stat">Errors: <span class="num" id="statErr">0</span></div>
+                <div class="audit-stat">Live Site Lines: <span class="num" id="statLiveTotal">0</span></div>
+                <div class="audit-stat">Checked: <span class="num" id="statScanned">0</span></div>
+                <div class="audit-stat">Found (Match): <span class="num" id="statValid">0</span></div>
+                <div class="audit-stat">Mismatch: <span class="num" id="statWarn">0</span></div>
+                <div class="audit-stat">Missing: <span class="num" id="statErr">0</span></div>
               </div>
               <div class="audit-table-wrap">
                 <table class="audit-table" id="auditTable">
                   <thead>
                     <tr>
-                      <th scope="col" tabindex="0" onclick="sortTable('auditTable', 0)" style="width:65px">Line</th>
-                      <th scope="col" tabindex="0" onclick="sortTable('auditTable', 1)">Record</th>
-                      <th scope="col" tabindex="0" onclick="sortTable('auditTable', 2)" style="width:95px">Status</th>
-                      <th scope="col" tabindex="0" onclick="sortTable('auditTable', 3)">Issue / Action Needed</th>
+                      <th scope="col" tabindex="0" onclick="sortTable('auditTable', 0)" style="width:60px">#</th>
+                      <th scope="col" tabindex="0" onclick="sortTable('auditTable', 1)">Target Line Checked</th>
+                      <th scope="col" tabindex="0" onclick="sortTable('auditTable', 2)" style="width:120px">Status</th>
+                      <th scope="col" tabindex="0" onclick="sortTable('auditTable', 3)">Result on Website</th>
                     </tr>
                   </thead>
                   <tbody id="auditTableBody"></tbody>
@@ -162,97 +123,57 @@
             </div>
           </section>
 
-          <!-- 2. PREBID CONFIG GENERATOR -->
-          <section class="tool-pane" id="tool-prebid" aria-label="Prebid Config Generator">
+          <!-- 2. REQUEST ANALYSIS -->
+          <section class="tool-pane" id="tool-request" aria-label="Request Analysis">
             <div class="tool-hdr-row">
-              <h2 class="tool-title">Prebid Config Generator</h2>
+              <h2 class="tool-title">Request Analysis</h2>
               <span class="status-badge status-success">Working</span>
             </div>
-            <div class="tool-meta-grid">
-              <div class="tool-meta-item"><strong>What it does</strong><span>Builds a multi-bidder Prebid.js wrapper configuration, checks latest upstream Prebid.js release live via GitHub API, and validates JS syntax via <code>new Function()</code>.</span></div>
-              <div class="tool-meta-item"><strong>Who it helps</strong><span>Header bidding engineers and yield ops configuring banner ad units and bidder timeouts.</span></div>
-              <div class="tool-meta-item"><strong>Input needed</strong><span>DOM slot ID, timeout (ms), price granularity, banner sizes, and SSP bidder parameters (Placement/Account/Site/Zone IDs).</span></div>
-              <div class="tool-meta-item"><strong>Last tested</strong><span>2026-12-03 (verified 3-bidder AppNexus/Rubicon/PubMatic output passes JS syntax check).</span></div>
-              <div class="tool-meta-item" style="grid-column:1 / -1"><strong>Known limits</strong><span>Generates banner mediaType blocks for 4 common SSP adapters; video instream/outstream parameters and custom currency modules must be added manually. Live release tag depends on GitHub Releases API availability (<strong id="prebidLatestBadge">Checking...</strong>).</span></div>
+            <p class="sec-sub" style="margin-bottom:var(--space-3)">Paste a GAM ad request URL, VAST tag URL, or OpenRTB JSON payload to inspect privacy consent, ad slot, sizes, floor price, and identity signals.</p>
+
+            <div class="form-group">
+              <label for="reqInspectorInput">Ad Request URL, Query String, or OpenRTB JSON</label>
+              <textarea id="reqInspectorInput" class="form-control" rows="5"></textarea>
             </div>
             <div class="tool-btn-row">
-              <button type="button" class="tool-btn-sec" onclick="loadPrebidDemoStack()">Load 3-Bidder Demo Stack</button>
-              <button type="button" class="tool-btn-sec" onclick="resetPrebidStack()">Reset Stack</button>
+              <button type="button" class="tool-btn" onclick="inspectAdRequest()">Analyze Request</button>
+              <button type="button" class="tool-btn-sec" onclick="loadSampleRequest('gam')">Sample GAM</button>
+              <button type="button" class="tool-btn-sec" onclick="loadSampleRequest('vast')">Sample VAST</button>
+              <button type="button" class="tool-btn-sec" onclick="loadSampleRequest('ortb')">Sample OpenRTB</button>
             </div>
-            <div class="tool-two-col">
-              <div>
-                <div class="form-group">
-                  <label for="pbAdUnit">Ad Unit Code (DOM Slot ID)</label>
-                  <input type="text" id="pbAdUnit" class="form-control" value="div-gpt-ad-12345" oninput="generatePrebidConfig()">
-                </div>
-                <div class="form-group">
-                  <label for="pbTimeout">Timeout &amp; Granularity</label>
-                  <div style="display:flex;gap:8px">
-                    <select id="pbTimeout" class="form-control" onchange="generatePrebidConfig()" aria-label="Bidder timeout milliseconds">
-                      <option value="1000">1000ms (Fast)</option>
-                      <option value="1200" selected>1200ms (Balanced)</option>
-                      <option value="1500">1500ms (Max Fill)</option>
-                    </select>
-                    <select id="pbGranularity" class="form-control" onchange="generatePrebidConfig()" aria-label="Price granularity">
-                      <option value="dense" selected>dense</option>
-                      <option value="auto">auto</option>
-                      <option value="high">high</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label>Placement Sizes</label>
-                  <div style="display:flex;gap:12px;flex-wrap:wrap">
-                    <label><input type="checkbox" class="pbSize" value="300x250" checked onchange="generatePrebidConfig()"> 300x250</label>
-                    <label><input type="checkbox" class="pbSize" value="728x90" checked onchange="generatePrebidConfig()"> 728x90</label>
-                    <label><input type="checkbox" class="pbSize" value="300x600" onchange="generatePrebidConfig()"> 300x600</label>
-                    <label><input type="checkbox" class="pbSize" value="970x250" onchange="generatePrebidConfig()"> 970x250</label>
-                    <label><input type="checkbox" class="pbSize" value="320x50" onchange="generatePrebidConfig()"> 320x50</label>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label for="pbBidder">Bidder Adapter</label>
-                  <select id="pbBidder" class="form-control" onchange="updatePrebidParams()">
-                    <option value="appnexus">AppNexus / Xandr</option>
-                    <option value="rubicon">Rubicon Project / Magnite</option>
-                    <option value="pubmatic">PubMatic</option>
-                    <option value="ix">Index Exchange</option>
-                  </select>
-                </div>
-                <div id="pbParamInputs"></div>
-                <div class="tool-btn-row">
-                  <button type="button" class="tool-btn" onclick="addBidderToPrebidStack()">Add Bidder to Wrapper</button>
-                  <button type="button" class="tool-btn-sec" onclick="generatePrebidConfig()">Refresh Code</button>
-                </div>
-                <div id="pbBidderStack" class="pb-bidder-stack"></div>
+            <div id="reqInspectorError" class="ria-error-card" style="display:none;margin-top:var(--space-2)"></div>
+            <div id="reqInspectorResults" class="audit-results">
+              <div class="req-kpi-grid">
+                <div class="req-kpi-card"><div class="req-kpi-lbl">Signal Readiness</div><div class="req-kpi-val" id="reqScoreVal">100/100</div><div class="req-kpi-sub" id="reqTypeVal">Query Request</div></div>
+                <div class="req-kpi-card"><div class="req-kpi-lbl">Signals Decoded</div><div class="req-kpi-val" id="reqCountVal">0</div><div class="req-kpi-sub" id="reqSizeBytes">0 bytes</div></div>
+                <div class="req-kpi-card"><div class="req-kpi-lbl">Privacy / Consent</div><div class="req-kpi-val" id="reqPrivacyVal">Not signaled</div><div class="req-kpi-sub" id="reqPrivacySub">GDPR · USP · GPP</div></div>
+                <div class="req-kpi-card"><div class="req-kpi-lbl">Floor &amp; Sizes</div><div class="req-kpi-val" id="reqYieldVal">—</div><div class="req-kpi-sub" id="reqIdentitySub">Identity</div></div>
               </div>
-
-              <div>
-                <div class="section-hdr" style="margin-bottom:4px">
-                  <span class="sec-sub">Generated Prebid.js Code</span>
-                  <span id="pbSyntaxStatus" class="status-badge status-success">Valid JS</span>
-                </div>
-                <div class="code-wrapper">
-                  <button type="button" class="copy-btn" id="pbCopyBtn" onclick="copyPrebidCode()">Copy</button>
-                  <pre class="code-display" id="pbOutputCode" style="max-height:360px"></pre>
-                </div>
+              <div class="audit-table-wrap">
+                <table class="audit-table" id="reqSignalTable">
+                  <thead>
+                    <tr>
+                      <th scope="col" tabindex="0" onclick="sortTable('reqSignalTable', 0)">Signal</th>
+                      <th scope="col" tabindex="0" onclick="sortTable('reqSignalTable', 1)">Category</th>
+                      <th scope="col" tabindex="0" onclick="sortTable('reqSignalTable', 2)">Value</th>
+                      <th scope="col" tabindex="0" onclick="sortTable('reqSignalTable', 3)">Check</th>
+                      <th scope="col" tabindex="0" onclick="sortTable('reqSignalTable', 4)">Meaning</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reqSignalTableBody"></tbody>
+                </table>
               </div>
             </div>
           </section>
 
-          <!-- 3. VAST ERROR RESOLVER -->
-          <section class="tool-pane" id="tool-vast" aria-label="VAST Error Resolver">
+          <!-- 3. VAST ERROR LOOKUP -->
+          <section class="tool-pane" id="tool-vast" aria-label="VAST Error Lookup">
             <div class="tool-hdr-row">
-              <h2 class="tool-title">VAST Error Resolver</h2>
+              <h2 class="tool-title">VAST Error Lookup</h2>
               <span class="status-badge status-success">Working</span>
             </div>
-            <div class="tool-meta-grid">
-              <div class="tool-meta-item"><strong>What it does</strong><span>Resolves IAB VAST/VPAID error codes (100–901) into plain-language meaning, technical root cause, and remediation steps.</span></div>
-              <div class="tool-meta-item"><strong>Who it helps</strong><span>Video AdOps and Player Engineers diagnosing unfilled VAST pods or wrapper timeouts.</span></div>
-              <div class="tool-meta-item"><strong>Input needed</strong><span>A numeric IAB VAST error code (for example 303, 301, 402, 403, or 901).</span></div>
-              <div class="tool-meta-item"><strong>Last tested</strong><span>2026-12-03 (verified all 20 documented VAST error codes resolve cleanly).</span></div>
-              <div class="tool-meta-item" style="grid-column:1 / -1"><strong>Known limits</strong><span>Static IAB error taxonomy lookup; does not invoke live remote VAST tag URLs or play video streams inside the browser due to third-party CORS restrictions.</span></div>
-            </div>
+            <p class="sec-sub" style="margin-bottom:var(--space-3)">Quick IAB VAST 100–901 video error code diagnosis and AdOps action checklist.</p>
+
             <div class="tool-chip-row" id="vastQuickChips">
               <button type="button" class="tool-chip active" onclick="selectVastCode('303')">303 · No Ad Returned</button>
               <button type="button" class="tool-chip" onclick="selectVastCode('301')">301 · Redirect Timeout</button>
@@ -308,142 +229,13 @@
             </div>
           </section>
 
-          <!-- 4. REQUEST INSPECTOR -->
-          <section class="tool-pane" id="tool-request" aria-label="Request Inspector">
-            <div class="tool-hdr-row">
-              <h2 class="tool-title">Request Inspector</h2>
-              <span class="status-badge status-success">Working</span>
-            </div>
-            <div class="tool-meta-grid">
-              <div class="tool-meta-item"><strong>What it does</strong><span>Decodes GAM ad request URLs, VAST tags, and OpenRTB JSON objects into structured parameter tables and checks GDPR/US Privacy flag presence.</span></div>
-              <div class="tool-meta-item"><strong>Who it helps</strong><span>AdOps troubleshooters inspecting missing consent strings, sizes, PPID, or bid floor parameters.</span></div>
-              <div class="tool-meta-item"><strong>Input needed</strong><span>A GAM/VAST ad request URL query string or a valid OpenRTB JSON payload.</span></div>
-              <div class="tool-meta-item"><strong>Last tested</strong><span>2026-12-03 (verified GAM, VAST, and OpenRTB samples decode cleanly with malformed-JSON protection).</span></div>
-              <div class="tool-meta-item" style="grid-column:1 / -1"><strong>Known limits</strong><span>Checks presence/non-empty status of <code>gdpr</code>, <code>gdpr_consent</code>, and <code>us_privacy</code> keys locally; does not bit-decode binary IAB TCF v2 / GPP consent strings.</span></div>
-            </div>
-            <div class="form-group">
-              <label for="reqInspectorInput">Paste Ad Request URL, Query String, or OpenRTB JSON</label>
-              <textarea id="reqInspectorInput" class="form-control" rows="5"></textarea>
-            </div>
-            <div class="tool-btn-row">
-              <button type="button" class="tool-btn" onclick="inspectAdRequest()">Inspect Signals</button>
-              <button type="button" class="tool-btn-sec" onclick="loadSampleRequest('gam')">Sample GAM</button>
-              <button type="button" class="tool-btn-sec" onclick="loadSampleRequest('vast')">Sample VAST</button>
-              <button type="button" class="tool-btn-sec" onclick="loadSampleRequest('ortb')">Sample OpenRTB</button>
-            </div>
-            <div id="reqInspectorError" class="ria-error-card" style="display:none;margin-top:var(--space-2)"></div>
-            <div id="reqInspectorResults" class="audit-results">
-              <div class="req-kpi-grid">
-                <div class="req-kpi-card"><div class="req-kpi-lbl">Signal Check</div><div class="req-kpi-val" id="reqScoreVal">100/100</div><div class="req-kpi-sub" id="reqTypeVal">Query Request</div></div>
-                <div class="req-kpi-card"><div class="req-kpi-lbl">Payload</div><div class="req-kpi-val" id="reqCountVal">0</div><div class="req-kpi-sub" id="reqSizeBytes">0 bytes</div></div>
-                <div class="req-kpi-card"><div class="req-kpi-lbl">Privacy</div><div class="req-kpi-val" id="reqPrivacyVal">Not signaled</div><div class="req-kpi-sub" id="reqPrivacySub">GDPR · CCPA · GPP</div></div>
-                <div class="req-kpi-card"><div class="req-kpi-lbl">Decoded Keys</div><div class="req-kpi-val" id="reqYieldVal">0 decoded</div><div class="req-kpi-sub" id="reqIdentitySub">Params</div></div>
-              </div>
-              <div class="audit-table-wrap">
-                <table class="audit-table" id="reqSignalTable">
-                  <thead>
-                    <tr>
-                      <th scope="col" tabindex="0" onclick="sortTable('reqSignalTable', 0)">Signal</th>
-                      <th scope="col" tabindex="0" onclick="sortTable('reqSignalTable', 1)">Category</th>
-                      <th scope="col" tabindex="0" onclick="sortTable('reqSignalTable', 2)">Value</th>
-                      <th scope="col" tabindex="0" onclick="sortTable('reqSignalTable', 3)">Check</th>
-                      <th scope="col" tabindex="0" onclick="sortTable('reqSignalTable', 4)">Details</th>
-                    </tr>
-                  </thead>
-                  <tbody id="reqSignalTableBody"></tbody>
-                </table>
-              </div>
-            </div>
-          </section>
-
-          <!-- 5. YIELD CALCULATOR -->
-          <section class="tool-pane" id="tool-yield" aria-label="Yield Calculator">
-            <div class="tool-hdr-row">
-              <h2 class="tool-title">Yield Calculator</h2>
-              <span class="status-badge status-success">Working</span>
-            </div>
-            <div class="tool-meta-grid">
-              <div class="tool-meta-item"><strong>What it does</strong><span>Computes current monthly programmatic revenue and models projected revenue under a stated floor uplift and fill elasticity assumption.</span></div>
-              <div class="tool-meta-item"><strong>Who it helps</strong><span>Revenue &amp; Yield Managers evaluating GAM Unified Pricing Rules and Prebid soft floors.</span></div>
-              <div class="tool-meta-item"><strong>Input needed</strong><span>Monthly pageviews, ad units per page, average CPM (USD), current fill rate (%), floor uplift (%), and assumed fill drop per +1% floor.</span></div>
-              <div class="tool-meta-item"><strong>Last tested</strong><span>2026-12-03 (defaults 10M × 3 × 80% × $2.50 / 1000 = $60,000.00 exact).</span></div>
-              <div class="tool-meta-item" style="grid-column:1 / -1"><strong>Known limits</strong><span>Projected fill uses a linear elasticity assumption (default <code>0.28</code> pp fill drop per <code>+1%</code> uplift). Real buyer demand curves vary by site, GEO, and format and must be A/B tested in GAM.</span></div>
-            </div>
-            <div class="tool-guide-box">
-              <strong>Formula shown on page:</strong><br>
-              <code>revenue = pageviews × ad units × fill × CPM / 1000</code><br>
-              <code>Projected CPM = CPM × (1 + floor uplift / 100)</code> · <code>Projected Fill (assumed) = max(10, fill - floor uplift × elasticity)</code>
-            </div>
-            <div class="tool-two-col">
-              <div>
-                <div class="form-group">
-                  <label for="inputPageviews">Monthly Pageviews: <span id="valPageviews">10,000,000</span></label>
-                  <input type="range" id="inputPageviews" min="1000000" max="100000000" step="1000000" value="10000000" class="form-control" oninput="updateYieldCalc()">
-                </div>
-                <div class="form-group">
-                  <label for="inputUnits">Ad Units Per Page: <span id="valUnits">3</span></label>
-                  <input type="range" id="inputUnits" min="1" max="10" step="1" value="3" class="form-control" oninput="updateYieldCalc()">
-                </div>
-                <div class="form-group">
-                  <label for="inputCPM">Average CPM (USD): <span id="valCPM">$2.50</span></label>
-                  <input type="range" id="inputCPM" min="0.10" max="20.00" step="0.10" value="2.50" class="form-control" oninput="updateYieldCalc()">
-                </div>
-                <div class="form-group">
-                  <label for="inputFill">Current Fill Rate (%): <span id="valFill">80%</span></label>
-                  <input type="range" id="inputFill" min="10" max="100" step="1" value="80" class="form-control" oninput="updateYieldCalc()">
-                </div>
-                <div class="form-group">
-                  <label for="inputUplift">Floor Uplift Assumption (%): <span id="valUplift">+15%</span></label>
-                  <input type="range" id="inputUplift" min="0" max="50" step="1" value="15" class="form-control" oninput="updateYieldCalc()">
-                </div>
-                <div class="form-group">
-                  <label for="inputSensitivity">Assumed Fill Drop (pp per +1% floor): <span id="valSensitivity">0.28</span></label>
-                  <input type="range" id="inputSensitivity" min="0" max="0.80" step="0.02" value="0.28" class="form-control" oninput="updateYieldCalc()">
-                </div>
-              </div>
-
-              <div class="calc-summary-panel">
-                <div class="section-hdr" style="margin-bottom:0">
-                  <h3 class="sec-lbl">Calculated Output</h3>
-                  <span class="status-badge status-warning">Assumption Model</span>
-                </div>
-                <div class="calc-summary-row"><span>Current Revenue:</span><strong id="calcCurrRev">$60,000.00</strong></div>
-                <div class="calc-summary-row"><span>Projected CPM:</span><strong id="calcProjCPM">$2.88</strong></div>
-                <div class="calc-summary-row"><span>Projected Fill Rate (assumed):</span><strong id="calcProjFill">75.8%</strong></div>
-                <div class="calc-summary-row"><span>Projected Revenue:</span><strong id="calcProjRev">$65,377.50</strong></div>
-                <div class="calc-summary-row"><span>Net Monthly Delta:</span><strong id="calcNetUplift">+$5,377.50</strong></div>
-                <div class="calc-advice-box" id="calcAdvice">Unified floor guidance: Test segmented dynamic GAM Unified Pricing Rules + Prebid soft floors against net eCPM × fill rate rather than blanket raises or cuts.</div>
-              </div>
-            </div>
-          </section>
-
-          <!-- 6. RIA (AI ASSISTANT) -->
-          <section class="tool-pane" id="tool-ria" aria-label="Ria AI Assistant status and roadmap">
-            <div class="tool-hdr-row">
-              <h2 class="tool-title">Ria (AI Assistant)</h2>
-              <span class="status-badge status-warning">In progress</span>
-            </div>
-            <div class="tool-meta-grid">
-              <div class="tool-meta-item"><strong>What it does</strong><span>Conversational AdTech Q&amp;A assistant backed by Render FastAPI, Supabase session history, Gemini (primary), and Groq (fallback).</span></div>
-              <div class="tool-meta-item"><strong>Who it helps</strong><span>Leadership, AdOps, and Yield teams asking questions about benchmarks, news articles, and header-bidding operations.</span></div>
-              <div class="tool-meta-item"><strong>Input needed</strong><span>Natural-language text questions submitted via the Ria panel on the Latest updates / Industry trends page.</span></div>
-              <div class="tool-meta-item"><strong>Last tested</strong><span>2026-12-03 (Render backend responds via POST /api/chat with 90s cold-start timeout).</span></div>
-              <div class="tool-meta-item" style="grid-column:1 / -1"><strong>Known limits</strong><span>Render free backend needs 30–90 seconds on cold start; Gemini free-tier quota limits require Groq fallback. <strong>Planned:</strong> direct CSV/XLSX spreadsheet upload parsing is not yet active on the hosted backend (uploaded workbooks fall back to general prose).</span></div>
-            </div>
-            <div class="tool-btn-row">
-              <a href="index.html#riaPanel" class="tool-btn">Open Ria Copilot</a>
-              <a href="history.html" class="tool-btn-sec">View Chat History</a>
-              <span class="status-badge status-info">XLSX Spreadsheet Analysis: Planned</span>
-            </div>
-          </section>
-
-          <!-- SAVED BOOKMARKS -->
+          <!-- 4. SAVED ARTICLES -->
           <section class="tool-pane" id="tool-saved" aria-label="Saved news bookmarks">
             <div class="tool-hdr-row">
-              <h2 class="tool-title">Saved Bookmarks (<span id="savedToolCount">0</span>)</h2>
+              <h2 class="tool-title">Saved Articles (<span id="savedToolCount">0</span>)</h2>
               <span class="status-badge status-success">Working</span>
             </div>
-            <p class="trend-card-meta">Bookmarked article IDs stored locally in browser <code>localStorage</code> from Latest updates.</p>
+            <p class="trend-card-meta">Bookmarked AdTech article IDs saved locally in browser <code>localStorage</code> from Latest AdTech News.</p>
             <div id="labSavedList" class="news-list"></div>
           </section>
         </div>
@@ -453,8 +245,6 @@
 </main>
 
 <script>
-let METRICS_DATA = null;
-
 function escapeHtmlSafe(t) {
   if (t === null || t === undefined) return '';
   return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -492,213 +282,266 @@ function sortTable(tableId, colIdx) {
   rows.forEach(r => tbody.appendChild(r));
 }
 
-// 1. ADS.TXT VALIDATOR
-const SAMPLE_ADSTXT = `# Sample Publisher Ads.txt
-google.com, pub-3829104721839012, DIRECT, f08c47fec0942fa0
-rubiconproject.com, 14562, reseller, 0bfd66d529a55803
-pubmatic.com, 158210
-google.com, pub-3829104721839012, DIRECT, f08c47fec0942fa0
-OWNERDOMAIN=publisher-example.com`;
-
-function loadSampleAdsTxt() {
-  document.getElementById('adstxtInput').value = SAMPLE_ADSTXT;
-  runAdsTxtAudit();
-}
-function clearAdsTxt() {
-  document.getElementById('adstxtInput').value = '';
-  document.getElementById('adstxtResults').style.display = 'none';
-}
-function autoFixAdsTxt() {
-  const inp = document.getElementById('adstxtInput');
-  if (!inp.value.trim()) { loadSampleAdsTxt(); return; }
-  const seen = new Set();
-  const out = [];
-  inp.value.split('\n').forEach(line => {
-    const raw = line.trim();
-    if (!raw) return;
-    if (raw.startsWith('#') || /^[A-Z]+\s*=/.test(raw.toUpperCase())) {
-      const nv = raw.startsWith('#') ? raw : raw.replace(/^([a-zA-Z]+)\s*=\s*/, (_, k) => k.toUpperCase() + '=');
-      if (!seen.has(nv)) { seen.add(nv); out.push(nv); }
-      return;
-    }
-    const p = raw.split(',').map(x => x.trim());
-    if (p.length >= 3) {
-      p[0] = p[0].toLowerCase();
-      if (['DIRECT', 'RESELLER'].includes(p[2].toUpperCase())) p[2] = p[2].toUpperCase();
-      const norm = p.join(', ');
-      if (!seen.has(norm)) { seen.add(norm); out.push(norm); }
-    } else out.push(raw);
-  });
-  inp.value = out.join('\n');
-  runAdsTxtAudit();
-}
-function copyCleanAdsTxt() {
-  const txt = document.getElementById('adstxtInput').value;
-  if (txt && navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-}
-function runAdsTxtAudit() {
-  const text = document.getElementById('adstxtInput').value;
-  const resultsDiv = document.getElementById('adstxtResults');
-  const tbody = document.getElementById('auditTableBody');
-  if (!text.trim()) { resultsDiv.style.display = 'none'; return; }
-  resultsDiv.style.display = 'block';
-  tbody.innerHTML = '';
-  const validVars = ['CONTACT=', 'OWNERDOMAIN=', 'MANAGERDOMAIN=', 'SUBDOMAIN=', 'INVENTORYPARTNERDOMAIN='];
-  const seen = new Set();
-  let scanned = 0, valid = 0, warn = 0, err = 0;
-
-  text.split('\n').forEach((line, idx) => {
-    const raw = line.trim();
-    if (!raw || raw.startsWith('#')) return;
-    scanned++;
-    const lineNo = idx + 1;
-    let status = 'valid';
-    let msg = `Line ${lineNo}: Valid IAB ads.txt 1.1 entry.`;
-    if (validVars.some(v => raw.toUpperCase().startsWith(v))) {
-      valid++;
-      msg = `Line ${lineNo}: Valid IAB metadata variable.`;
-    } else {
-      const p = raw.split(',').map(x => x.trim());
-      const normKey = p.map(x => x.toLowerCase()).join(',');
-      if (p.length < 3) {
-        status = 'error'; err++;
-        msg = `Line ${lineNo}: Missing required field (needs domain, publisher_id, DIRECT|RESELLER).`;
-      } else {
-        const [dom, pub, rel, cert = ''] = p;
-        if (!dom.includes('.') || /\s/.test(dom)) {
-          status = 'error'; err++;
-          msg = `Line ${lineNo}: Invalid domain "${dom}".`;
-        } else if (!pub) {
-          status = 'error'; err++;
-          msg = `Line ${lineNo}: Missing Publisher Account ID.`;
-        } else if (!['DIRECT', 'RESELLER'].includes(rel.toUpperCase())) {
-          status = 'error'; err++;
-          msg = `Line ${lineNo}: Invalid relationship "${rel}".`;
-        } else if (seen.has(normKey)) {
-          status = 'warning'; warn++;
-          msg = `Line ${lineNo}: Duplicate line detected.`;
-        } else if (rel !== 'DIRECT' && rel !== 'RESELLER') {
-          status = 'warning'; warn++;
-          msg = `Line ${lineNo}: Lowercase "${rel}" — must be UPPERCASE ${rel.toUpperCase()}.`;
-        } else if (!cert) {
-          status = 'warning'; warn++;
-          msg = `Line ${lineNo}: Missing optional field 4 (TAG Certification ID).`;
-        } else valid++;
-        seen.add(normKey);
-      }
-    }
-    const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${lineNo}</td><td><code>${escapeHtmlSafe(raw)}</code></td><td><span class="audit-status ${status}">${status.toUpperCase()}</span></td><td>${escapeHtmlSafe(msg)}</td>`;
-    tbody.appendChild(tr);
-  });
-
-  document.getElementById('statScanned').textContent = scanned;
-  document.getElementById('statValid').textContent = valid;
-  document.getElementById('statWarn').textContent = warn;
-  document.getElementById('statErr').textContent = err;
-}
-
-// 2. YIELD CALCULATOR
-function calculateYieldModel({ pageviews, units, cpm, fill, uplift, sensitivity }) {
-  const totalImps = pageviews * units;
-  const currentRev = totalImps * (fill / 100) * (cpm / 1000);
-  const projectedCPM = cpm * (1 + uplift / 100);
-  const sens = (typeof sensitivity === 'number' && !isNaN(sensitivity)) ? sensitivity : 0.28;
-  const projectedFill = Math.max(10, fill - uplift * sens);
-  const projectedRev = totalImps * (projectedFill / 100) * (projectedCPM / 1000);
-  return { totalImps, currentRev, projectedCPM, projectedFill, projectedRev, netUplift: projectedRev - currentRev, sensitivity: sens };
-}
-
-function updateYieldCalc() {
-  const pageviews = parseInt(document.getElementById('inputPageviews').value || 10000000, 10);
-  const units = parseInt(document.getElementById('inputUnits').value || 3, 10);
-  const cpm = parseFloat(document.getElementById('inputCPM').value || 2.50);
-  const fill = parseFloat(document.getElementById('inputFill').value || 80);
-  const uplift = parseFloat(document.getElementById('inputUplift').value || 15);
-  const sensitivity = parseFloat(document.getElementById('inputSensitivity').value ?? 0.28);
-
-  document.getElementById('valPageviews').textContent = pageviews.toLocaleString();
-  document.getElementById('valUnits').textContent = units;
-  document.getElementById('valCPM').textContent = '$' + cpm.toFixed(2);
-  document.getElementById('valFill').textContent = fill + '%';
-  document.getElementById('valUplift').textContent = '+' + uplift + '%';
-  document.getElementById('valSensitivity').textContent = sensitivity.toFixed(2);
-
-  const res = calculateYieldModel({ pageviews, units, cpm, fill, uplift, sensitivity });
-  document.getElementById('calcCurrRev').textContent = '$' + res.currentRev.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  document.getElementById('calcProjCPM').textContent = '$' + res.projectedCPM.toFixed(2);
-  document.getElementById('calcProjFill').textContent = res.projectedFill.toFixed(1) + '%';
-  document.getElementById('calcProjRev').textContent = '$' + res.projectedRev.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  document.getElementById('calcNetUplift').textContent = (res.netUplift >= 0 ? '+' : '-') + '$' + Math.abs(res.netUplift).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-// 3. PREBID GENERATOR
-var prebidBidderStack = [];
-function updatePrebidParams() {
-  const bidder = document.getElementById('pbBidder').value;
-  const c = document.getElementById('pbParamInputs');
-  if (bidder === 'appnexus') c.innerHTML = `<div class="form-group"><label for="param_placementId">Placement ID</label><input type="number" id="param_placementId" class="form-control" value="23456789"></div>`;
-  else if (bidder === 'rubicon') c.innerHTML = `<div class="form-group"><label for="param_accountId">Account ID</label><input type="number" id="param_accountId" class="form-control" value="1001"></div><div class="form-group"><label for="param_siteId">Site ID</label><input type="number" id="param_siteId" class="form-control" value="2002"></div><div class="form-group"><label for="param_zoneId">Zone ID</label><input type="number" id="param_zoneId" class="form-control" value="3003"></div>`;
-  else if (bidder === 'pubmatic') c.innerHTML = `<div class="form-group"><label for="param_publisherId">Publisher ID</label><input type="text" id="param_publisherId" class="form-control" value="9999"></div><div class="form-group"><label for="param_adSlot">Ad Slot</label><input type="text" id="param_adSlot" class="form-control" value="div-slot-1@300x250"></div>`;
-  else c.innerHTML = `<div class="form-group"><label for="param_siteId">Site ID</label><input type="number" id="param_siteId" class="form-control" value="8888"></div>`;
-}
-function readCurrentBidderEntry() {
-  const bidder = document.getElementById('pbBidder').value;
-  const p = {};
-  if (bidder === 'appnexus') p.placementId = parseInt(document.getElementById('param_placementId')?.value || '23456789', 10);
-  else if (bidder === 'rubicon') { p.accountId = parseInt(document.getElementById('param_accountId')?.value || '1001', 10); p.siteId = parseInt(document.getElementById('param_siteId')?.value || '2002', 10); p.zoneId = parseInt(document.getElementById('param_zoneId')?.value || '3003', 10); }
-  else if (bidder === 'pubmatic') { p.publisherId = document.getElementById('param_publisherId')?.value || '9999'; p.adSlot = document.getElementById('param_adSlot')?.value || 'div-slot-1@300x250'; }
-  else p.siteId = document.getElementById('param_siteId')?.value || '8888';
-  return { bidder, params: p };
-}
-function addBidderToPrebidStack() {
-  const e = readCurrentBidderEntry();
-  const idx = prebidBidderStack.findIndex(b => b.bidder === e.bidder);
-  if (idx >= 0) prebidBidderStack[idx] = e; else prebidBidderStack.push(e);
-  renderPrebidStackChips();
-  generatePrebidConfig();
-}
-function removePrebidBidder(i) { prebidBidderStack.splice(i, 1); renderPrebidStackChips(); generatePrebidConfig(); }
-function loadPrebidDemoStack() {
-  prebidBidderStack = [
-    { bidder: 'appnexus', params: { placementId: 23456789 } },
-    { bidder: 'rubicon', params: { accountId: 1001, siteId: 2002, zoneId: 3003 } },
-    { bidder: 'pubmatic', params: { publisherId: '9999', adSlot: 'div-slot-1@300x250' } }
-  ];
-  renderPrebidStackChips(); generatePrebidConfig();
-}
-function resetPrebidStack() { prebidBidderStack = []; renderPrebidStackChips(); generatePrebidConfig(); }
-function renderPrebidStackChips() {
-  const c = document.getElementById('pbBidderStack');
-  if (!prebidBidderStack.length) { c.innerHTML = '<span class="sec-sub">Single bidder selected above. Click Add Bidder to combine SSPs.</span>'; return; }
-  c.innerHTML = prebidBidderStack.map((b, i) => `<span class="pb-bidder-tag">${escapeHtmlSafe(b.bidder)} <button type="button" aria-label="Remove bidder" onclick="removePrebidBidder(${i})">x</button></span>`).join('');
-}
-function generatePrebidConfig() {
-  const slot = document.getElementById('pbAdUnit').value || 'div-gpt-ad-12345';
-  const timeout = parseInt(document.getElementById('pbTimeout').value || '1200', 10);
-  const gran = document.getElementById('pbGranularity').value || 'dense';
-  const sizes = Array.from(document.querySelectorAll('.pbSize:checked')).map(cb => cb.value.split('x').map(Number));
-  if (!sizes.length) sizes.push([300, 250]);
-  const bids = prebidBidderStack.length ? prebidBidderStack : [readCurrentBidderEntry()];
-  const cfg = { code: slot, mediaTypes: { banner: { sizes } }, bids };
-  const code = `// Prebid.js Wrapper Config (${bids.length} bidder${bids.length > 1 ? 's' : ''})\nvar adUnits = [\n${JSON.stringify(cfg, null, 2)}\n];\n\npbjs.que.push(function() {\n  pbjs.addAdUnits(adUnits);\n  pbjs.setConfig({\n    bidderTimeout: ${timeout},\n    priceGranularity: '${gran}',\n    enableSendAllBids: true\n  });\n});`;
-  document.getElementById('pbOutputCode').textContent = code;
-  const synEl = document.getElementById('pbSyntaxStatus');
+// 1. LIVE WEBSITE ADS.TXT LINE CHECKER
+function normalizeAdsTxtUrl(input) {
+  let raw = String(input || '').trim();
+  if (!raw) return '';
+  if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
   try {
-    new Function(code);
-    synEl.className = 'status-badge status-success';
-    synEl.textContent = `Valid JS (${bids.length} bidder${bids.length > 1 ? 's' : ''})`;
-  } catch (err) {
-    synEl.className = 'status-badge status-danger';
-    synEl.textContent = `Syntax Error: ${err.message}`;
+    const u = new URL(raw);
+    if (!u.pathname || u.pathname === '/') {
+      u.pathname = '/ads.txt';
+    } else if (!u.pathname.toLowerCase().endsWith('ads.txt')) {
+      u.pathname = u.pathname.replace(/\/$/, '') + '/ads.txt';
+    }
+    return u.toString();
+  } catch (e) {
+    return '';
   }
 }
-function copyPrebidCode() {
-  const code = document.getElementById('pbOutputCode').textContent;
-  if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => { document.getElementById('pbCopyBtn').textContent = 'Copied'; }).catch(() => {});
+
+function parseAdsTxtEntries(text) {
+  const entries = [];
+  String(text || '').split(/\r?\n/).forEach((line, idx) => {
+    const clean = line.split('#')[0].trim();
+    if (!clean || /^[a-zA-Z0-9_]+\s*=/.test(clean)) return;
+    const parts = clean.split(',').map(p => p.trim());
+    if (parts.length < 3) return;
+    entries.push({
+      lineNo: idx + 1,
+      raw: clean,
+      domain: parts[0].toLowerCase(),
+      accountId: parts[1].toLowerCase(),
+      rel: parts[2].toUpperCase(),
+      certId: (parts[3] || '').toLowerCase()
+    });
+  });
+  return entries;
 }
 
-// 4. VAST CODES
+function compareTargetLinesAgainstLive(targetText, liveText) {
+  const liveEntries = parseAdsTxtEntries(liveText);
+  const results = [];
+  let validCount = 0, warnCount = 0, errCount = 0;
+
+  String(targetText || '').split(/\r?\n/).forEach((line, idx) => {
+    const raw = line.split('#')[0].trim();
+    if (!raw || /^[a-zA-Z0-9_]+\s*=/.test(raw)) return;
+    const parts = raw.split(',').map(p => p.trim());
+    if (parts.length < 3) {
+      errCount++;
+      results.push({
+        num: idx + 1,
+        raw,
+        status: 'error',
+        label: 'INVALID',
+        msg: 'Target line needs domain, publisher_id, DIRECT|RESELLER.'
+      });
+      return;
+    }
+    const [dom, acc, rel, cert = ''] = [parts[0].toLowerCase(), parts[1].toLowerCase(), parts[2].toUpperCase(), (parts[3] || '').toLowerCase()];
+    const exact = liveEntries.find(e => e.domain === dom && e.accountId === acc && e.rel === rel && (!cert || e.certId === cert));
+    if (exact) {
+      validCount++;
+      results.push({
+        num: idx + 1,
+        raw,
+        status: 'valid',
+        label: 'FOUND',
+        msg: `Matched live ads.txt line ${exact.lineNo}: ${exact.raw}`
+      });
+      return;
+    }
+    const partial = liveEntries.find(e => e.domain === dom && e.accountId === acc);
+    if (partial) {
+      warnCount++;
+      results.push({
+        num: idx + 1,
+        raw,
+        status: 'warning',
+        label: 'MISMATCH',
+        msg: `Found domain + account ID at live line ${partial.lineNo} (${partial.raw}), but relationship/cert differs.`
+      });
+      return;
+    }
+    errCount++;
+    results.push({
+      num: idx + 1,
+      raw,
+      status: 'error',
+      label: 'MISSING',
+      msg: `Not found on website's live ads.txt (${liveEntries.length} records searched).`
+    });
+  });
+
+  return { liveTotal: liveEntries.length, results, validCount, warnCount, errCount };
+}
+
+function loadLiveAdsTxtDemo() {
+  document.getElementById('adstxtSiteUrl').value = 'https://www.cnn.com/ads.txt';
+  document.getElementById('adstxtTargetLines').value =
+    'google.com, pub-7439281311086140, DIRECT, f08c47fec0942fa0\n' +
+    'rubiconproject.com, 11078, DIRECT, 0bfd66d529a55803\n' +
+    'example-missing-ssp.com, 999999, RESELLER';
+  document.getElementById('adstxtManualLive').value = '';
+  checkWebsiteAdsTxt();
+}
+
+function clearWebsiteAdsTxt() {
+  document.getElementById('adstxtTargetLines').value = '';
+  document.getElementById('adstxtManualLive').value = '';
+  document.getElementById('adstxtResults').style.display = 'none';
+  document.getElementById('adstxtFetchStatus').style.display = 'none';
+}
+
+async function fetchLiveWebsiteAdsTxt(targetUrl) {
+  try {
+    const r = await fetch(targetUrl, { signal: AbortSignal.timeout(8000) });
+    if (r.ok) {
+      const txt = await r.text();
+      if (txt && txt.includes(',')) return { text: txt, via: 'direct HTTPS fetch' };
+    }
+  } catch (e) {}
+  try {
+    const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl);
+    const r2 = await fetch(proxyUrl, { signal: AbortSignal.timeout(12000) });
+    if (r2.ok) {
+      const txt2 = await r2.text();
+      if (txt2 && txt2.includes(',')) return { text: txt2, via: 'live public CORS fetch' };
+    }
+  } catch (e) {}
+  return null;
+}
+
+async function checkWebsiteAdsTxt() {
+  const siteInput = document.getElementById('adstxtSiteUrl').value;
+  const targetLines = document.getElementById('adstxtTargetLines').value;
+  const manualLive = document.getElementById('adstxtManualLive').value.trim();
+  const statusEl = document.getElementById('adstxtFetchStatus');
+  const resultsEl = document.getElementById('adstxtResults');
+  const btn = document.getElementById('checkWebsiteAdsTxtBtn');
+
+  if (!targetLines.trim()) {
+    statusEl.style.display = 'flex';
+    statusEl.className = 'news-status-strip is-warning';
+    statusEl.textContent = 'Enter at least one target ads.txt line to check against the website.';
+    return;
+  }
+
+  let liveText = manualLive;
+  let via = 'manual pasted content';
+
+  if (!liveText) {
+    const normalizedUrl = normalizeAdsTxtUrl(siteInput);
+    if (!normalizedUrl) {
+      statusEl.style.display = 'flex';
+      statusEl.className = 'news-status-strip is-danger';
+      statusEl.textContent = 'Please enter a valid website domain (e.g. cnn.com).';
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = 'Fetching /ads.txt...'; }
+    statusEl.style.display = 'flex';
+    statusEl.className = 'news-status-strip is-warning';
+    statusEl.textContent = `Fetching live ads.txt from ${normalizedUrl}...`;
+
+    const fetched = await fetchLiveWebsiteAdsTxt(normalizedUrl);
+    if (btn) { btn.disabled = false; btn.textContent = 'Check Website Ads.txt'; }
+
+    if (!fetched) {
+      statusEl.className = 'news-status-strip is-danger';
+      statusEl.textContent = `Could not fetch ${normalizedUrl} (blocked by publisher CORS/WAF). Paste the site's ads.txt text into the optional fallback box above and click Check again.`;
+      resultsEl.style.display = 'none';
+      return;
+    }
+    liveText = fetched.text;
+    via = `${fetched.via} (${normalizedUrl})`;
+  }
+
+  const out = compareTargetLinesAgainstLive(targetLines, liveText);
+  statusEl.style.display = 'flex';
+  statusEl.className = 'news-status-strip';
+  statusEl.textContent = `Checked ${out.results.length} target lines against ${out.liveTotal.toLocaleString()} live ads.txt entries via ${via}.`;
+
+  document.getElementById('statLiveTotal').textContent = out.liveTotal.toLocaleString();
+  document.getElementById('statScanned').textContent = out.results.length;
+  document.getElementById('statValid').textContent = out.validCount;
+  document.getElementById('statWarn').textContent = out.warnCount;
+  document.getElementById('statErr').textContent = out.errCount;
+
+  const tbody = document.getElementById('auditTableBody');
+  tbody.innerHTML = out.results.map(r => `
+    <tr>
+      <td>${r.num}</td>
+      <td><code>${escapeHtmlSafe(r.raw)}</code></td>
+      <td><span class="audit-status ${r.status}">${escapeHtmlSafe(r.label)}</span></td>
+      <td>${escapeHtmlSafe(r.msg)}</td>
+    </tr>`).join('');
+  resultsEl.style.display = 'block';
+}
+
+// 2. REQUEST ANALYSIS
+const REQ_SAMPLE_INPUTS = {
+  gam: 'https://securepubads.g.doubleclick.net/gampad/ads?iu=/21849154/homepage_atf&sz=300x250%7C728x90&gdpr=1&gdpr_consent=CP12345&us_privacy=1YNN&ppid=hashed_9a82b1&bidfloor=1.85',
+  vast: 'https://pubads.g.doubleclick.net/gampad/ads?iu=/21849154/video_preroll&sz=640x480&output=vast&gdpr=1&gdpr_consent=',
+  ortb: JSON.stringify({ id: 'req-1', tmax: 1200, imp: [{ id: '1', bidfloor: 2.75, banner: { format: [{ w: 300, h: 250 }] } }], regs: { ext: { gdpr: 1, us_privacy: '1YNN' } }, user: { ext: { consent: 'CP12345', eids: [{ source: 'uidapi.com' }] } } }, null, 2)
+};
+function loadSampleRequest(k) { document.getElementById('reqInspectorInput').value = REQ_SAMPLE_INPUTS[k]; inspectAdRequest(); }
+function inspectAdRequest() {
+  const raw = document.getElementById('reqInspectorInput').value.trim();
+  const wrap = document.getElementById('reqInspectorResults');
+  const errBox = document.getElementById('reqInspectorError');
+  if (errBox) { errBox.style.display = 'none'; errBox.textContent = ''; }
+  if (!raw) { wrap.style.display = 'none'; return; }
+  const rows = [];
+  let reqType = 'Query Request', score = 100, priv = 'Not signaled', floorOrSize = 'Not set', identity = 'None detected';
+  if (raw.startsWith('{')) {
+    reqType = 'OpenRTB JSON';
+    try {
+      const obj = JSON.parse(raw);
+      Object.entries(obj).forEach(([k, v]) => rows.push({ k, cat: 'OpenRTB', v: JSON.stringify(v), s: 'valid', meaning: `OpenRTB top-level ${k}` }));
+      priv = obj.regs?.ext?.gdpr ? (obj.user?.ext?.consent ? 'Compliant' : 'Missing Consent') : 'Not signaled';
+      const imp = Array.isArray(obj.imp) && obj.imp[0] ? obj.imp[0] : {};
+      floorOrSize = imp.bidfloor ? `$${imp.bidfloor} floor` : 'No floor set';
+      identity = obj.user?.ext?.eids ? `${obj.user.ext.eids.length} EID(s)` : 'No EIDs';
+    } catch (e) {
+      wrap.style.display = 'none';
+      if (errBox) {
+        errBox.style.display = 'flex';
+        errBox.textContent = `Invalid OpenRTB JSON: ${e.message}`;
+      }
+      return;
+    }
+  } else {
+    const q = raw.includes('?') ? raw.split('?')[1] : raw;
+    const params = new URLSearchParams(q);
+    for (const [k, v] of params.entries()) {
+      const isPriv = /gdpr|privacy|gpp/i.test(k);
+      const isYield = /sz|floor|iu/i.test(k);
+      rows.push({
+        k,
+        cat: isPriv ? 'Privacy' : (isYield ? 'Inventory/Floor' : 'Param'),
+        v: v || '(empty)',
+        s: v ? 'valid' : 'warning',
+        meaning: k === 'iu' ? 'GAM Ad Unit Path' : (k === 'sz' ? 'Creative Dimensions' : (k === 'bidfloor' ? 'Minimum CPM Floor' : (v ? 'Present' : 'Empty value')))
+      });
+      if (!v) score -= 15;
+    }
+    priv = params.get('gdpr') === '1' ? (params.get('gdpr_consent') ? 'Compliant' : 'Missing Consent') : (params.get('us_privacy') ? 'USP Set' : 'Not signaled');
+    floorOrSize = params.get('bidfloor') ? `$${params.get('bidfloor')} · ${params.get('sz') || 'any'}` : (params.get('sz') || `${rows.length} keys`);
+    identity = params.get('ppid') ? 'PPID Present' : 'None in query';
+  }
+  wrap.style.display = 'flex';
+  document.getElementById('reqScoreVal').textContent = `${Math.max(0, score)}/100`;
+  document.getElementById('reqTypeVal').textContent = reqType;
+  document.getElementById('reqCountVal').textContent = `${rows.length} signals`;
+  document.getElementById('reqSizeBytes').textContent = `${raw.length} bytes`;
+  document.getElementById('reqPrivacyVal').textContent = priv;
+  document.getElementById('reqYieldVal').textContent = floorOrSize;
+  document.getElementById('reqIdentitySub').textContent = identity;
+  document.getElementById('reqSignalTableBody').innerHTML = rows.map(r => `<tr><td><code>${escapeHtmlSafe(r.k)}</code></td><td>${escapeHtmlSafe(r.cat)}</td><td><code>${escapeHtmlSafe(r.v)}</code></td><td><span class="audit-status ${r.s}">${r.s.toUpperCase()}</span></td><td>${escapeHtmlSafe(r.meaning)}</td></tr>`).join('');
+}
+
+// 3. VAST CODES
 const VAST_CODES = {
   '100': { sev: 'Common', cls: 'warning', impact: 'Ad Dropped', plain: 'Malformed XML parsing error.', cause: 'Broken VAST XML or unescaped ampersands.', fix: 'Validate raw XML response and escape tracking URLs.' },
   '101': { sev: 'Common', cls: 'warning', impact: 'Schema Invalid', plain: 'VAST response fails IAB schema validation.', cause: 'Missing MediaFile or Impression node.', fix: 'Run tag through IAB VAST Validator.' },
@@ -737,102 +580,32 @@ function resolveVastError() {
   document.getElementById('vastErrFix').textContent = info.fix;
 }
 
-// 5. REQUEST INSPECTOR
-const REQ_SAMPLE_INPUTS = {
-  gam: 'https://securepubads.g.doubleclick.net/gampad/ads?iu=/21849154/homepage_atf&sz=300x250%7C728x90&gdpr=1&gdpr_consent=CP12345&us_privacy=1YNN&ppid=hashed_9a82b1&bidfloor=1.85',
-  vast: 'http://pubads.g.doubleclick.net/gampad/ads?iu=/21849154/video_preroll&sz=640x480&output=vast&gdpr=1&gdpr_consent=',
-  ortb: JSON.stringify({ id: 'req-1', tmax: 1200, imp: [{ id: '1', bidfloor: 2.75, banner: { format: [{ w: 300, h: 250 }] } }], regs: { ext: { gdpr: 1, us_privacy: '1YNN' } }, user: { ext: { consent: 'CP12345', eids: [{ source: 'uidapi.com' }] } } }, null, 2)
-};
-function loadSampleRequest(k) { document.getElementById('reqInspectorInput').value = REQ_SAMPLE_INPUTS[k]; inspectAdRequest(); }
-function inspectAdRequest() {
-  const raw = document.getElementById('reqInspectorInput').value.trim();
-  const wrap = document.getElementById('reqInspectorResults');
-  const errBox = document.getElementById('reqInspectorError');
-  if (errBox) { errBox.style.display = 'none'; errBox.textContent = ''; }
-  if (!raw) { wrap.style.display = 'none'; return; }
-  const rows = [];
-  let reqType = 'Query Request', score = 100, priv = 'Not signaled';
-  if (raw.startsWith('{')) {
-    reqType = 'OpenRTB JSON';
-    try {
-      const obj = JSON.parse(raw);
-      Object.entries(obj).forEach(([k, v]) => rows.push({ k, cat: 'OpenRTB', v: JSON.stringify(v), s: 'valid' }));
-      priv = obj.regs?.ext?.gdpr ? (obj.user?.ext?.consent ? 'Compliant' : 'Missing Consent') : 'Not signaled';
-    } catch (e) {
-      wrap.style.display = 'none';
-      if (errBox) {
-        errBox.style.display = 'flex';
-        errBox.textContent = `Invalid OpenRTB JSON: ${e.message}`;
-      }
-      return;
-    }
-  } else {
-    const q = raw.includes('?') ? raw.split('?')[1] : raw;
-    const params = new URLSearchParams(q);
-    for (const [k, v] of params.entries()) {
-      rows.push({ k, cat: /gdpr|privacy|gpp/.test(k) ? 'Privacy' : 'Param', v: v || '(empty)', s: v ? 'valid' : 'warning' });
-      if (!v) score -= 15;
-    }
-    priv = params.get('gdpr') === '1' ? (params.get('gdpr_consent') ? 'Compliant' : 'Missing Consent') : 'Not signaled';
-  }
-  wrap.style.display = 'flex';
-  document.getElementById('reqScoreVal').textContent = `${Math.max(0, score)}/100`;
-  document.getElementById('reqTypeVal').textContent = reqType;
-  document.getElementById('reqCountVal').textContent = `${rows.length} signals`;
-  document.getElementById('reqSizeBytes').textContent = `${raw.length} bytes`;
-  document.getElementById('reqPrivacyVal').textContent = priv;
-  document.getElementById('reqYieldVal').textContent = `${rows.length} decoded`;
-  document.getElementById('reqSignalTableBody').innerHTML = rows.map(r => `<tr><td><code>${escapeHtmlSafe(r.k)}</code></td><td>${r.cat}</td><td><code>${escapeHtmlSafe(r.v)}</code></td><td><span class="audit-status ${r.s}">${r.s.toUpperCase()}</span></td><td>Decoded parameter</td></tr>`).join('');
-}
-
-// 6. SAVED BOOKMARKS
+// 4. SAVED BOOKMARKS
 function renderSavedBookmarks() {
   const bms = JSON.parse(localStorage.getItem('admax_bookmarks') || '[]');
   document.getElementById('labSavedCount').textContent = String(bms.length);
   document.getElementById('savedToolCount').textContent = String(bms.length);
   const el = document.getElementById('labSavedList');
   if (!bms.length) {
-    el.innerHTML = `<div class="state-panel"><p>No saved articles yet. Bookmark articles on Latest updates to view them here.</p><a href="index.html?tab=updates" class="btn-secondary">Browse Latest Updates</a></div>`;
+    el.innerHTML = `<div class="state-panel"><p>No saved articles yet. Bookmark articles on Latest AdTech News to view them here.</p><a href="index.html?tab=updates" class="btn-secondary">Browse Latest News</a></div>`;
     return;
   }
-  el.innerHTML = bms.map(id => `<div class="directive-item"><span>Saved Article ID: <code>${escapeHtmlSafe(id)}</code></span><a href="index.html?tab=updates" class="btn-quiet">View on Latest updates</a></div>`).join('');
+  el.innerHTML = bms.map(id => `<div class="directive-item"><span>Saved Article ID: <code>${escapeHtmlSafe(id)}</code></span><a href="index.html?tab=updates" class="btn-quiet">Open in Latest AdTech News</a></div>`).join('');
 }
 
 async function initLab() {
   try {
     const r = await fetch('./data/metrics.json?v=' + Date.now(), { signal: AbortSignal.timeout(10000) });
     if (r.ok) {
-      METRICS_DATA = await r.json();
-      if (METRICS_DATA?.meta?.as_of) {
-        document.getElementById('hdrDataAsOf').textContent = `Data as of ${METRICS_DATA.meta.as_of}`;
-      }
-      if (METRICS_DATA?.industry_references?.unified_floor_policy?.value) {
-        document.getElementById('calcAdvice').textContent = `Unified floor guidance: ${METRICS_DATA.industry_references.unified_floor_policy.value}`;
+      const metrics = await r.json();
+      if (metrics?.meta?.as_of) {
+        document.getElementById('hdrDataAsOf').textContent = `Data as of ${metrics.meta.as_of}`;
       }
     }
   } catch (e) {}
-  updatePrebidParams();
-  loadPrebidDemoStack();
-  updateYieldCalc();
-  loadSampleAdsTxt();
   resolveVastError();
   loadSampleRequest('gam');
   renderSavedBookmarks();
-
-  const pbBadge = document.getElementById('prebidLatestBadge');
-  if (pbBadge) pbBadge.textContent = 'Checking...';
-  try {
-    const url = METRICS_DATA?.industry_references?.prebid_releases_api?.value || 'https://api.github.com/repos/prebid/Prebid.js/releases/latest';
-    const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
-    if (r.ok) {
-      const rel = await r.json();
-      if (pbBadge) pbBadge.textContent = `${rel.tag_name} (${String(rel.published_at || '').slice(0, 10)})`;
-    } else if (pbBadge) {
-      pbBadge.textContent = 'No data (GitHub API unreachable)';
-    }
-  } catch (e) {
-    if (pbBadge) pbBadge.textContent = 'No data (GitHub API unreachable)';
-  }
 }
 initLab();
 </script>
