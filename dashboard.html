@@ -2295,6 +2295,76 @@ body.dark #calcAdvice {
   color: #CBD5E1 !important;
 }
 
+/* Request & Signal Inspector */
+.req-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+@media (max-width: 900px) {
+  .req-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.req-kpi-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.14);
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+.req-kpi-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.req-kpi-val {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0F172A;
+}
+.req-kpi-sub {
+  font-size: 10px;
+  color: #64748B;
+  margin-top: 2px;
+}
+.req-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.req-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.1);
+}
+.req-check-item.pass { border-left: 3px solid #16A34A; }
+.req-check-item.warn { border-left: 3px solid #D97706; }
+.req-check-item.fail { border-left: 3px solid #EF4444; }
+.req-kv-box {
+  background: rgba(99, 102, 241, 0.04);
+  border: 1px solid rgba(99, 102, 241, 0.14);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+body.dark .req-kpi-card, body.dark .req-check-item {
+  background: #1E293B;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+}
+body.dark .req-kpi-val { color: #F8FAFC; }
+body.dark .req-kpi-lbl, body.dark .req-kpi-sub { color: #94A3B8; }
+body.dark .req-kv-box {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(99, 102, 241, 0.25);
+}
+
 
 
 /* ===== NEWS DETAIL MODAL ===== */
@@ -3331,6 +3401,10 @@ body.dark .modal-btn.link:hover {
               📺 VAST/VPAID Resolver
               <span class="tool-menu-sub">Decode video ad errors</span>
             </div>
+            <div class="tool-menu-item" data-tool="request" onclick="selectTool('request')">
+              📡 Request & Signal Check
+              <span class="tool-menu-sub">Audit ad tags & OpenRTB</span>
+            </div>
           </div>
           <div class="tool-content">
             <!-- Ads.txt Auditor -->
@@ -3584,6 +3658,70 @@ body.dark .modal-btn.link:hover {
                 <div style="font-size:12px;line-height:1.55"><strong>AdOps Action Plan:</strong><div id="vastErrFix" style="margin-top:4px">...</div></div>
                 <div>
                   <button class="tool-btn-sec" onclick="askRiaAboutVast()">💬 Ask Ria How to Debug This Code</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ad Request & Signal Inspector -->
+            <div class="tool-pane" id="tool-request">
+              <div class="tool-title">Ad Request & Signal Inspector</div>
+              <div class="tool-guide-box">
+                <strong>Why this matters:</strong> Paste any GAM ad request URL, VAST tag URL, or OpenRTB JSON bid request. This tool automatically decodes every parameter, calculates size/floor/latency metrics, and checks critical privacy (GDPR/CCPA/GPP) and identity (UID2/ID5/PPID) signals.
+                <div class="tool-guide-steps">
+                  <span class="tool-step-pill">1. Load a sample request or paste from DevTools</span>
+                  <span class="tool-step-pill">2. Click Inspect & Check Signals</span>
+                  <span class="tool-step-pill">3. Review score, flags & decoded values</span>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:6px">
+                <label>Paste Ad Request URL, Query String, or OpenRTB JSON Bid Request</label>
+                <textarea id="reqInspectorInput" class="form-control" rows="5" placeholder="https://securepubads.g.doubleclick.net/gampad/ads?iu=/12345/home&sz=300x250|728x90&gdpr=1&gdpr_consent=..."></textarea>
+              </div>
+              <div class="tool-btn-row">
+                <button class="tool-btn" onclick="inspectAdRequest()">🔍 Inspect & Check Signals</button>
+                <button class="tool-btn-sec" onclick="loadSampleRequest('gam')">📄 Sample GAM Request</button>
+                <button class="tool-btn-sec" onclick="loadSampleRequest('vast')">🎬 Sample VAST Tag</button>
+                <button class="tool-btn-sec" onclick="loadSampleRequest('ortb')">⚡ Sample OpenRTB JSON</button>
+                <button class="tool-btn-sec" onclick="askRiaAboutRequest()">💬 Ask Ria to Diagnose</button>
+              </div>
+              <div id="reqInspectorResults" class="audit-results" style="display:none">
+                <div class="req-kpi-grid">
+                  <div class="req-kpi-card">
+                    <div class="req-kpi-lbl">Signal Health Score</div>
+                    <div class="req-kpi-val" id="reqScoreVal">0/100</div>
+                    <div class="req-kpi-sub" id="reqTypeVal">—</div>
+                  </div>
+                  <div class="req-kpi-card">
+                    <div class="req-kpi-lbl">Signals & Payload</div>
+                    <div class="req-kpi-val" id="reqCountVal">0 signals</div>
+                    <div class="req-kpi-sub" id="reqSizeBytes">0 bytes</div>
+                  </div>
+                  <div class="req-kpi-card">
+                    <div class="req-kpi-lbl">Privacy Compliance</div>
+                    <div class="req-kpi-val" id="reqPrivacyVal">—</div>
+                    <div class="req-kpi-sub" id="reqPrivacySub">GDPR · CCPA · GPP</div>
+                  </div>
+                  <div class="req-kpi-card">
+                    <div class="req-kpi-lbl">Sizes & Yield Signals</div>
+                    <div class="req-kpi-val" id="reqYieldVal">—</div>
+                    <div class="req-kpi-sub" id="reqIdentitySub">Identity · Floors</div>
+                  </div>
+                </div>
+
+                <div class="req-check-list" id="reqChecksList"></div>
+
+                <div class="req-kv-box" id="reqCustomKvWrap" style="display:none">
+                  <div style="font-size:10.5px;font-weight:700;color:#4F46E5;text-transform:uppercase;margin-bottom:6px">Decoded Custom Key-Values (cust_params / Targeting)</div>
+                  <div id="reqCustomKvList" class="tool-chip-row"></div>
+                </div>
+
+                <div class="audit-table-wrap" style="max-height:290px">
+                  <table class="audit-table">
+                    <thead>
+                      <tr><th style="width:125px">Signal / Field</th><th style="width:95px">Category</th><th>Decoded Value</th><th style="width:75px">Check</th><th>Signal Details</th></tr>
+                    </thead>
+                    <tbody id="reqSignalTableBody"></tbody>
+                  </table>
                 </div>
               </div>
             </div>
@@ -4293,6 +4431,7 @@ async function init() {
   if (typeof updateYieldCalc === 'function') updateYieldCalc();
   if (typeof loadSampleAdsTxt === 'function') loadSampleAdsTxt();
   if (typeof resolveVastError === 'function') resolveVastError();
+  if (typeof loadSampleRequest === 'function') loadSampleRequest('gam');
 }
 setTimeout(init, 100);
 
@@ -5691,6 +5830,432 @@ function resolveVastError() {
   if (plain) plain.textContent = info.plain;
   if (cause) cause.innerHTML = info.cause;
   if (fix) fix.innerHTML = info.fix;
+}
+
+// --- 5. AD REQUEST & SIGNAL INSPECTOR ---
+const REQ_SAMPLE_INPUTS = {
+  gam: 'https://securepubads.g.doubleclick.net/gampad/ads?iu=/21849154/homepage_atf&sz=300x250%7C728x90%7C300x600&gdfp_req=1&env=iframe&unviewed_position_start=1&url=https%3A%2F%2Fnews.example.com%2Fmarkets&gdpr=1&gdpr_consent=CP12345ConsentToken&us_privacy=1YNN&ppid=user_hashed_9a82b1&bidfloor=1.85&cust_params=pos%3Datf%26section%3Dfinance%26tier%3Dpremium&correlator=849201748291',
+  vast: 'http://pubads.g.doubleclick.net/gampad/ads?iu=/21849154/video_preroll&sz=640x480&output=vast&vpos=preroll&plcmt=1&min_ad_duration=5000&max_ad_duration=30000&gdpr=1&gdpr_consent=&url=https%3A%2F%2Fnews.example.com%2Fwatch',
+  ortb: JSON.stringify({
+    id: "req-99418a2",
+    at: 1,
+    tmax: 1200,
+    imp: [{
+      id: "1",
+      tagid: "div-gpt-ad-home-atf",
+      bidfloor: 2.75,
+      bidfloorcur: "USD",
+      banner: { format: [{ w: 300, h: 250 }, { w: 728, h: 90 }] }
+    }],
+    site: {
+      domain: "news.example.com",
+      page: "https://news.example.com/tech/adtech-2026",
+      cat: ["IAB19", "IAB13"]
+    },
+    device: {
+      ua: "Mozilla/5.0 Chrome/131.0",
+      ip: "203.0.113.10"
+    },
+    user: {
+      ext: {
+        consent: "CP12345ConsentToken",
+        eids: [
+          { source: "uidapi.com", uids: [{ id: "UID2-token-abc" }] },
+          { source: "id5-sync.com", uids: [{ id: "ID5-token-xyz" }] }
+        ]
+      }
+    },
+    regs: {
+      ext: { gdpr: 1, us_privacy: "1YNN" }
+    },
+    source: {
+      ext: { schain: { complete: 1, ver: "1.0", nodes: [{ asi: "magnite.com", sid: "1001", hp: 1 }] } }
+    }
+  }, null, 2)
+};
+
+const REQ_SIGNAL_CATALOG = {
+  iu: { cat: 'Inventory', desc: 'GAM Ad Unit path targeted by this request' },
+  slotname: { cat: 'Inventory', desc: 'Ad slot name or placement identifier' },
+  tagid: { cat: 'Inventory', desc: 'Placement / ad tag identifier' },
+  'imp.tagid': { cat: 'Inventory', desc: 'OpenRTB impression placement ID' },
+  sz: { cat: 'Inventory', desc: 'Requested creative pixel dimensions' },
+  sizes: { cat: 'Inventory', desc: 'Supported creative sizes list' },
+  bidfloor: { cat: 'Pricing', desc: 'Minimum clearing CPM price floor' },
+  bidfloorcur: { cat: 'Pricing', desc: 'Floor price currency code (e.g. USD)' },
+  at: { cat: 'Pricing', desc: 'Auction type (1=First Price, 2=Second Price)' },
+  tmax: { cat: 'Technical', desc: 'Maximum auction timeout budget (ms)' },
+  correlator: { cat: 'Technical', desc: 'Random cache-buster / page-view ID for roadblocks' },
+  gdfp_req: { cat: 'Technical', desc: 'Confirms standard Google Ad Manager request' },
+  output: { cat: 'Technical', desc: 'Response format (e.g. vast, xml_vast4, json)' },
+  vpos: { cat: 'Video', desc: 'Video ad pod position (preroll, midroll, postroll)' },
+  plcmt: { cat: 'Video', desc: 'OpenRTB/IAB video placement type (1=Instream, 4=Standalone)' },
+  min_ad_duration: { cat: 'Video', desc: 'Minimum allowed video ad length (ms)' },
+  max_ad_duration: { cat: 'Video', desc: 'Maximum allowed video ad length (ms)' },
+  gdpr: { cat: 'Privacy', desc: 'GDPR applies flag (1=Yes, 0=No)' },
+  gdpr_consent: { cat: 'Privacy', desc: 'IAB TCF v2 consent string passed to DSPs' },
+  us_privacy: { cat: 'Privacy', desc: 'US Privacy / CCPA 4-char signal (e.g. 1YNN)' },
+  gpp: { cat: 'Privacy', desc: 'IAB Global Privacy Platform consent string' },
+  gpp_sid: { cat: 'Privacy', desc: 'Active GPP jurisdiction section IDs' },
+  npa: { cat: 'Privacy', desc: 'Non-personalized ads flag (1=NPA enabled)' },
+  tfcd: { cat: 'Privacy', desc: 'COPPA child-directed treatment flag' },
+  ppid: { cat: 'Identity', desc: 'Publisher Provided Identifier for cookieless frequency/targeting' },
+  ifa: { cat: 'Identity', desc: 'Mobile/CTV Advertising ID (IDFA/GAID/RIDA)' },
+  eids: { cat: 'Identity', desc: 'Extended IDs (UID2, ID5, SharedID, RampID)' },
+  cust_params: { cat: 'Targeting', desc: 'Custom GAM key-value targeting pairs' },
+  url: { cat: 'Supply', desc: 'Encoded publisher page URL for contextual & brand safety' },
+  page: { cat: 'Supply', desc: 'Publisher page URL in OpenRTB site object' },
+  domain: { cat: 'Supply', desc: 'Publisher domain sent for ads.txt verification' },
+  bundle: { cat: 'Supply', desc: 'Mobile/CTV app bundle ID for app-ads.txt checks' },
+  cat: { cat: 'Context', desc: 'IAB Content Taxonomy categories' },
+  schain: { cat: 'Supply', desc: 'SupplyChain object showing all reseller hops' },
+  ua: { cat: 'Device', desc: 'User-Agent string for browser/OS targeting' },
+  ip: { cat: 'Device', desc: 'Device IP used for geo-targeting & IVT filtering' }
+};
+
+function loadSampleRequest(kind) {
+  const input = document.getElementById('reqInspectorInput');
+  if (!input || !REQ_SAMPLE_INPUTS[kind]) return;
+  input.value = REQ_SAMPLE_INPUTS[kind];
+  inspectAdRequest();
+}
+
+function describeAdSize(w, h) {
+  const key = `${w}x${h}`;
+  const names = {
+    '300x250': 'Medium Rectangle',
+    '728x90': 'Leaderboard',
+    '300x600': 'Half Page',
+    '970x250': 'Billboard',
+    '320x50': 'Mobile Banner',
+    '160x600': 'Wide Skyscraper',
+    '640x480': 'Video Player SD',
+    '1280x720': 'Video/CTV HD',
+    '1920x1080': 'Video/CTV Full HD'
+  };
+  return names[key] ? `${key} (${names[key]})` : key;
+}
+
+function flattenRequestJson(obj, prefix = '', out = {}) {
+  if (!obj || typeof obj !== 'object') return out;
+  if (Array.isArray(obj)) {
+    out[prefix] = obj;
+    return out;
+  }
+  Object.entries(obj).forEach(([k, v]) => {
+    const path = prefix ? `${prefix}.${k}` : k;
+    if (v !== null && typeof v === 'object' && !Array.isArray(v)) {
+      flattenRequestJson(v, path, out);
+    } else {
+      out[path] = v;
+    }
+  });
+  return out;
+}
+
+function getSignalMeta(key) {
+  const lower = key.toLowerCase();
+  if (REQ_SIGNAL_CATALOG[lower]) return REQ_SIGNAL_CATALOG[lower];
+  const leaf = lower.split('.').pop();
+  if (REQ_SIGNAL_CATALOG[leaf]) return REQ_SIGNAL_CATALOG[leaf];
+  if (lower.includes('gdpr') || lower.includes('privacy') || lower.includes('gpp') || lower.includes('coppa')) {
+    return { cat: 'Privacy', desc: 'Privacy & regulatory compliance signal' };
+  }
+  if (lower.includes('eid') || lower.includes('uid') || lower.includes('id5') || lower.includes('ppid') || lower.includes('ifa')) {
+    return { cat: 'Identity', desc: 'Addressability / user identity signal' };
+  }
+  if (lower.includes('floor') || lower.includes('cpm')) {
+    return { cat: 'Pricing', desc: 'Floor price or yield signal' };
+  }
+  return { cat: 'Technical', desc: 'Custom or transport request parameter' };
+}
+
+function formatSignalValue(val) {
+  if (val === null || val === undefined || val === '') return '(empty)';
+  if (typeof val === 'object') {
+    const s = JSON.stringify(val);
+    return s.length > 90 ? s.slice(0, 87) + '...' : s;
+  }
+  const s = String(val);
+  return s.length > 110 ? s.slice(0, 107) + '...' : s;
+}
+
+let lastRequestInspectionSummary = '';
+
+function inspectAdRequest() {
+  const raw = (document.getElementById('reqInspectorInput')?.value || '').trim();
+  const resWrap = document.getElementById('reqInspectorResults');
+  if (!raw) {
+    if (resWrap) resWrap.style.display = 'none';
+    return;
+  }
+  if (resWrap) resWrap.style.display = 'flex';
+
+  const bytes = raw.length;
+  const rows = [];
+  const checks = [];
+  let reqType = 'Ad Request URL';
+  let sizesList = [];
+  let customKvs = [];
+  let hasPrivacySignal = false;
+  let privacyOk = true;
+  let hasIdentity = false;
+  let floorVal = null;
+  let tmaxVal = null;
+  let hasHttps = true;
+  let score = 100;
+
+  if (raw.startsWith('{')) {
+    try {
+      const json = JSON.parse(raw);
+      reqType = (json.imp && (json.site || json.app)) ? 'OpenRTB Bid Request JSON' : 'JSON Ad Request Payload';
+      const flat = flattenRequestJson(json);
+
+      Object.entries(flat).forEach(([k, v]) => {
+        const meta = getSignalMeta(k);
+        let status = 'valid';
+        let note = meta.desc;
+        if (v === '' || v === null) {
+          status = 'warning';
+          note = 'Empty value sent for this signal.';
+        }
+        rows.push({ key: k, cat: meta.cat, val: formatSignalValue(v), status, note });
+      });
+
+      if (Array.isArray(json.imp)) {
+        json.imp.forEach(imp => {
+          if (imp.bidfloor !== undefined) floorVal = `${imp.bidfloor} ${imp.bidfloorcur || 'USD'}`;
+          if (imp.banner && Array.isArray(imp.banner.format)) {
+            imp.banner.format.forEach(f => {
+              if (f.w && f.h) sizesList.push(describeAdSize(f.w, f.h));
+            });
+          } else if (imp.banner && imp.banner.w && imp.banner.h) {
+            sizesList.push(describeAdSize(imp.banner.w, imp.banner.h));
+          } else if (imp.video && imp.video.w && imp.video.h) {
+            sizesList.push(describeAdSize(imp.video.w, imp.video.h));
+          }
+        });
+      }
+      if (json.tmax !== undefined) tmaxVal = Number(json.tmax);
+      const gdprVal = json.regs?.ext?.gdpr ?? json.regs?.gdpr;
+      const tcfVal = json.user?.ext?.consent;
+      const uspVal = json.regs?.ext?.us_privacy;
+      const gppVal = json.regs?.ext?.gpp || json.regs?.gpp;
+      if (gdprVal !== undefined || uspVal || gppVal) hasPrivacySignal = true;
+      if (Number(gdprVal) === 1 && !tcfVal) {
+        privacyOk = false;
+        score -= 20;
+        checks.push({ level: 'warn', text: '<strong>GDPR Consent Gap:</strong> <code>regs.ext.gdpr = 1</code> is set, but <code>user.ext.consent</code> (TCF string) is missing in this payload.' });
+      }
+      if (json.user?.ext?.eids?.length || json.user?.buyeruid || json.device?.ifa) {
+        hasIdentity = true;
+      }
+      if (json.source?.ext?.schain) {
+        checks.push({ level: 'pass', text: '<strong>SupplyChain (schain) Present:</strong> Buyers can verify reseller hops cleanly.' });
+      } else {
+        score -= 8;
+        checks.push({ level: 'warn', text: '<strong>Missing SupplyChain (schain):</strong> Adding <code>source.ext.schain</code> improves SPO bid trust.' });
+      }
+      if (json.site?.cat?.length) {
+        customKvs = json.site.cat.map(c => `IAB Cat: ${c}`);
+      }
+    } catch (e) {
+      reqType = 'Invalid JSON';
+      score = 20;
+      checks.push({ level: 'fail', text: `<strong>JSON Syntax Error:</strong> ${escapeHtmlSafe(e.message)}` });
+    }
+  } else {
+    let basePath = '';
+    let queryStr = raw;
+    if (/^https?:\/\//i.test(raw)) {
+      if (raw.toLowerCase().startsWith('http://')) {
+        hasHttps = false;
+        score -= 15;
+        checks.push({ level: 'fail', text: '<strong>Insecure HTTP Endpoint:</strong> Request uses <code>http://</code> instead of <code>https://</code>, risking mixed-content browser blocks and SSP rejections.' });
+      } else {
+        checks.push({ level: 'pass', text: '<strong>HTTPS Transport Verified:</strong> Request uses secure <code>https://</code> protocol.' });
+      }
+      const qIdx = raw.indexOf('?');
+      basePath = qIdx >= 0 ? raw.slice(0, qIdx) : raw;
+      queryStr = qIdx >= 0 ? raw.slice(qIdx + 1) : '';
+    } else if (raw.includes('?')) {
+      const qIdx = raw.indexOf('?');
+      basePath = raw.slice(0, qIdx);
+      queryStr = raw.slice(qIdx + 1);
+    }
+
+    const params = new URLSearchParams(queryStr);
+    const paramMap = {};
+    for (const [k, v] of params.entries()) {
+      paramMap[k] = v;
+      const meta = getSignalMeta(k);
+      let status = 'valid';
+      let note = meta.desc;
+      if (!v) {
+        status = 'warning';
+        note = `Empty value for "${escapeHtmlSafe(k)}".`;
+      }
+      rows.push({ key: k, cat: meta.cat, val: formatSignalValue(v), status, note });
+    }
+
+    const lowUrl = (basePath + ' ' + queryStr).toLowerCase();
+    if (lowUrl.includes('output=vast') || paramMap.vpos || paramMap.max_ad_duration) reqType = 'VAST Video Tag Request';
+    else if (lowUrl.includes('gampad') || paramMap.iu || paramMap.gdfp_req) reqType = 'GAM / AdX Ad Request';
+    else reqType = 'Query Parameter Ad Request';
+
+    if (paramMap.sz || paramMap.sizes) {
+      const rawSz = paramMap.sz || paramMap.sizes;
+      sizesList = rawSz.split(/[|,]/).filter(Boolean).map(s => {
+        const parts = s.trim().toLowerCase().split('x').map(Number);
+        return (parts.length === 2 && parts[0] && parts[1]) ? describeAdSize(parts[0], parts[1]) : s.trim();
+      });
+    }
+    if (paramMap.cust_params) {
+      const cp = new URLSearchParams(paramMap.cust_params);
+      for (const [ck, cv] of cp.entries()) {
+        customKvs.push(`${ck} = ${cv}`);
+      }
+    }
+    if (paramMap.bidfloor !== undefined) floorVal = `$${paramMap.bidfloor}`;
+    if (paramMap.tmax !== undefined) tmaxVal = Number(paramMap.tmax);
+
+    if (paramMap.gdpr !== undefined || paramMap.us_privacy !== undefined || paramMap.gpp !== undefined || paramMap.npa !== undefined) {
+      hasPrivacySignal = true;
+    }
+    if (paramMap.gdpr === '1' && !paramMap.gdpr_consent) {
+      privacyOk = false;
+      score -= 22;
+      checks.push({ level: 'fail', text: '<strong>Missing GDPR Consent String:</strong> <code>gdpr=1</code> is active, but <code>gdpr_consent</code> is empty. DSPs will treat traffic as unconsented and withhold personalized bids.' });
+    } else if (paramMap.gdpr === '1' && paramMap.gdpr_consent) {
+      checks.push({ level: 'pass', text: '<strong>GDPR Signal Complete:</strong> Both <code>gdpr=1</code> and consent token are present.' });
+    }
+
+    if (paramMap.us_privacy && !/^[1][YN-]{3}$/i.test(paramMap.us_privacy)) {
+      privacyOk = false;
+      score -= 10;
+      checks.push({ level: 'warn', text: `<strong>Invalid US Privacy Format:</strong> <code>us_privacy=${escapeHtmlSafe(paramMap.us_privacy)}</code> should be a 4-char IAB string (e.g. <code>1YNN</code>).` });
+    }
+
+    if (paramMap.ppid || paramMap.ifa || paramMap.uid2 || paramMap.id5 || paramMap.eids) {
+      hasIdentity = true;
+    }
+    if (paramMap.output === 'vast' && (!paramMap.min_ad_duration || !paramMap.max_ad_duration)) {
+      score -= 8;
+      checks.push({ level: 'warn', text: '<strong>Video Duration Bounds Missing:</strong> VAST request lacks <code>min_ad_duration</code> or <code>max_ad_duration</code>, increasing risk of VAST 202 duration errors.' });
+    }
+    if (bytes > 2048) {
+      score -= 10;
+      checks.push({ level: 'warn', text: `<strong>URL Length Risk (${bytes} bytes):</strong> Requests over 2,048 bytes risk truncation in some proxies/browsers. Trim oversized <code>cust_params</code>.` });
+    }
+  }
+
+  if (sizesList.length > 0) {
+    checks.push({ level: 'pass', text: `<strong>Ad Sizes Parsed (${sizesList.length}):</strong> ${escapeHtmlSafe(sizesList.join(', '))}.` });
+  } else if (rows.length > 0) {
+    score -= 15;
+    checks.push({ level: 'warn', text: '<strong>Missing Size Signal:</strong> No <code>sz</code> or <code>banner.format</code> dimensions detected.' });
+  }
+
+  if (!hasPrivacySignal && rows.length > 0) {
+    score -= 12;
+    checks.push({ level: 'warn', text: '<strong>No Privacy Signals Found:</strong> Missing GDPR, US Privacy, or GPP parameters; ensure CMP integration runs before ad call.' });
+  }
+
+  if (hasIdentity) {
+    checks.push({ level: 'pass', text: '<strong>Cookieless / Identity Signal Active:</strong> Detected PPID, EIDs, or IFA for stronger buyer match rates.' });
+  } else if (rows.length > 0) {
+    score -= 10;
+    checks.push({ level: 'warn', text: '<strong>No Identity Tokens Found:</strong> Consider adding PPID, UID2, or ID5 to protect CPMs on cookieless browsers.' });
+  }
+
+  if (tmaxVal !== null) {
+    if (tmaxVal < 800) {
+      score -= 8;
+      checks.push({ level: 'warn', text: `<strong>Tight Timeout (${tmaxVal}ms):</strong> Low <code>tmax</code> can drop valid SSP responses; 1000–1200ms is recommended.` });
+    } else {
+      checks.push({ level: 'pass', text: `<strong>Healthy Auction Timeout:</strong> <code>tmax = ${tmaxVal}ms</code>.` });
+    }
+  }
+
+  score = Math.max(0, Math.min(100, score));
+  const scoreColor = score >= 85 ? '#16A34A' : score >= 65 ? '#D97706' : '#EF4444';
+
+  const scoreEl = document.getElementById('reqScoreVal');
+  if (scoreEl) {
+    scoreEl.textContent = `${score}/100`;
+    scoreEl.style.color = scoreColor;
+  }
+  const typeEl = document.getElementById('reqTypeVal');
+  if (typeEl) typeEl.textContent = reqType;
+
+  const countEl = document.getElementById('reqCountVal');
+  if (countEl) countEl.textContent = `${rows.length} signals`;
+  const bytesEl = document.getElementById('reqSizeBytes');
+  if (bytesEl) bytesEl.textContent = `${bytes.toLocaleString()} bytes`;
+
+  const privEl = document.getElementById('reqPrivacyVal');
+  if (privEl) {
+    privEl.textContent = !hasPrivacySignal ? 'Missing' : privacyOk ? 'Compliant' : 'Incomplete';
+    privEl.style.color = !hasPrivacySignal ? '#D97706' : privacyOk ? '#16A34A' : '#EF4444';
+  }
+  const privSubEl = document.getElementById('reqPrivacySub');
+  if (privSubEl) {
+    const activePriv = rows.filter(r => r.cat === 'Privacy').map(r => r.key.split('.').pop());
+    privSubEl.textContent = activePriv.length ? activePriv.join(' · ') : 'No GDPR/CCPA/GPP';
+  }
+
+  const yieldEl = document.getElementById('reqYieldVal');
+  if (yieldEl) {
+    yieldEl.textContent = `${sizesList.length} size${sizesList.length === 1 ? '' : 's'}${floorVal ? ' · Floor ' + floorVal : ''}`;
+  }
+  const idSubEl = document.getElementById('reqIdentitySub');
+  if (idSubEl) {
+    const parts = [];
+    parts.push(hasIdentity ? 'Identity: Active' : 'Identity: None');
+    if (customKvs.length) parts.push(`${customKvs.length} targeting tags`);
+    idSubEl.textContent = parts.join(' · ');
+  }
+
+  const checksEl = document.getElementById('reqChecksList');
+  if (checksEl) {
+    checksEl.innerHTML = checks.map(c => `
+      <div class="req-check-item ${c.level}">
+        <span>${c.level === 'pass' ? '✅' : c.level === 'warn' ? '⚠️' : '🔴'}</span>
+        <div>${c.text}</div>
+      </div>
+    `).join('');
+  }
+
+  const kvWrap = document.getElementById('reqCustomKvWrap');
+  const kvList = document.getElementById('reqCustomKvList');
+  if (kvWrap && kvList) {
+    if (customKvs.length > 0) {
+      kvWrap.style.display = 'block';
+      kvList.innerHTML = customKvs.map(kv => `<span class="tool-chip">${escapeHtmlSafe(kv)}</span>`).join('');
+    } else {
+      kvWrap.style.display = 'none';
+    }
+  }
+
+  const tbody = document.getElementById('reqSignalTableBody');
+  if (tbody) {
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td style="font-family:monospace;font-weight:700;font-size:10.5px">${escapeHtmlSafe(r.key)}</td>
+        <td><span class="audit-status valid" style="background:rgba(99,102,241,0.08);color:#4F46E5">${escapeHtmlSafe(r.cat)}</span></td>
+        <td style="font-family:monospace;font-size:10px;word-break:break-all">${escapeHtmlSafe(r.val)}</td>
+        <td><span class="audit-status ${r.status}">${r.status === 'valid' ? 'OK' : 'WARN'}</span></td>
+        <td>${r.note}</td>
+      </tr>
+    `).join('');
+  }
+
+  lastRequestInspectionSummary = `Type: ${reqType}, Score: ${score}/100, Signals: ${rows.length}, Sizes: ${sizesList.join(', ') || 'none'}, Privacy: ${privacyOk ? 'OK' : 'Incomplete'}, Identity: ${hasIdentity ? 'Yes' : 'Missing'}. Flags: ${checks.filter(c => c.level !== 'pass').map(c => c.text.replace(/<[^>]+>/g, '')).join(' | ') || 'None'}`;
+}
+
+function askRiaAboutRequest() {
+  if (!lastRequestInspectionSummary) inspectAdRequest();
+  askRiaAbout(`Diagnose this ad request inspection and tell me what signals are missing or hurting yield:\n${lastRequestInspectionSummary}`);
 }
 
 loadNews();
