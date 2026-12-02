@@ -140,14 +140,23 @@
         </div>
       </section>
 
-      <!-- TAB 2: INDUSTRY TRENDS -->
+      <!-- TAB 2: INDUSTRY TRENDS (PLAIN-ENGLISH EXECUTIVE VIEW) -->
       <section class="tab-pane" id="pane-trends" role="tabpanel" aria-labelledby="tabTrendsBtn">
-        <section aria-label="Key verified market indicators" style="margin-bottom:var(--space-5)">
-          <div class="section-hdr">
-            <h2 class="sec-lbl">Verified Benchmark Snapshot (Q1–Q4 2026)</h2>
-            <span class="sec-sub" id="snapshotMeta">Loaded from data/industry_trends.json</span>
+        <div class="exec-intro">
+          <div>
+            <h2 class="sec-lbl">How ad prices moved across 2026</h2>
+            <p>CPM (cost per 1,000 ad views) is the standard price paid by advertisers—or earned by publishers—per thousand views shown. All prices below are in dollars ($).</p>
           </div>
-          <div class="kpi-grid" id="summaryKpiGrid">
+          <div class="exec-legend" aria-label="Chart color legend">
+            <span class="legend-item"><span class="legend-swatch buyer" aria-hidden="true"></span> Buyer side</span>
+            <span class="legend-item"><span class="legend-swatch publisher" aria-hidden="true"></span> Publisher side</span>
+            <span class="legend-item"><span class="legend-swatch missing" aria-hidden="true"></span> No verified figure</span>
+          </div>
+        </div>
+
+        <!-- 1. HEADLINE STRIP (4 plain cards) -->
+        <section aria-label="Key 2026 takeaways">
+          <div class="headline-strip" id="headlineStrip">
             <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
             <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
             <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
@@ -155,145 +164,73 @@
           </div>
         </section>
 
-        <section id="industryTrendsSection" aria-label="Industry trends by quarter and channel">
+        <!-- 2. CHANNEL CHARTS -->
+        <section id="industryTrendsSection" aria-label="2026 ad price trends by channel">
           <div class="section-hdr">
             <div>
-              <h2 class="sec-lbl">Industry Trends, Q1 to Q4 2026</h2>
-              <p class="sec-sub">Only verified records from <code>data/industry_trends.json</code>. Conflicting figures appear side by side.</p>
-            </div>
-            <span class="sec-sub" id="trendsVisibleCount">0 records</span>
-          </div>
-
-          <div class="filter-toolbar">
-            <div class="quarter-tabs" role="tablist" aria-label="Quarter filter" id="quarterTabs">
-              <button type="button" class="f-btn active" role="tab" aria-selected="true" data-quarter="ALL" onclick="setQuarterFilter('ALL', this)">All Quarters</button>
-              <button type="button" class="f-btn" role="tab" aria-selected="false" data-quarter="Q1" onclick="setQuarterFilter('Q1', this)">Q1</button>
-              <button type="button" class="f-btn" role="tab" aria-selected="false" data-quarter="Q2" onclick="setQuarterFilter('Q2', this)">Q2</button>
-              <button type="button" class="f-btn" role="tab" aria-selected="false" data-quarter="Q3" onclick="setQuarterFilter('Q3', this)">Q3</button>
-              <button type="button" class="f-btn" role="tab" aria-selected="false" data-quarter="Q4" onclick="setQuarterFilter('Q4', this)">Q4 (to date)</button>
-            </div>
-
-            <div class="quarter-tabs" role="group" aria-label="Channel filter" id="channelFilters">
-              <button type="button" class="f-btn active" data-channel="ALL" onclick="setChannelFilter('ALL', this)">All</button>
-              <button type="button" class="f-btn" data-channel="CTV" onclick="setChannelFilter('CTV', this)">CTV</button>
-              <button type="button" class="f-btn" data-channel="Display" onclick="setChannelFilter('Display', this)">Display</button>
-              <button type="button" class="f-btn" data-channel="Video" onclick="setChannelFilter('Video', this)">Video</button>
-              <button type="button" class="f-btn" data-channel="Mobile app" onclick="setChannelFilter('Mobile app', this)">Mobile app</button>
-              <button type="button" class="f-btn" data-channel="Upfront" onclick="setChannelFilter('Upfront', this)">Upfront</button>
-              <button type="button" class="f-btn" data-channel="All programmatic" onclick="setChannelFilter('All programmatic', this)">All programmatic</button>
+              <h2 class="sec-lbl">Channel Trends (Q1 to Q4 2026)</h2>
+              <p class="sec-sub">Only verified values are plotted. Missing quarters are left empty—never estimated or filled in.</p>
             </div>
           </div>
-
-          <div id="trendsContainer" class="trends-grid" aria-live="polite">
-            <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line med"></div></div>
-            <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line med"></div></div>
+          <div id="channelChartsGrid" class="channel-charts-grid" aria-live="polite">
+            <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
+            <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
           </div>
         </section>
 
-        <section id="q4OutlookSection" aria-label="Q4 2026 outlook forecast" style="margin-bottom:var(--space-5)">
-          <div class="section-hdr">
-            <div>
-              <h2 class="sec-lbl">Q4 2026 Outlook</h2>
-              <p class="sec-sub" id="forecastMethodText">Forecast = Q3 base (one named source per channel) x (1 + seasonal lift assumption)</p>
-            </div>
-            <span class="status-badge status-warning" id="forecastDisclaimerBadge">Forecast, not a published figure.</span>
-          </div>
-
-          <div id="forecastCardsGrid" class="forecast-grid">
+        <!-- 3. THE TRADE DESK REVENUE CARD -->
+        <section id="ttdRevenueSection" aria-label="The Trade Desk quarterly revenue">
+          <div class="ttd-card" id="ttdRevenueCard">
             <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
           </div>
+        </section>
 
-          <div class="method-card" style="margin-bottom:var(--space-4)">
-            <div class="section-hdr" style="margin-bottom:var(--space-2)">
-              <h3 class="sec-lbl">Forecast Accuracy (data/forecast_log.json)</h3>
-              <span class="status-badge status-info" id="forecastUpdatedLbl">Updated 2026-12-03</span>
-            </div>
-            <div class="audit-table-wrap">
-              <table class="audit-table" id="forecastAccuracyTable">
-                <thead>
-                  <tr>
-                    <th scope="col" tabindex="0" onclick="sortTableByCol('forecastAccuracyTable', 0)">Channel</th>
-                    <th scope="col" tabindex="0" onclick="sortTableByCol('forecastAccuracyTable', 1)">Period</th>
-                    <th scope="col" tabindex="0" onclick="sortTableByCol('forecastAccuracyTable', 2)">Forecast Base / Range</th>
-                    <th scope="col" tabindex="0" onclick="sortTableByCol('forecastAccuracyTable', 3)">Actual Loaded</th>
-                    <th scope="col" tabindex="0" onclick="sortTableByCol('forecastAccuracyTable', 4)">Error (Actual - Forecast %)</th>
-                  </tr>
-                </thead>
-                <tbody id="forecastAccuracyBody">
-                  <tr><td colspan="5">No sourced October or November 2026 actuals logged in data/forecast_log.json yet.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
+        <!-- 4. Q4 2026 OUTLOOK -->
+        <section id="q4OutlookSection" aria-label="Q4 2026 outlook" style="margin-bottom:var(--space-4)">
           <div class="method-card">
-            <div class="section-hdr" style="margin-bottom:var(--space-1)">
-              <h3 class="sec-lbl">Operational Environment Notes (2026-12-03)</h3>
-              <span class="status-badge status-success">Unified Guidance</span>
+            <div class="section-hdr" style="margin-bottom:var(--space-2)">
+              <div>
+                <h2 class="sec-lbl" id="q4Headline">Q4 is still in progress. No October or November figures are verified yet.</h2>
+                <p class="sec-sub" id="forecastMethodText">Q4 estimate = Q3 value × seasonal lift from last year's November.</p>
+              </div>
+              <span class="status-badge status-warning" id="forecastDisclaimerBadge">Forecast, not a published figure.</span>
             </div>
-            <p class="trend-card-meta" id="cookieFactText"></p>
-            <p class="trend-card-meta" id="floorPolicyText"></p>
-            <p class="trend-card-meta">Prebid.js latest release (GitHub Releases API): <strong id="prebidLatestLbl">Checking...</strong></p>
-          </div>
-        </section>
-
-        <section id="getDataSection" aria-label="Download data and data dictionary" style="margin-bottom:var(--space-5)">
-          <div class="section-hdr">
-            <div>
-              <h2 class="sec-lbl">Get the Data</h2>
-              <p class="sec-sub" id="dataVersionMeta">Data version 2.0.0 · Last updated 2026-12-03</p>
-            </div>
-          </div>
-
-          <div class="method-card" style="margin-bottom:var(--space-3)">
-            <div class="export-bar">
-              <button type="button" class="btn-primary" onclick="downloadExport('current','csv')">Download Current View (CSV)</button>
-              <button type="button" class="btn-secondary" onclick="downloadExport('current','json')">Download Current View (JSON)</button>
-              <button type="button" class="btn-secondary" onclick="downloadExport('all','csv')">Download Whole Dataset (CSV)</button>
-              <button type="button" class="btn-secondary" onclick="downloadExport('all','json')">Download Whole Dataset (JSON)</button>
-              <button type="button" class="btn-quiet" onclick="downloadForecastLog()">Download Forecast Log (JSON)</button>
-            </div>
-            <div class="stable-links">
-              <span>Direct files:</span>
-              <a href="data/industry_trends.json" target="_blank" rel="noopener">data/industry_trends.json</a>
-              <a href="data/seasonality.json" target="_blank" rel="noopener">data/seasonality.json</a>
-              <a href="data/sources.json" target="_blank" rel="noopener">data/sources.json</a>
-              <a href="data/forecast_log.json" target="_blank" rel="noopener">data/forecast_log.json</a>
-              <a href="data/README.md" target="_blank" rel="noopener">data/README.md</a>
-            </div>
-
-            <h3 class="sec-lbl" style="margin-top:var(--space-2);margin-bottom:var(--space-2)">Data Dictionary (data/README.md)</h3>
-            <div class="audit-table-wrap">
-              <table class="audit-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Field</th>
-                    <th scope="col">Plain-Language Meaning</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td><code>id</code></td><td>Stable identifier for citing a metric or record (for example <code>ana_ctv_cpm</code>).</td></tr>
-                  <tr><td><code>channel</code></td><td>Market segment covered: CTV, Display, Video, Mobile app, Upfront, or All programmatic.</td></tr>
-                  <tr><td><code>metric</code></td><td>Exact statistic measured (for example Average CPM vs quality-adjusted TrueCPM).</td></tr>
-                  <tr><td><code>value</code> / <code>periods</code></td><td>Exact numeric value(s) keyed by named period — matches cards and CSV/JSON exports identically.</td></tr>
-                  <tr><td><code>unit</code></td><td>Measurement unit: USD, % YoY, % QoQ, % MoM, or Index (Q2 = 100).</td></tr>
-                  <tr><td><code>change</code> &amp; <code>change_basis</code></td><td>Comparison movement and its named period or comparison baseline.</td></tr>
-                  <tr><td><code>type</code></td><td>One of: <code>sourced</code>, <code>secondary</code>, <code>conflict</code>, <code>forecast</code>, <code>assumption</code>, <code>calculated</code>, or <code>no_data</code>.</td></tr>
-                  <tr><td><code>source</code>, <code>source_url</code>, <code>source_date</code></td><td>Publisher/research attribution, direct link, and release date.</td></tr>
-                  <tr><td><code>scope</code></td><td>Who the panel covers, sample size, and exclusions (prevents misreading across buyers/publishers).</td></tr>
-                </tbody>
-              </table>
+            <div id="forecastCardsGrid" class="channel-charts-grid" style="margin-bottom:0">
+              <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
             </div>
           </div>
         </section>
 
-        <section class="method-card" aria-label="Methodology and known conflicts">
-          <h2 class="sec-lbl" style="margin-bottom:var(--space-2)">Methodology &amp; Known Conflicts</h2>
-          <p class="trend-card-meta" style="margin-bottom:var(--space-2)"><strong>1. June 2026 DataBeat Conflict (<code>databeat_overall_yoy</code>):</strong> PPC Land and Playwire report DataBeat June 2026 US programmatic overall CPM at <strong>+51.0% YoY</strong>, while MediaPost summarizes the same dataset at <strong>+24.2% YoY</strong>. Both values and links are displayed side by side with a <code>Conflict</code> badge.</p>
-          <p class="trend-card-meta" style="margin-bottom:var(--space-2)"><strong>2. DataBeat vs AdRoll Display Difference:</strong> DataBeat tracks US exchange impressions YoY/MoM, while AdRoll tracks partial-quarter (Jul 1 – Sep 8, 2026) display prospecting campaigns using a separate panel methodology; they are never merged.</p>
-          <p class="trend-card-meta" style="margin-bottom:var(--space-2)"><strong>3. Singular Advertiser-Side Scope:</strong> Singular Q2 and Q3 metrics (including Global \$2.86, iOS +21.36%, Android +7.84%) reflect mobile app advertiser campaigns, not publisher in-app ad revenue.</p>
-          <p class="trend-card-meta"><strong>4. Secondary ANA Q4 2025 to Q1 2026 Figure (<code>ana_q4_2025_to_q1_2026</code>):</strong> Q4 2025 (\$5.55) to Q1 2026 (\$4.42, -20.36%) comes from Christoph Olivier Consulting citing ANA and is marked <code>Secondary</code> pending verification against the primary ANA report.</p>
+        <!-- 5. WHERE SOURCES DISAGREE -->
+        <section id="disagreementsSection" class="disagree-box" aria-label="Where sources disagree">
+          <h2 class="sec-lbl" style="margin-bottom:var(--space-2)">Where Sources Disagree</h2>
+          <div id="disagreementsBody"></div>
         </section>
+
+        <!-- 6. WHAT IS STILL MISSING -->
+        <section id="missingDataSection" class="missing-box" aria-label="What is still missing">
+          <h2 class="sec-lbl" style="margin-bottom:var(--space-1)">What Is Still Missing</h2>
+          <p class="sec-sub">We never replace missing periods with guesses. Below is each gap and where it is normally published:</p>
+          <ul class="missing-list" id="missingList"></ul>
+        </section>
+
+        <!-- 8. GET THE DATA (footer, one row) -->
+        <section id="getDataSection" class="get-data-row" aria-label="Get the chart data">
+          <div class="get-data-actions">
+            <button type="button" class="btn-primary" onclick="downloadExport('all','csv')">Download CSV</button>
+            <button type="button" class="btn-secondary" onclick="downloadExport('all','json')">Download JSON</button>
+            <a href="data/industry_trends.json" target="_blank" rel="noopener">data/industry_trends.json</a>
+            <a href="data/README.md" target="_blank" rel="noopener">Data dictionary (data/README.md)</a>
+          </div>
+          <span class="sec-sub" id="dataLastUpdatedNote">Last updated 2026-12-03.</span>
+        </section>
+
+        <!-- Operational Environment Reference (live Prebid & cookie policy kept concise) -->
+        <div class="method-card" style="margin-bottom:var(--space-4)">
+          <p class="trend-card-meta" id="cookieFactText"></p>
+          <p class="trend-card-meta" id="floorPolicyText"></p>
+          <p class="trend-card-meta">Prebid.js latest release (GitHub Releases API): <strong id="prebidLatestLbl">Checking...</strong></p>
+        </div>
       </section>
 
       <footer class="site-footer" aria-label="Site footer links">
@@ -593,14 +530,13 @@ function formatTrendCitation(rec) {
 }
 
 function buildExportDataset(mode) {
-  const visibleRecords = getFilteredTrendRecords();
-  const trendList = mode === 'current' ? visibleRecords : (TRENDS_DATA.records || []);
+  const trendList = TRENDS_DATA.records || [];
   const rows = [];
 
   trendList.forEach(r => {
     rows.push({
       id: r.id,
-      section: 'industry_trends',
+      section: r.id === 'ttd_quarterly_revenue' ? 'the_trade_desk_revenue' : 'industry_trends',
       channel: r.channel,
       metric: r.metric,
       value: r.display_value,
@@ -616,26 +552,24 @@ function buildExportDataset(mode) {
     });
   });
 
-  if (mode === 'all' || activeQuarter === 'ALL' || activeQuarter === 'Q4') {
-    FORECAST_ROWS.filter(fr => mode === 'all' || activeChannel === 'ALL' || fr.channel.toLowerCase().includes(activeChannel.toLowerCase())).forEach(fr => {
-      rows.push({
-        id: fr.id,
-        section: 'q4_2026_outlook',
-        channel: fr.channel,
-        metric: fr.metric,
-        value: fr.display_value,
-        unit: fr.unit,
-        period: fr.period,
-        change: fr.base_pct !== null && fr.base_pct !== undefined ? `Forecast +${fr.base_pct}% base` : fr.base_label,
-        change_basis: 'Forecast vs Q3 base (Assumption)',
-        type: fr.type === 'forecast' ? 'forecast' : fr.type,
-        source: fr.source,
-        source_url: fr.source_url,
-        source_date: fr.source_date,
-        scope: fr.scope
-      });
+  FORECAST_ROWS.forEach(fr => {
+    rows.push({
+      id: fr.id,
+      section: 'q4_2026_outlook',
+      channel: fr.channel,
+      metric: fr.metric,
+      value: fr.display_value,
+      unit: fr.unit,
+      period: fr.period,
+      change: fr.base_pct !== null && fr.base_pct !== undefined ? `Forecast +${fr.base_pct}% base` : fr.base_label,
+      change_basis: 'Q4 estimate vs Q3 base (Assumption)',
+      type: fr.type === 'forecast' ? 'forecast' : fr.type,
+      source: fr.source,
+      source_url: fr.source_url,
+      source_date: fr.source_date,
+      scope: fr.scope
     });
-  }
+  });
   return rows;
 }
 
@@ -659,12 +593,12 @@ function triggerDownload(filename, mime, content) {
 }
 
 function downloadExport(mode, fmt) {
-  const rows = buildExportDataset(mode);
+  const rows = buildExportDataset(mode || 'all');
   const stamp = TRENDS_DATA.data_as_of || '2026-12-03';
   if (fmt === 'csv') {
-    triggerDownload(`admax-trends-${mode}-${stamp}.csv`, 'text/csv;charset=utf-8;', toCsvString(rows));
+    triggerDownload(`admax-industry-trends-${stamp}.csv`, 'text/csv;charset=utf-8;', toCsvString(rows));
   } else {
-    triggerDownload(`admax-trends-${mode}-${stamp}.json`, 'application/json', JSON.stringify({ data_as_of: stamp, schema_version: '2.0.0', count: rows.length, rows }, null, 2));
+    triggerDownload(`admax-industry-trends-${stamp}.json`, 'application/json', JSON.stringify({ data_as_of: stamp, schema_version: TRENDS_DATA.schema_version || '2.1.0', count: rows.length, rows }, null, 2));
   }
 }
 
@@ -672,212 +606,657 @@ function downloadForecastLog() {
   triggerDownload('forecast_log.json', 'application/json', JSON.stringify(FORECAST_LOG, null, 2));
 }
 
-function getFilteredTrendRecords() {
-  return (TRENDS_DATA.records || []).filter(r => {
-    const qOk = activeQuarter === 'ALL' || (r.quarters || []).includes(activeQuarter);
-    const cOk = activeChannel === 'ALL' || r.channel === activeChannel;
-    return qOk && cOk;
+function ensureTooltipEl() {
+  let tip = document.getElementById('chartTooltip');
+  if (!tip) {
+    tip = document.createElement('div');
+    tip.id = 'chartTooltip';
+    tip.className = 'chart-tooltip';
+    tip.setAttribute('role', 'status');
+    document.body.appendChild(tip);
+  }
+  return tip;
+}
+
+function bindChartTooltips(rootEl) {
+  if (!rootEl || typeof rootEl.querySelectorAll !== 'function') return;
+  const tip = ensureTooltipEl();
+  rootEl.querySelectorAll('.chart-point-hit').forEach(el => {
+    const show = (ev) => {
+      const val = el.getAttribute('data-val') || '';
+      const period = el.getAttribute('data-period') || '';
+      const source = el.getAttribute('data-source') || '';
+      const date = el.getAttribute('data-date') || '';
+      tip.innerHTML = `<strong>${escapeHtmlSafe(val)}</strong><div>${escapeHtmlSafe(period)}</div><div>${escapeHtmlSafe(source)} (${escapeHtmlSafe(date)})</div>`;
+      tip.style.display = 'block';
+      const r = el.getBoundingClientRect();
+      const x = ev && ev.clientX ? ev.clientX + 12 : r.left + r.width / 2;
+      const y = ev && ev.clientY ? ev.clientY - 12 : r.top - 10;
+      tip.style.left = Math.min(window.innerWidth - 270, Math.max(8, x)) + 'px';
+      tip.style.top = Math.max(8, y) + 'px';
+    };
+    const hide = () => { tip.style.display = 'none'; };
+    el.addEventListener('mouseenter', show);
+    el.addEventListener('mousemove', show);
+    el.addEventListener('focus', show);
+    el.addEventListener('mouseleave', hide);
+    el.addEventListener('blur', hide);
   });
 }
 
-function setQuarterFilter(q, btn) {
-  activeQuarter = q;
-  document.querySelectorAll('#quarterTabs .f-btn').forEach(b => {
-    const act = b === btn;
-    b.classList.toggle('active', act);
-    b.setAttribute('aria-selected', act ? 'true' : 'false');
+function describeQuarterDirection(prevVal, nextVal, label) {
+  if (prevVal === null || prevVal === undefined || nextVal === null || nextVal === undefined) return '';
+  const diffPct = ((nextVal - prevVal) / prevVal) * 100;
+  const absPct = Math.abs(diffPct);
+  if (absPct < 1) return `${label} held flat`;
+  if (absPct < 5) return `${label} ${diffPct > 0 ? 'rose slightly' : 'dipped slightly'}`;
+  return `${label} ${diffPct > 0 ? 'rose' : 'fell'} ${absPct.toFixed(1)}%`;
+}
+
+function renderHeadlineStrip() {
+  const strip = document.getElementById('headlineStrip');
+  if (!strip) return;
+  const recs = {};
+  (TRENDS_DATA.records || []).forEach(r => { recs[r.id] = r; });
+
+  const ctv = recs.ana_ctv_cpm;
+  const mobDesk = recs.databeat_mobile_desktop_jun2026;
+  const ttd = recs.ttd_quarterly_revenue;
+  const disp = recs.adroll_display_prospecting;
+
+  const cards = [];
+  if (ctv) {
+    const q2 = ctv.series_usd?.Q2 ?? ctv.periods?.['Q2 2026'];
+    const q3 = ctv.series_usd?.Q3 ?? ctv.periods?.['Q3 2026'];
+    const pct = Math.round(((q3 - q2) / q2) * 100);
+    cards.push({
+      num: `$${q2.toFixed(2)} → $${q3.toFixed(2)}`,
+      sentence: `CTV ad prices (buyer side) ${pct >= 0 ? 'rose' : 'fell'} ${Math.abs(pct)}% from Q2 to Q3. Average $${q2.toFixed(2)} → $${q3.toFixed(2)}.`,
+      source: 'ANA Q3 2026 panel (102 marketers)',
+      url: ctv.source_url,
+      date: 'Dec 1, 2026'
+    });
+  }
+  if (mobDesk) {
+    const mob = mobDesk.periods?.['Mobile (Jun 2026)'];
+    const desk = mobDesk.periods?.['Desktop (Jun 2026)'];
+    cards.push({
+      num: `$${mob.toFixed(2)} vs $${desk.toFixed(2)}`,
+      sentence: `Mobile and desktop prices are nearly equal: $${mob.toFixed(2)} vs $${desk.toFixed(2)} in June 2026.`,
+      source: 'DataBeat June 2026 (publisher side)',
+      url: mobDesk.source_url,
+      date: 'Jul 2026'
+    });
+  }
+  if (ttd) {
+    const q3 = ttd.periods?.['Q3 2026'];
+    const q3prev = ttd.periods?.['Q3 2025'];
+    const pctStr = ttd.change || `${(((q3 - q3prev) / q3prev) * 100).toFixed(1)}%`;
+    const pctNum = parseFloat(pctStr);
+    cards.push({
+      num: `$${q3}M (${pctStr})`,
+      sentence: `The Trade Desk revenue ${pctNum < 0 ? 'fell' : 'rose'} ${Math.abs(pctNum)}% in Q3 2026 ($${q3}M vs $${q3prev}M).`,
+      source: 'TTD Q3 2026 results',
+      url: ttd.source_url,
+      date: 'Nov 2026'
+    });
+  }
+  if (disp) {
+    const julSep = disp.periods?.['Jul 1 - Sep 8 2026 YoY'];
+    cards.push({
+      num: `${julSep}% YoY`,
+      sentence: `Display prospecting prices fell ${Math.abs(julSep)}% from July 1 to September 8, 2026, compared with the same period in 2025.`,
+      source: 'AdRoll Q3 data',
+      url: disp.source_url,
+      date: 'Sep 15, 2026'
+    });
+  }
+
+  strip.innerHTML = cards.map(c => `
+    <article class="headline-card">
+      <div>
+        <div class="headline-num">${escapeHtmlSafe(c.num)}</div>
+        <p class="headline-sentence">${escapeHtmlSafe(c.sentence)}</p>
+      </div>
+      <div class="headline-meta">
+        <a href="${escapeHtmlSafe(c.url)}" target="_blank" rel="noopener">${escapeHtmlSafe(c.source)}</a> · ${escapeHtmlSafe(c.date)}
+      </div>
+    </article>`).join('');
+}
+
+function buildQuarterLineSvg({ id, maxY, stepY, seriesList, ariaLabel }) {
+  const W = 440, H = 208;
+  const padL = 42, padR = 38, padT = 18, padB = 48;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const quarters = ['Q1', 'Q2', 'Q3', 'Q4'];
+  const qLabels = ['Q1 2026', 'Q2 2026', 'Q3 2026', 'Q4 2026'];
+  const xPos = (i) => padL + (i / 3) * plotW;
+  const yPos = (v) => padT + plotH - (v / maxY) * plotH;
+
+  let gridSvg = '';
+  for (let y = 0; y <= maxY; y += stepY) {
+    const yy = yPos(y).toFixed(1);
+    gridSvg += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="var(--border-subtle)" stroke-width="1"/>`;
+    gridSvg += `<text x="${padL - 6}" y="${Number(yy) + 4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">$${y}</text>`;
+  }
+
+  let xAxisSvg = '';
+  const hasAnyAtQuarter = [false, false, false, false];
+  seriesList.forEach(s => {
+    quarters.forEach((q, idx) => {
+      if (s.points.some(p => p.qIndex === idx)) hasAnyAtQuarter[idx] = true;
+    });
   });
-  renderTrendCards();
+
+  quarters.forEach((q, i) => {
+    const xx = xPos(i).toFixed(1);
+    const labelText = i === 3 ? 'Q4 2026' : qLabels[i];
+    xAxisSvg += `<text x="${xx}" y="${H - 30}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-primary)">${escapeHtmlSafe(labelText)}</text>`;
+    if (i === 3) {
+      xAxisSvg += `<text x="${xx}" y="${H - 18}" text-anchor="middle" font-size="9.5" fill="var(--text-secondary)">(to date)</text>`;
+    }
+    if (!hasAnyAtQuarter[i]) {
+      xAxisSvg += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${padT + plotH}" stroke="var(--missing-line)" stroke-width="1.5" stroke-dasharray="4 4" class="chart-point-hit" tabindex="0" data-val="No verified figure" data-period="${escapeHtmlSafe(i === 3 ? 'Q4 2026 (to date)' : qLabels[i])}" data-source="Not yet reported" data-date="2026-12-03"/>`;
+      xAxisSvg += `<text x="${xx}" y="${H - 6}" text-anchor="middle" font-size="9" fill="var(--missing-line)">No verified figure</text>`;
+    }
+  });
+
+  let seriesSvg = '';
+  seriesList.forEach(s => {
+    const pts = s.points.map(p => ({
+      ...p,
+      cx: xPos(p.qIndex + (p.xOffset || 0)),
+      cy: yPos(p.value)
+    }));
+    if (pts.length >= 2 && s.connect !== false) {
+      for (let i = 0; i < pts.length - 1; i++) {
+        if (Math.abs(pts[i + 1].qIndex - pts[i].qIndex) <= 1) {
+          seriesSvg += `<line x1="${pts[i].cx.toFixed(1)}" y1="${pts[i].cy.toFixed(1)}" x2="${pts[i + 1].cx.toFixed(1)}" y2="${pts[i + 1].cy.toFixed(1)}" stroke="${s.color}" stroke-width="2.6" stroke-linecap="round"/>`;
+        }
+      }
+    }
+    pts.forEach(p => {
+      seriesSvg += `<circle cx="${p.cx.toFixed(1)}" cy="${p.cy.toFixed(1)}" r="5" fill="${s.color}" stroke="var(--bg-surface)" stroke-width="1.8" class="chart-point-hit" tabindex="0" role="button" aria-label="${escapeHtmlSafe(p.period + ': $' + p.value.toFixed(2))}" data-val="$${p.value.toFixed(2)}" data-period="${escapeHtmlSafe(p.period)}" data-source="${escapeHtmlSafe(s.source)}" data-date="${escapeHtmlSafe(s.date)}"/>`;
+      seriesSvg += `<text x="${p.cx.toFixed(1)}" y="${(p.cy - 9).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${s.color}">$${p.value.toFixed(2)}</text>`;
+    });
+  });
+
+  return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtmlSafe(ariaLabel)}">${gridSvg}${xAxisSvg}${seriesSvg}</svg>`;
 }
 
-function setChannelFilter(ch, btn) {
-  activeChannel = ch;
-  document.querySelectorAll('#channelFilters .f-btn').forEach(b => b.classList.toggle('active', b === btn));
-  renderTrendCards();
-}
-
-function renderSummaryKpis() {
-  const grid = document.getElementById('summaryKpiGrid');
+function renderChannelCharts() {
+  const grid = document.getElementById('channelChartsGrid');
   if (!grid) return;
   const recs = {};
   (TRENDS_DATA.records || []).forEach(r => { recs[r.id] = r; });
 
-  const c1 = recs.ana_ctv_cpm;
-  const c2 = recs.ana_ctv_truecpm;
-  const c3 = recs.databeat_overall_yoy;
-  const c4 = recs.q4_2026_to_date;
+  const cardsHtml = [];
 
-  const cards = [
-    {
-      title: 'ANA CTV Avg CPM',
-      badge: 'Sourced · Q3',
-      badgeCls: 'status-success',
-      val: c1 ? `$${c1.periods['Q3 2026'].toFixed(2)} USD` : 'No data',
-      sub: c1 ? `Q2 $19.97 -> Q3 $20.37 (${c1.change} Q2 to Q3)` : 'No data',
-      asOf: c1 ? c1.source_date : '2026-12-03'
-    },
-    {
-      title: 'ANA CTV TrueCPM',
-      badge: 'Sourced · Q3',
-      badgeCls: 'status-success',
-      val: c2 ? `$${c2.periods['Q3 2026'].toFixed(2)} USD` : 'No data',
-      sub: c2 ? `Quality-adjusted (${c2.change} Q2 to Q3)` : 'No data',
-      asOf: c2 ? c2.source_date : '2026-12-03'
-    },
-    {
-      title: 'Jun 2026 US YoY CPM',
-      badge: 'Conflict',
-      badgeCls: 'status-warning',
-      val: '+51.0% vs +24.2%',
-      sub: 'PPC Land/Playwire vs MediaPost',
-      asOf: c3 ? c3.source_date : '2026-07-01'
-    },
-    {
-      title: 'Oct–Nov 2026 Actuals',
-      badge: 'No data',
-      badgeCls: 'status-info',
-      val: 'No data',
-      sub: c4 ? c4.scope : 'No sourced Q4 actuals loaded yet',
-      asOf: c4 ? c4.source_date : '2026-12-03'
-    }
-  ];
-
-  grid.innerHTML = cards.map(c => `
-    <div class="kpi-card">
-      <div class="kpi-top">
-        <span class="kpi-title">${escapeHtmlSafe(c.title)}</span>
-        <span class="status-badge ${c.badgeCls}">${escapeHtmlSafe(c.badge)}</span>
-      </div>
-      <div class="kpi-value">${escapeHtmlSafe(c.val)}</div>
-      <div class="kpi-meta-row">
-        <span>${escapeHtmlSafe(c.sub)}</span>
-        <span>As of ${escapeHtmlSafe(c.asOf)}</span>
-      </div>
-    </div>
-  `).join('');
-}
-
-function renderTrendCards() {
-  const container = document.getElementById('trendsContainer');
-  const countEl = document.getElementById('trendsVisibleCount');
-  if (!container) return;
-  const list = getFilteredTrendRecords();
-  if (countEl) countEl.textContent = `${list.length} record${list.length === 1 ? '' : 's'}`;
-
-  if (!list.length) {
-    container.innerHTML = `<div class="state-panel"><p>No records match ${escapeHtmlSafe(activeQuarter)} and ${escapeHtmlSafe(activeChannel)}.</p><button type="button" class="btn-secondary" onclick="setQuarterFilter('ALL', document.querySelector('#quarterTabs .f-btn')); setChannelFilter('ALL', document.querySelector('#channelFilters .f-btn'))">Reset Filters</button></div>`;
-    return;
+  // 1. CTV (buyer side line + separate "What publishers earn" line)
+  const ctvBuyer = recs.ana_ctv_cpm;
+  const ctvPub = recs.ctv_publisher_cpm;
+  if (ctvBuyer) {
+    const q2B = ctvBuyer.series_usd?.Q2;
+    const q3B = ctvBuyer.series_usd?.Q3;
+    const aprP = ctvPub?.periods?.['Apr 2026'];
+    const junP = ctvPub?.periods?.['Jun 2026'];
+    const headline = describeQuarterDirection(q2B, q3B, 'CTV buyer prices') + ' in Q3.';
+    const svg = buildQuarterLineSvg({
+      id: 'ctv-chart',
+      maxY: 25,
+      stepY: 5,
+      ariaLabel: `CTV buyer prices Q2 $${q2B} to Q3 $${q3B}; separate publisher line April $${aprP} to June $${junP}; Q1 and Q4 missing.`,
+      seriesList: [
+        {
+          label: 'Buyer side (ANA)',
+          color: 'var(--buyer-line)',
+          source: ctvBuyer.source,
+          date: ctvBuyer.source_date,
+          points: [
+            { qIndex: 1, value: q2B, period: 'Q2 2026 (Buyer side)' },
+            { qIndex: 2, value: q3B, period: 'Q3 2026 (Buyer side)' }
+          ]
+        },
+        ...(ctvPub ? [{
+          label: 'What publishers earn (Secondary)',
+          color: 'var(--pub-line)',
+          source: ctvPub.source,
+          date: ctvPub.source_date,
+          points: [
+            { qIndex: 1, xOffset: -0.14, value: aprP, period: 'April 2026 (What publishers earn — Secondary)' },
+            { qIndex: 1, xOffset: 0.14, value: junP, period: 'June 2026 (What publishers earn — Secondary)' }
+          ]
+        }] : [])
+      ]
+    });
+    cardsHtml.push(`
+      <article class="chart-card">
+        <div class="chart-card-head">
+          <span class="chart-channel-tag">CTV (Connected TV)</span>
+          <span class="sec-sub">Separate lines: Buyer vs What publishers earn</span>
+        </div>
+        <h3 class="chart-headline">${escapeHtmlSafe(headline)}</h3>
+        <p class="chart-meaning"><strong>What this means:</strong> Advertisers paid about the same per 1,000 views in Q3 ($${q3B.toFixed(2)}) as in Q2 ($${q2B.toFixed(2)}); publisher open-exchange floors are separate ($${aprP.toFixed(2)} in Apr to $${junP.toFixed(2)} in Jun, secondary source).</p>
+        <div class="chart-svg-wrap">${svg}</div>
+        <p class="sr-only">CTV chart data: Buyer Q1 missing, Q2 $${q2B.toFixed(2)}, Q3 $${q3B.toFixed(2)}, Q4 missing. What publishers earn: April $${aprP.toFixed(2)}, June $${junP.toFixed(2)} (secondary source).</p>
+        <table class="chart-data-table">
+          <thead><tr><th>Series</th><th>Period</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>Buyer side</td><td>Q1 2026</td><td>No verified figure</td></tr>
+            <tr><td>Buyer side</td><td>Q2 2026</td><td>$${q2B.toFixed(2)}</td></tr>
+            <tr><td>Buyer side</td><td>Q3 2026</td><td>$${q3B.toFixed(2)}</td></tr>
+            <tr><td>What publishers earn (secondary)</td><td>Apr · Jun 2026</td><td>$${aprP.toFixed(2)} · $${junP.toFixed(2)}</td></tr>
+            <tr><td>Both series</td><td>Q4 2026 (to date)</td><td>No verified figure</td></tr>
+          </tbody>
+        </table>
+        <div class="chart-footer-row">
+          <div>Sources: <a href="${escapeHtmlSafe(ctvBuyer.source_url)}" target="_blank" rel="noopener">ANA panel</a> (${escapeHtmlSafe(ctvBuyer.source_date)})${ctvPub ? ` · <a href="${escapeHtmlSafe(ctvPub.source_url)}" target="_blank" rel="noopener">Publisher secondary</a> (${escapeHtmlSafe(ctvPub.source_date)})` : ''}</div>
+          <div>Note: ${escapeHtmlSafe(ctvBuyer.scope)} Publisher April figure is from a secondary summary—verify before external citation.</div>
+        </div>
+      </article>`);
   }
 
-  const badgeMap = {
-    sourced: { cls: 'status-success', text: 'Sourced' },
-    secondary: { cls: 'status-info', text: 'Secondary' },
-    conflict: { cls: 'status-warning', text: 'Conflict' },
-    no_data: { cls: 'status-info', text: 'No data' }
-  };
-
-  container.innerHTML = list.map(rec => {
-    const b = badgeMap[rec.type] || badgeMap.sourced;
-    const cardCls = rec.type === 'conflict' ? 'is-conflict' : (rec.type === 'no_data' ? 'is-nodata' : 'is-sourced');
-
-    let conflictHtml = '';
-    if (rec.type === 'conflict' && Array.isArray(rec.conflict_sources)) {
-      conflictHtml = `<div class="conflict-split">${rec.conflict_sources.map(cs => `
-        <div class="conflict-box">
-          <strong>${escapeHtmlSafe(cs.value)}</strong>
-          <div><a href="${escapeHtmlSafe(cs.url)}" target="_blank" rel="noopener">${escapeHtmlSafe(cs.source)}</a></div>
-          ${cs.alt_url ? `<div><a href="${escapeHtmlSafe(cs.alt_url)}" target="_blank" rel="noopener">Secondary corroborating link</a></div>` : ''}
-        </div>`).join('')}</div>`;
-    }
-
-    return `
-      <article class="trend-card ${cardCls}" data-record-id="${escapeHtmlSafe(rec.id)}">
-        <div class="card-header-row">
-          <div class="card-meta-group">
-            <span class="card-source-badge">${escapeHtmlSafe(rec.channel)}</span>
-            <span class="card-tier-pill">${escapeHtmlSafe((rec.quarters || []).join(', '))}</span>
-          </div>
-          <span class="status-badge ${b.cls}">${escapeHtmlSafe(b.text)}</span>
+  // 2. Mobile app (Singular Q3 $2.86 only)
+  const mobApp = recs.singular_app_q3;
+  if (mobApp) {
+    const q3 = mobApp.series_usd?.Q3;
+    const svg = buildQuarterLineSvg({
+      id: 'mobile-app-chart',
+      maxY: 5,
+      stepY: 1,
+      ariaLabel: `Mobile app advertiser campaigns Q3 global $${q3.toFixed(2)} (+${mobApp.periods['Q3 vs Q2 Global']}% vs Q2); Q1, Q2, and Q4 levels missing.`,
+      seriesList: [{
+        label: 'Buyer campaigns',
+        color: 'var(--buyer-line)',
+        source: mobApp.source,
+        date: mobApp.source_date,
+        points: [{ qIndex: 2, value: q3, period: 'Q3 2026 (+13.00% vs Q2)' }]
+      }]
+    });
+    cardsHtml.push(`
+      <article class="chart-card">
+        <div class="chart-card-head">
+          <span class="chart-channel-tag">Mobile App</span>
+          <span class="sec-sub">Advertiser campaigns</span>
         </div>
-
-        <h3 class="card-title">${escapeHtmlSafe(rec.metric)}</h3>
-        <div class="trend-card-val">${escapeHtmlSafe(rec.display_value)}</div>
-        ${conflictHtml}
-
-        <div class="trend-card-meta">
-          <strong>Basis:</strong> ${escapeHtmlSafe(rec.change_basis)} · <strong>Unit:</strong> ${escapeHtmlSafe(rec.unit)}
+        <h3 class="chart-headline">Mobile app advertiser prices averaged $${q3.toFixed(2)} in Q3, up 13% from Q2.</h3>
+        <p class="chart-meaning"><strong>What this means:</strong> App marketers paid 13% more per 1,000 ad views in Q3 than Q2, driven by iOS (+21.36%), though earlier dollar levels are unpublished.</p>
+        <div class="chart-svg-wrap">${svg}</div>
+        <p class="sr-only">Mobile app advertiser chart: Q1 missing, Q2 dollar level missing (+13.00% QoQ change reported), Q3 $${q3.toFixed(2)}, Q4 missing.</p>
+        <table class="chart-data-table">
+          <thead><tr><th>Quarter</th><th>Price</th><th>Change vs Q2</th></tr></thead>
+          <tbody>
+            <tr><td>Q1 2026</td><td>No verified figure</td><td>—</td></tr>
+            <tr><td>Q2 2026</td><td>No dollar level published</td><td>—</td></tr>
+            <tr><td>Q3 2026</td><td>$${q3.toFixed(2)}</td><td>+13.00%</td></tr>
+            <tr><td>Q4 2026 (to date)</td><td>No verified figure</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <div class="chart-footer-row">
+          <div>Source: <a href="${escapeHtmlSafe(mobApp.source_url)}" target="_blank" rel="noopener">Singular Q3 2026 (clients only)</a> (${escapeHtmlSafe(mobApp.source_date)})</div>
+          <div>Note: ${escapeHtmlSafe(mobApp.scope)}</div>
         </div>
+      </article>`);
+  }
 
-        <div class="trend-scope-line">
-          <strong>Scope:</strong> ${escapeHtmlSafe(rec.scope)}
+  // 3. Mobile vs desktop (publisher side June 2026)
+  const mobDesk = recs.databeat_mobile_desktop_jun2026;
+  if (mobDesk) {
+    const mob = mobDesk.periods?.['Mobile (Jun 2026)'];
+    const desk = mobDesk.periods?.['Desktop (Jun 2026)'];
+    const svg = buildQuarterLineSvg({
+      id: 'mob-desk-chart',
+      maxY: 3,
+      stepY: 1,
+      ariaLabel: `Mobile vs desktop publisher prices June 2026 mobile $${mob.toFixed(2)} vs desktop $${desk.toFixed(2)}; Q1, Q3, and Q4 missing.`,
+      seriesList: [
+        {
+          label: 'Mobile (Jun)',
+          color: 'var(--pub-line)',
+          connect: false,
+          source: mobDesk.source,
+          date: mobDesk.source_date,
+          points: [{ qIndex: 1, xOffset: -0.1, value: mob, period: 'Jun 2026 — Mobile (publisher side)' }]
+        },
+        {
+          label: 'Desktop (Jun)',
+          color: 'var(--buyer-line)',
+          connect: false,
+          source: mobDesk.source,
+          date: mobDesk.source_date,
+          points: [{ qIndex: 1, xOffset: 0.1, value: desk, period: 'Jun 2026 — Desktop (publisher side)' }]
+        }
+      ]
+    });
+    cardsHtml.push(`
+      <article class="chart-card">
+        <div class="chart-card-head">
+          <span class="chart-channel-tag">Mobile vs Desktop</span>
+          <span class="sec-sub">Publisher side</span>
         </div>
+        <h3 class="chart-headline">Mobile ($${mob.toFixed(2)}) and desktop ($${desk.toFixed(2)}) earned nearly identical prices in June.</h3>
+        <p class="chart-meaning"><strong>What this means:</strong> Publishers received almost the same rate per 1,000 phone and computer views in June ($0.05 difference), with Q1 and Q3 unpublished.</p>
+        <div class="chart-svg-wrap">${svg}</div>
+        <p class="sr-only">Mobile vs desktop publisher chart: June 2026 Mobile $${mob.toFixed(2)}, Desktop $${desk.toFixed(2)}. Q1, Q3, and Q4 missing.</p>
+        <table class="chart-data-table">
+          <thead><tr><th>Device</th><th>Period</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>Mobile &amp; Desktop</td><td>Q1 2026</td><td>No verified figure</td></tr>
+            <tr><td>Mobile (publisher)</td><td>June 2026 (Q2)</td><td>$${mob.toFixed(2)}</td></tr>
+            <tr><td>Desktop (publisher)</td><td>June 2026 (Q2)</td><td>$${desk.toFixed(2)}</td></tr>
+            <tr><td>Mobile &amp; Desktop</td><td>Q3 &amp; Q4 2026</td><td>No verified figure</td></tr>
+          </tbody>
+        </table>
+        <div class="chart-footer-row">
+          <div>Source: <a href="${escapeHtmlSafe(mobDesk.source_url)}" target="_blank" rel="noopener">DataBeat June 2026</a> (${escapeHtmlSafe(mobDesk.source_date)})</div>
+          <div>Note: ${escapeHtmlSafe(mobDesk.scope)}</div>
+        </div>
+      </article>`);
+  }
 
-        <div class="trend-source-row">
-          <strong>Source:</strong>
-          ${rec.source_url
-            ? `<a href="${escapeHtmlSafe(rec.source_url)}" target="_blank" rel="noopener">${escapeHtmlSafe(rec.source)}</a>`
-            : escapeHtmlSafe(rec.source)}
-          ${rec.secondary_url ? ` · <a href="${escapeHtmlSafe(rec.secondary_url)}" target="_blank" rel="noopener">Alternate source link</a>` : ''}
-          · Dated: <strong>${escapeHtmlSafe(rec.source_date)}</strong>
+  // 4. In-app (Growth, not price — NO line)
+  const inApp = recs.databeat_in_app_growth;
+  if (inApp) {
+    const gVal = inApp.periods?.['Jun 2026 YoY'];
+    cardsHtml.push(`
+      <article class="chart-card">
+        <div class="chart-card-head">
+          <span class="chart-channel-tag">In-App</span>
+          <span class="status-badge status-info">Growth, not price</span>
         </div>
+        <h3 class="chart-headline">In-app prices jumped ${gVal}% year over year in June 2026.</h3>
+        <p class="chart-meaning"><strong>What this means:</strong> In-app inventory grew fast compared with June 2025, but reports only share the percentage growth—no dollar price level is available.</p>
+        <div class="chart-big-callout" role="region" aria-label="In-app growth rate">
+          <span class="sec-sub">Growth, not price (no quarter-by-quarter dollar line)</span>
+          <strong>+${gVal}% YoY</strong>
+          <span class="sec-sub">June 2026 vs June 2025 · No dollar level published</span>
+        </div>
+        <table class="chart-data-table">
+          <thead><tr><th>Measure</th><th>Period</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>In-app YoY change</td><td>June 2026</td><td>+${gVal}% YoY</td></tr>
+            <tr><td>Dollar price levels</td><td>Q1–Q4 2026</td><td>No verified figure</td></tr>
+          </tbody>
+        </table>
+        <div class="chart-footer-row">
+          <div>Source: <a href="${escapeHtmlSafe(inApp.source_url)}" target="_blank" rel="noopener">DataBeat June 2026</a> (${escapeHtmlSafe(inApp.source_date)})</div>
+          <div>Note: ${escapeHtmlSafe(inApp.scope)}</div>
+        </div>
+      </article>`);
+  }
 
-        <div class="card-footer">
-          <button type="button" class="btn-primary" onclick="askRiaWithRecord('${escapeHtmlSafe(rec.id)}')">Ask Ria</button>
-          <button type="button" class="btn-quiet" onclick="copyRecordCitation('${escapeHtmlSafe(rec.id)}', this)">Copy citation</button>
+  // 5. Display (prospecting — Bar chart of YoY change, NOT a price line)
+  const disp = recs.adroll_display_prospecting;
+  if (disp && Array.isArray(disp.series_bars_pct)) {
+    const bars = disp.series_bars_pct;
+    const W = 440, H = 200, padL = 42, padR = 16, padT = 28, padB = 40;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const minY = -60, y0 = padT;
+    const yPosBar = (v) => padT + (Math.abs(v) / Math.abs(minY)) * plotH;
+    let svgBars = `<line x1="${padL}" y1="${y0}" x2="${W - padR}" y2="${y0}" stroke="var(--text-secondary)" stroke-width="1.5"/>`;
+    [0, -20, -40, -60].forEach(tick => {
+      const yy = yPosBar(tick).toFixed(1);
+      svgBars += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="var(--border-subtle)" stroke-width="1"/>`;
+      svgBars += `<text x="${padL - 6}" y="${Number(yy) + 4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">${tick}%</text>`;
+    });
+    const bw = 48;
+    bars.forEach((b, idx) => {
+      const cx = padL + ((idx + 0.5) / bars.length) * plotW;
+      const x = cx - bw / 2;
+      const bh = Math.max(4, yPosBar(b.value) - y0);
+      const isQ2Comp = b.label.includes('vs Q2');
+      const fillCol = isQ2Comp ? 'var(--pub-line)' : 'var(--buyer-line)';
+      svgBars += `<rect x="${x.toFixed(1)}" y="${y0}" width="${bw}" height="${bh.toFixed(1)}" rx="4" fill="${fillCol}" class="chart-point-hit" tabindex="0" role="button" aria-label="${escapeHtmlSafe(b.label + ': ' + b.value + '% (' + b.basis + ')')}" data-val="${b.value}%" data-period="${escapeHtmlSafe(b.label + ' (' + b.basis + ')')}" data-source="${escapeHtmlSafe(disp.source)}" data-date="${escapeHtmlSafe(disp.source_date)}"/>`;
+      svgBars += `<text x="${cx.toFixed(1)}" y="${(y0 + bh + 14).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${fillCol}">${b.value}%</text>`;
+      svgBars += `<text x="${cx.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="var(--text-primary)">${escapeHtmlSafe(b.label.replace(' 2026', '').replace(' YoY', ''))}</text>`;
+    });
+    const svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Display prospecting percentage drops: Jan-Feb -11% YoY, Apr-May -48% YoY, Jul 1-Sep 8 -45% YoY, and -25.5% vs comparable Q2.">${svgBars}</svg>`;
+    const latestDrop = bars[2].value;
+    cardsHtml.push(`
+      <article class="chart-card">
+        <div class="chart-card-head">
+          <span class="chart-channel-tag">Display (Prospecting)</span>
+          <span class="sec-sub">Year-over-year &amp; Q2 % changes</span>
         </div>
-      </article>`;
-  }).join('');
+        <h3 class="chart-headline">Display prospecting prices dropped ${Math.abs(latestDrop)}% year over year from July to early September.</h3>
+        <p class="chart-meaning"><strong>What this means:</strong> Reaching new shoppers on web banner ads became much cheaper throughout 2026 compared with 2025 (percentages only; dollar levels unpublished).</p>
+        <div class="chart-svg-wrap">${svg}</div>
+        <p class="sr-only">Display prospecting percentage bar chart: ${bars.map(b => `${b.label} ${b.value}% (${b.basis})`).join('; ')}.</p>
+        <table class="chart-data-table">
+          <thead><tr><th>Window</th><th>Change</th><th>Basis</th></tr></thead>
+          <tbody>
+            ${bars.map(b => `<tr><td>${escapeHtmlSafe(b.label)}</td><td>${b.value}%</td><td>${escapeHtmlSafe(b.basis)}</td></tr>`).join('')}
+          </tbody>
+        </table>
+        <div class="chart-footer-row">
+          <div>Source: <a href="${escapeHtmlSafe(disp.source_url)}" target="_blank" rel="noopener">AdRoll Q3 data</a> (${escapeHtmlSafe(disp.source_date)})</div>
+          <div>Note: ${escapeHtmlSafe(disp.scope)}</div>
+        </div>
+      </article>`);
+  }
+
+  // 6. Video (No verified figures yet)
+  const vid = recs.video_no_verified;
+  if (vid) {
+    cardsHtml.push(`
+      <article class="chart-card">
+        <div class="chart-card-head">
+          <span class="chart-channel-tag">Video (Programmatic)</span>
+          <span class="sec-sub">Q1 to Q4 2026</span>
+        </div>
+        <h3 class="chart-headline">No verified figures yet for Q1 to Q3 video prices.</h3>
+        <p class="chart-meaning"><strong>What this means:</strong> No verified 2026 open-web video dollar prices exist in our sources yet, so we leave the chart empty instead of guessing.</p>
+        <div class="chart-big-callout" role="region" aria-label="Video no verified figures">
+          <strong>No verified figures yet.</strong>
+          <span class="sec-sub">Q1 2026 · Q2 2026 · Q3 2026 · Q4 2026 — all missing</span>
+        </div>
+        <table class="chart-data-table">
+          <thead><tr><th>Period</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>Q1 2026 to Q4 2026</td><td>No verified figures yet</td></tr>
+          </tbody>
+        </table>
+        <div class="chart-footer-row">
+          <div>Expected source: <a href="${escapeHtmlSafe(vid.source_url)}" target="_blank" rel="noopener">DataBeat monthly report</a></div>
+          <div>Note: ${escapeHtmlSafe(vid.scope)}</div>
+        </div>
+      </article>`);
+  }
+
+  // 7. Upfront CTV (One-point card, not a chart)
+  const upf = recs.upfront_ctv;
+  if (upf) {
+    const p = upf.periods?.['2026-27 Primetime CPM'];
+    const y = upf.periods?.YoY;
+    cardsHtml.push(`
+      <article class="chart-card">
+        <div class="chart-card-head">
+          <span class="chart-channel-tag">Upfront CTV</span>
+          <span class="sec-sub">One-point annual contract rate</span>
+        </div>
+        <h3 class="chart-headline">Upfront CTV contracts averaged $${p.toFixed(2)}, down ${Math.abs(y)}% from last year.</h3>
+        <p class="chart-meaning"><strong>What this means:</strong> Big annual TV commitments locked in slightly lower prices for 2026–27 compared with last year's upfront season (fixed annual rate, not a quarterly line).</p>
+        <div class="chart-big-callout" role="region" aria-label="Upfront CTV price">
+          <span class="sec-sub">2026-27 Primetime Upfront Average (one-point rate)</span>
+          <strong>$${p.toFixed(2)} (${y}% YoY)</strong>
+        </div>
+        <table class="chart-data-table">
+          <thead><tr><th>Contract Season</th><th>Average Price</th><th>YoY Change</th></tr></thead>
+          <tbody>
+            <tr><td>2026-27 Primetime Upfront</td><td>$${p.toFixed(2)}</td><td>${y}% YoY</td></tr>
+          </tbody>
+        </table>
+        <div class="chart-footer-row">
+          <div>Source: <a href="${escapeHtmlSafe(upf.source_url)}" target="_blank" rel="noopener">Media Dynamics</a> (${escapeHtmlSafe(upf.source_date)})</div>
+          <div>Note: ${escapeHtmlSafe(upf.scope)}</div>
+        </div>
+      </article>`);
+  }
+
+  grid.innerHTML = cardsHtml.join('');
+  bindChartTooltips(grid);
+}
+
+function renderTtdRevenueCard() {
+  const card = document.getElementById('ttdRevenueCard');
+  if (!card) return;
+  const ttd = (TRENDS_DATA.records || []).find(r => r.id === 'ttd_quarterly_revenue');
+  if (!ttd || !Array.isArray(ttd.series_revenue_m)) {
+    card.innerHTML = '<p>No Trade Desk revenue data loaded.</p>';
+    return;
+  }
+  const bars = ttd.series_revenue_m;
+  const W = 680, H = 210, padL = 52, padR = 24, padT = 22, padB = 54;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const maxY = 800;
+  const yPos = (v) => padT + plotH - (v / maxY) * plotH;
+
+  let svg = '';
+  [0, 200, 400, 600, 800].forEach(tick => {
+    const yy = yPos(tick).toFixed(1);
+    svg += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="var(--border-subtle)" stroke-width="1"/>`;
+    svg += `<text x="${padL - 8}" y="${Number(yy) + 4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">$${tick}M</text>`;
+  });
+  const bw = 96;
+  bars.forEach((b, i) => {
+    const cx = padL + ((i + 0.5) / bars.length) * plotW;
+    const x = cx - bw / 2;
+    const topY = yPos(b.value);
+    const bh = padT + plotH - topY;
+    const barCol = b.yoy.startsWith('-') ? 'var(--pub-line)' : 'var(--buyer-line)';
+    svg += `<rect x="${x.toFixed(1)}" y="${topY.toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" rx="5" fill="${barCol}" class="chart-point-hit" tabindex="0" role="button" aria-label="${escapeHtmlSafe(b.label + ': $' + b.value + 'M (' + b.yoy + ')')}" data-val="$${b.value}M (${b.yoy})" data-period="${escapeHtmlSafe(b.label)}" data-source="${escapeHtmlSafe(ttd.source)}" data-date="${escapeHtmlSafe(ttd.source_date)}"/>`;
+    svg += `<text x="${cx.toFixed(1)}" y="${(topY - 6).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="${barCol}">$${b.value}M</text>`;
+    svg += `<text x="${cx.toFixed(1)}" y="${H - 30}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-primary)">${escapeHtmlSafe(b.label)}</text>`;
+    svg += `<text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" font-weight="700" fill="${barCol}">${escapeHtmlSafe(b.yoy)}</text>`;
+  });
+
+  card.innerHTML = `
+    <div class="chart-card-head">
+      <h2 class="sec-lbl">The Trade Desk: revenue, not CPM. TTD does not publish CPMs.</h2>
+      <span class="sec-sub">Ad buying platform company revenue ($M)</span>
+    </div>
+    <p class="chart-meaning"><strong>What this means:</strong> The Trade Desk grew 12% in Q1 and 3% in Q2 before dipping 0.5% ($736M vs $739M) in Q3. This measures platform company revenue—not ad price per 1,000 views.</p>
+    <div class="chart-svg-wrap"><svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The Trade Desk quarterly revenue: Q1 $689M (+12% YoY), Q2 $715M (+3% YoY), Q3 $736M (-0.5% YoY).">${svg}</svg></div>
+    <p class="sr-only">The Trade Desk quarterly revenue: ${bars.map(b => `${b.label} $${b.value}M (${b.yoy})`).join('; ')}.</p>
+    <table class="chart-data-table">
+      <thead><tr><th>Quarter</th><th>Revenue</th><th>YoY Change</th></tr></thead>
+      <tbody>
+        ${bars.map(b => `<tr><td>${escapeHtmlSafe(b.label)}</td><td>$${b.value}M</td><td>${escapeHtmlSafe(b.yoy)}</td></tr>`).join('')}
+      </tbody>
+    </table>
+    <div class="chart-footer-row">
+      <div>Source: <a href="${escapeHtmlSafe(ttd.source_url)}" target="_blank" rel="noopener">TTD quarterly results</a> (${escapeHtmlSafe(ttd.source_date)})</div>
+      <div>Note: ${escapeHtmlSafe(ttd.scope)}</div>
+    </div>`;
+  bindChartTooltips(card);
 }
 
 function renderForecastSection() {
   const grid = document.getElementById('forecastCardsGrid');
-  const methodEl = document.getElementById('forecastMethodText');
-  const updEl = document.getElementById('forecastUpdatedLbl');
-  const accBody = document.getElementById('forecastAccuracyBody');
+  const hEl = document.getElementById('q4Headline');
+  const mEl = document.getElementById('forecastMethodText');
   if (!grid) return;
 
-  if (methodEl && SEASONALITY_DATA.method) methodEl.textContent = SEASONALITY_DATA.method;
-  if (updEl) updEl.textContent = `Updated ${SEASONALITY_DATA.data_as_of || '2026-12-03'}`;
+  if (hEl && SEASONALITY_DATA.headline) hEl.textContent = SEASONALITY_DATA.headline;
+  if (mEl && SEASONALITY_DATA.method) mEl.textContent = SEASONALITY_DATA.method;
 
-  grid.innerHTML = FORECAST_ROWS.map(fr => {
-    const isComputed = fr.type === 'forecast';
-    const badgeCls = isComputed ? 'status-warning' : 'status-info';
-    const badgeTxt = isComputed ? 'Forecast, not a published figure' : (fr.status === 'insufficient_seasonal_data' ? 'Insufficient seasonal data' : 'No forecast / No base');
-    return `
-      <article class="forecast-card">
-        <div class="card-header-row">
-          <h3 class="card-title">${escapeHtmlSafe(fr.channel)}</h3>
-          <span class="status-badge ${badgeCls}">${escapeHtmlSafe(badgeTxt)}</span>
-        </div>
-        <div class="trend-card-meta"><strong>Base:</strong> ${escapeHtmlSafe(fr.base_label)}</div>
-        ${isComputed ? `
-          <div class="forecast-range" aria-label="Forecast low, base, and high range">
-            <div class="forecast-range-cell"><span>Low (${fr.low_pct >= 0 ? '+' : ''}${fr.low_pct}%)</span><strong>${fr.low_val}</strong></div>
-            <div class="forecast-range-cell"><span>Base (+${fr.base_pct}%)</span><strong>${fr.base_val}</strong></div>
-            <div class="forecast-range-cell"><span>High (+${fr.high_pct}%)</span><strong>${fr.high_val}</strong></div>
-          </div>` : `<div class="trend-card-val">${escapeHtmlSafe(fr.display_value)}</div>`}
-        <div class="trend-scope-line"><strong>Assumption evidence:</strong> ${escapeHtmlSafe(fr.evidence || 'None')}</div>
-        <div class="trend-source-row">
-          <strong>Base source:</strong>
-          ${fr.source_url ? `<a href="${escapeHtmlSafe(fr.source_url)}" target="_blank" rel="noopener">${escapeHtmlSafe(fr.source)}</a>` : escapeHtmlSafe(fr.source)}
-          · ${escapeHtmlSafe(fr.source_date)}
-        </div>
-      </article>`;
-  }).join('');
+  const cards = FORECAST_ROWS.map(fr => {
+    const hasBand = fr.type === 'forecast' && fr.low_val !== null;
+    if (hasBand) {
+      const W = 440, H = 175, padL = 42, padR = 24, padT = 22, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxY = 100;
+      const xQ3 = padL + plotW * 0.25, xQ4 = padL + plotW * 0.78;
+      const yP = (v) => padT + plotH - (v / maxY) * plotH;
+      const yQ3 = yP(fr.base_value), yLo = yP(fr.low_val), yBa = yP(fr.base_val), yHi = yP(fr.high_val);
+      let svg = '';
+      [0, 50, 100].forEach(t => {
+        const yy = yP(t).toFixed(1);
+        svg += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="var(--border-subtle)" stroke-width="1"/>`;
+        svg += `<text x="${padL - 6}" y="${Number(yy) + 4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">${t}</text>`;
+      });
+      svg += `<polygon points="${xQ3},${yQ3.toFixed(1)} ${xQ4},${yHi.toFixed(1)} ${xQ4},${yLo.toFixed(1)}" fill="var(--forecast-band)"/>`;
+      svg += `<line x1="${xQ3}" y1="${yQ3.toFixed(1)}" x2="${xQ4}" y2="${yBa.toFixed(1)}" stroke="var(--warning-text)" stroke-width="2.2" stroke-dasharray="5 4"/>`;
+      svg += `<circle cx="${xQ3}" cy="${yQ3.toFixed(1)}" r="5" fill="var(--buyer-line)" class="chart-point-hit" tabindex="0" data-val="Index ${fr.base_value}" data-period="Q3 partial base (Q2=100)" data-source="${escapeHtmlSafe(fr.source)}" data-date="${escapeHtmlSafe(fr.source_date)}"/>`;
+      svg += `<circle cx="${xQ4}" cy="${yBa.toFixed(1)}" r="5" fill="var(--warning-text)" class="chart-point-hit" tabindex="0" data-val="Low ${fr.low_val} · Base ${fr.base_val} · High ${fr.high_val}" data-period="Q4 2026 forecast band (Forecast, not a published figure)" data-source="DataBeat Nov 2025 lift (+0% / +6% / +12%)" data-date="${escapeHtmlSafe(fr.source_date)}"/>`;
+      svg += `<text x="${xQ3}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--text-primary)">Q3 Base (${fr.base_value})</text>`;
+      svg += `<text x="${xQ4}" y="${H - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warning-text)">Q4 Band (${fr.low_val}–${fr.high_val})</text>`;
 
-  if (accBody) {
-    if (!Array.isArray(FORECAST_LOG) || !FORECAST_LOG.length) {
-      accBody.innerHTML = '<tr><td colspan="5">No sourced October or November 2026 actuals logged in data/forecast_log.json yet.</td></tr>';
-    } else {
-      accBody.innerHTML = FORECAST_LOG.map(row => `
-        <tr>
-          <td>${escapeHtmlSafe(row.channel || 'Display')}</td>
-          <td>${escapeHtmlSafe(row.period || 'Q4 2026')}</td>
-          <td>${escapeHtmlSafe(row.forecast_range || row.display_value || 'No data')}</td>
-          <td>${escapeHtmlSafe(row.actual !== undefined && row.actual !== null ? String(row.actual) : 'No data')}</td>
-          <td>${escapeHtmlSafe(row.error_pct !== undefined && row.error_pct !== null ? String(row.error_pct) : 'No data')}</td>
-        </tr>`).join('');
+      return `
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <span class="chart-channel-tag">${escapeHtmlSafe(fr.channel)}</span>
+            <span class="status-badge status-warning">Forecast, not a published figure.</span>
+          </div>
+          <h3 class="chart-headline">Q4 index estimate ranges from ${fr.low_val} (flat) to ${fr.high_val} (+12%) from a ${fr.base_value} Q3 base.</h3>
+          <div class="chart-svg-wrap"><svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Q4 forecast band for ${escapeHtmlSafe(fr.channel)}: Base ${fr.base_value}, Low ${fr.low_val}, Mid ${fr.base_val}, High ${fr.high_val}.">${svg}</svg></div>
+          <table class="chart-data-table">
+            <thead><tr><th>Scenario</th><th>Lift</th><th>Q4 Index</th></tr></thead>
+            <tbody>
+              <tr><td>Low</td><td>+${fr.low_pct}%</td><td>${fr.low_val}</td></tr>
+              <tr><td>Base</td><td>+${fr.base_pct}%</td><td>${fr.base_val}</td></tr>
+              <tr><td>High</td><td>+${fr.high_pct}%</td><td>${fr.high_val}</td></tr>
+            </tbody>
+          </table>
+          <div class="chart-footer-row">
+            <div>Base source: <a href="${escapeHtmlSafe(fr.source_url)}" target="_blank" rel="noopener">${escapeHtmlSafe(fr.source)}</a> (${escapeHtmlSafe(fr.source_date)}) · Evidence: <a href="${escapeHtmlSafe(fr.evidence_url)}" target="_blank" rel="noopener">DataBeat Nov 2025</a></div>
+          </div>
+        </article>`;
     }
+
+    return `
+      <article class="chart-card">
+        <div class="chart-card-head">
+          <span class="chart-channel-tag">${escapeHtmlSafe(fr.channel)}</span>
+          <span class="sec-sub">No Q4 band</span>
+        </div>
+        <h3 class="chart-headline">No base figure yet</h3>
+        <p class="chart-meaning">${escapeHtmlSafe(fr.base_source || fr.forecast_message)}</p>
+      </article>`;
+  });
+
+  grid.innerHTML = cards.join('');
+  bindChartTooltips(grid);
+}
+
+function renderDisagreementsAndMissing() {
+  const dBody = document.getElementById('disagreementsBody');
+  const mList = document.getElementById('missingList');
+  const dNote = document.getElementById('dataLastUpdatedNote');
+  if (dNote) dNote.textContent = `Last updated ${TRENDS_DATA.data_as_of || '2026-12-03'}.`;
+
+  const conflict = (TRENDS_DATA.records || []).find(r => r.id === 'databeat_overall_yoy');
+  const ctvB = (TRENDS_DATA.records || []).find(r => r.id === 'ana_ctv_cpm');
+  const ctvP = (TRENDS_DATA.records || []).find(r => r.id === 'ctv_publisher_cpm');
+
+  if (dBody) {
+    const p1 = conflict && conflict.conflict_sources ? conflict.conflict_sources[0] : null;
+    const p2 = conflict && conflict.conflict_sources ? conflict.conflict_sources[1] : null;
+    dBody.innerHTML = `
+      <p class="trend-card-meta" style="margin-bottom:var(--space-2)">
+        <strong>1. June 2026 year-over-year price growth (+51.0% vs +24.2%):</strong>
+        ${p1 ? `<a href="${escapeHtmlSafe(p1.url)}" target="_blank" rel="noopener">PPC Land / Playwire</a> reports <strong>+51.0% YoY</strong>` : '+51.0%'}, while
+        ${p2 ? `<a href="${escapeHtmlSafe(p2.url)}" target="_blank" rel="noopener">MediaPost</a> reports <strong>+24.2% YoY</strong>` : '+24.2%'} from summaries of the same DataBeat June 2026 dataset. We exclude the +24.2% summary from trend charts because MediaPost does not state which inventory slice it isolated.
+      </p>
+      <p class="trend-card-meta">
+        <strong>2. Buyer-side CTV (~$${ctvB ? Math.round(ctvB.periods['Q3 2026']) : 20}) vs Publisher-side CTV (~$${ctvP ? Math.round(ctvP.periods['Jun 2026']) : 6}):</strong>
+        Both appear as separate lines on the CTV chart because buyer-side panels track full advertiser spend (including tech fees and curated deals), while publisher exchange reports track lower open-auction supply clearing prices.
+      </p>`;
+  }
+
+  if (mList) {
+    const missingItems = [
+      { label: 'CTV Q1 2026 prices', place: 'ANA quarterly benchmark', url: 'https://digiday.com/media-buying/ad-tech-briefing-ctv-ad-costs-rose-nearly-20-in-q3-after-adjusting-for-quality/' },
+      { label: 'Mobile and desktop Q1 and Q3 prices', place: 'DataBeat monthly report', url: 'https://www.namediaexperts.com/blog-posts/programmatic-advertising-costs-cpm-cpc-cpv-2026' },
+      { label: 'In-app price levels in dollars', place: 'DataBeat monthly report / Singular quarterly report', url: 'https://ppc.land/us-programmatic-cpms-gain-51-year-over-year-databeat-finds/' },
+      { label: 'Display dollar price levels', place: 'DataBeat monthly report / AdRoll Q3 data', url: 'https://searchengineland.com/display-ad-costs-fall-ahead-of-the-holiday-shopping-rush-490265' },
+      { label: 'Video Q1 to Q3 price levels', place: 'DataBeat monthly report', url: 'https://databeat.io/blog/us-programmatic-trends-november-2025/' },
+      { label: 'Any October or November 2026 figures', place: 'DataBeat & ANA Q4 2026 releases (forthcoming)', url: 'https://databeat.io/blog/us-programmatic-trends-november-2025/' }
+    ];
+    mList.innerHTML = missingItems.map(item =>
+      `<li><strong>${escapeHtmlSafe(item.label)}:</strong> Not verified yet — check <a href="${escapeHtmlSafe(item.url)}" target="_blank" rel="noopener">${escapeHtmlSafe(item.place)}</a>.</li>`
+    ).join('');
   }
 }
 
@@ -1324,7 +1703,8 @@ async function loadStaticDataFiles() {
     if (me.ok) METRICS_DATA = await me.json();
     if (fl.ok) FORECAST_LOG = await fl.json();
   } catch (e) {
-    document.getElementById('trendsContainer').innerHTML = `<div class="state-panel state-error"><p>Failed loading benchmark files at ${formatLocalDateTime(new Date().toISOString())}.</p><button type="button" class="btn-secondary" onclick="loadStaticDataFiles()">Retry</button></div>`;
+    const chEl = document.getElementById('channelChartsGrid');
+    if (chEl) chEl.innerHTML = `<div class="state-panel state-error"><p>Failed loading benchmark files at ${formatLocalDateTime(new Date().toISOString())}.</p><button type="button" class="btn-secondary" onclick="loadStaticDataFiles()">Retry</button></div>`;
   }
 
   FORECAST_ROWS = computeForecastRows(SEASONALITY_DATA, TRENDS_DATA);
@@ -1344,9 +1724,11 @@ async function loadStaticDataFiles() {
     if (sl) sl.href = `mailto:${METRICS_DATA.contact_config.suggestion_email}?subject=AdMax%20Benchmark%20Suggestion`;
   }
   document.getElementById('hdrDataAsOf').textContent = `Data as of ${TRENDS_DATA.data_as_of || '2026-12-03'}`;
-  renderSummaryKpis();
-  renderTrendCards();
+  renderHeadlineStrip();
+  renderChannelCharts();
+  renderTtdRevenueCard();
   renderForecastSection();
+  renderDisagreementsAndMissing();
   populateNewsFilters();
   renderFeedHealthTable();
 }

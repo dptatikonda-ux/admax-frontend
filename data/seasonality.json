@@ -1,8 +1,9 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "data_as_of": "2026-12-03",
-  "method": "Q4 2026 Forecast = Q3 base (one named source per channel) * (1 + seasonal lift assumption). Displayed as Low, Base, High range. Assumptions are never published figures.",
-  "disclaimer": "Forecast, not a published figure. Assumptions can change.",
+  "headline": "Q4 is still in progress. No October or November figures are verified yet.",
+  "method": "Q4 estimate = Q3 value × seasonal lift from last year's November.",
+  "disclaimer": "Forecast, not a published figure.",
   "channels": [
     {
       "id": "all_programmatic_us",
