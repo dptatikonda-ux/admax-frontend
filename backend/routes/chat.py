@@ -1,19 +1,25 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 import os
-from typing import Optional
+from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeout
+from typing import Optional, Tuple
 
 router = APIRouter()
 
 def search_web(query: str) -> str:
-    try:
+    def _run():
         from duckduckgo_search import DDGS
         with DDGS() as ddgs:
             results = list(ddgs.text(query, max_results=4))
         if not results:
             return ""
         return "\n\n".join([f"Source: {r['href']}\n{r['title']}\n{r['body']}" for r in results])
-    except Exception:
+    try:
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            return pool.submit(_run).result(timeout=5.0)
+    except (Exception, FuturesTimeout) as e:
+        print(f"[{datetime.now(timezone.utc).isoformat()}] /api/chat search_web failed/timed out: {e}")
         return ""
 
 def search_knowledge(query: str) -> str:
@@ -39,17 +45,19 @@ def save_chat(session_id: str, role: str, content: str):
         pass
 
 def needs_search(message: str) -> bool:
+    if "[User uploaded a spreadsheet:" in message or "[User uploaded a screenshot:" in message:
+        return False
     keywords = [
         "version", "latest", "current", "update", "release", "new",
         "2025", "2026", "today", "recent", "changed", "announced",
-        "prebid", "gam", "google ad manager", "chrome", "privacy sandbox",
+        "prebid", "gam", "google ad manager", "chrome",
         "iab", "cpm", "cookie", "header bidding", "news", "trend",
         "earnings", "revenue", "magnite", "trade desk", "pubmatic",
         "ads.txt", "sellers.json", "uid2", "id5"
     ]
     return any(k in message.lower() for k in keywords)
 
-def call_ai(system_prompt: str, messages: list, image_b64: str = None) -> str:
+def call_ai(system_prompt: str, messages: list, image_b64: str = None) -> Tuple[str, str]:
     gemini_key = os.getenv("GEMINI_API_KEY")
     groq_key = os.getenv("GROQ_API_KEY")
     errors = []
@@ -59,7 +67,7 @@ def call_ai(system_prompt: str, messages: list, image_b64: str = None) -> str:
             import google.generativeai as genai
             genai.configure(api_key=gemini_key)
             model = genai.GenerativeModel(
-                model_name="gemini-3.5-flash",
+                model_name="gemini-2.5-flash",
                 system_instruction=system_prompt
             )
             # Build conversation history
@@ -77,7 +85,6 @@ def call_ai(system_prompt: str, messages: list, image_b64: str = None) -> str:
                 import io
                 from PIL import Image
                 
-                # Strip header if it's a data URL (e.g. data:image/png;base64,...)
                 if "," in image_b64:
                     _, base64_data = image_b64.split(",", 1)
                 else:
@@ -88,10 +95,10 @@ def call_ai(system_prompt: str, messages: list, image_b64: str = None) -> str:
                 response = chat.send_message([img, last_content])
             else:
                 response = chat.send_message(last_content)
-            return response.text
+            return response.text, "Gemini (gemini-2.5-flash)"
         except Exception as e:
             errors.append(f"Gemini error: {e}")
-            print(f"Gemini error: {e}")
+            print(f"[{datetime.now(timezone.utc).isoformat()}] /api/chat Gemini error: {e}")
 
     # Fallback to Groq
     if groq_key:
@@ -99,7 +106,6 @@ def call_ai(system_prompt: str, messages: list, image_b64: str = None) -> str:
             from groq import Groq
             client = Groq(api_key=groq_key)
             
-            # If there's an image, we append a notice to the user's message since Groq is text-only
             modified_messages = list(messages)
             if image_b64 and modified_messages:
                 modified_messages[-1] = {
@@ -114,14 +120,14 @@ def call_ai(system_prompt: str, messages: list, image_b64: str = None) -> str:
                 max_tokens=2000,
                 temperature=0.3
             )
-            return response.choices[0].message.content
+            return response.choices[0].message.content, "Groq (llama-3.3-70b-versatile)"
         except Exception as e:
             errors.append(f"Groq error: {e}")
-            print(f"Groq error: {e}")
+            print(f"[{datetime.now(timezone.utc).isoformat()}] /api/chat Groq error: {e}")
 
     if errors:
-        return f"⚠️ Chat Agent Error:\n" + "\n".join(errors)
-    return "I'm temporarily unavailable. Please try again in a moment. (No API keys found)"
+        return "⚠️ Chat Agent Error:\n" + "\n".join(errors), "error"
+    return "I'm temporarily unavailable. Please try again in a moment. (No API keys found)", "unavailable"
 
 class ChatRequest(BaseModel):
     message: str
@@ -150,9 +156,9 @@ async def chat(req: ChatRequest):
     full_system = system_prompt + extra
     messages = list(req.history) + [{"role": "user", "content": req.message}]
 
-    reply = call_ai(full_system, messages, image_b64=req.image)
+    reply, model_used = call_ai(full_system, messages, image_b64=req.image)
 
     save_chat(req.session_id, "user", req.message)
     save_chat(req.session_id, "assistant", reply)
 
-    return {"reply": reply, "session_id": req.session_id}
+    return {"reply": reply, "session_id": req.session_id, "model_used": model_used}

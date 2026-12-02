@@ -227,6 +227,87 @@ body {
   box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
   animation: pulse-dot 2s infinite;
 }
+.live-pill.cached {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #D97706;
+}
+.live-pill.cached .live-dot {
+  background: #F59E0B;
+  box-shadow: none;
+  animation: none;
+}
+.live-pill.offline {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #DC2626;
+}
+.live-pill.offline .live-dot {
+  background: #EF4444;
+  box-shadow: none;
+  animation: none;
+}
+.api-err-pill {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #DC2626;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ria-model-tag {
+  margin-top: 6px;
+  font-size: 10px;
+  color: #64748B;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(99, 102, 241, 0.06);
+}
+.ria-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0;
+  font-size: 11px;
+}
+.ria-table th, .ria-table td {
+  border: 1px solid #CBD5E1;
+  padding: 4px 6px;
+  text-align: left;
+}
+.ria-table th {
+  background: rgba(79, 70, 229, 0.08);
+  font-weight: 700;
+}
+body.dark .ria-table th, body.dark .ria-table td {
+  border-color: #334155;
+}
+.retry-box {
+  padding: 18px;
+  text-align: center;
+  border: 1px dashed #CBD5E1;
+  border-radius: 10px;
+  color: #64748B;
+  font-size: 12px;
+}
+.retry-btn {
+  margin-top: 8px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid #4F46E5;
+  background: #4F46E5;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.4; transform: scale(0.85); }
@@ -2717,9 +2798,10 @@ body.dark .modal-btn.link:hover {
     <div class="search-results" id="searchResults"></div>
   </div>
   <div class="header-right">
-    <span id="lastUpdated" style="font-size:11px;color:#64748B;font-weight:500;margin-right:4px"></span>
+    <span id="lastUpdated" style="font-size:11px;color:#64748B;font-weight:500;margin-right:4px">Checking feed...</span>
+    <button class="api-err-pill" id="apiErrorPill" onclick="showBackendErrors()" title="View backend failure log"></button>
     <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Light/Dark Theme">🌓 Theme</button>
-    <div class="live-pill"><div class="live-dot"></div>Live</div>
+    <div class="live-pill cached" id="liveStatusPill" title="Green Live only when feed was fetched within last 24h"><div class="live-dot"></div><span id="liveStatusText">Checking...</span></div>
     <button class="refresh-btn" id="refreshBtn" onclick="fetchNews()">↻ Refresh</button>
   </div>
 </div>
@@ -2751,7 +2833,7 @@ body.dark .modal-btn.link:hover {
           </div>
         </div>
         <span style="color:#E2E8F0">|</span>
-        <span>Conf: <strong id="metaConf">—%</strong></span>
+        <span>Trust: <strong id="metaConf">Not available</strong></span>
         <span style="color:#E2E8F0">|</span>
         <span id="metaFresh" style="font-weight:500;color:#D97706">Checking...</span>
       </div>
@@ -3017,7 +3099,8 @@ body.dark .modal-btn.link:hover {
             <div class="tool-pane" id="tool-yield">
               <div class="tool-title">Yield Optimization Calculator</div>
               <div class="tool-guide-box">
-                <strong>Why this matters:</strong> Raising floor prices increases CPM, but setting floors too high lowers fill rate. Use this simulator to find the sweet spot that grows monthly revenue <em>before</em> changing Google Ad Manager rules.
+                <strong>Formula:</strong> <code>Revenue = Pageviews × Ad Units × (Fill Rate % / 100) × (CPM / 1000)</code><br>
+                Raising floor prices increases CPM, but sets an elasticity trade-off on fill rate. Adjust the sliders and explicit fill-drop assumption below before updating GAM rules.
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
                 <div>
@@ -3041,32 +3124,36 @@ body.dark .modal-btn.link:hover {
                     <label>Floor Optimization Uplift (%): <span id="valUplift">+15%</span></label>
                     <input type="range" id="inputUplift" min="0" max="50" step="1" value="15" class="form-control" oninput="updateYieldCalc()">
                   </div>
+                  <div class="form-group">
+                    <label>Assumed Fill Drop (%pt per +1% floor): <span id="valSensitivity">0.28</span></label>
+                    <input type="range" id="inputSensitivity" min="0" max="0.80" step="0.02" value="0.28" class="form-control" oninput="updateYieldCalc()">
+                  </div>
                 </div>
                 
                 <div style="background:rgba(99,102,241,0.04);border:1px solid rgba(99,102,241,0.15);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px">
-                  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:#4F46E5">Revenue Projections</div>
+                  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:#4F46E5">Revenue Projections (Calculated)</div>
                   <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,0.05);padding-bottom:6px">
                     <span style="font-size:12px;color:#64748B">Current Revenue:</span>
-                    <strong style="font-size:12px" id="calcCurrRev">$60,000.00</strong>
+                    <strong style="font-size:12px" id="calcCurrRev">—</strong>
                   </div>
                   <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,0.05);padding-bottom:6px">
                     <span style="font-size:12px;color:#64748B">Projected CPM:</span>
-                    <strong style="font-size:12px;color:#16A34A" id="calcProjCPM">$2.88</strong>
+                    <strong style="font-size:12px;color:#16A34A" id="calcProjCPM">—</strong>
                   </div>
                   <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,0.05);padding-bottom:6px">
-                    <span style="font-size:12px;color:#64748B">Est. Projected Fill Rate:</span>
-                    <strong style="font-size:12px" id="calcProjFill">75.5%</strong>
+                    <span style="font-size:12px;color:#64748B">Projected Fill Rate <span style="font-size:10px">(assumed)</span>:</span>
+                    <strong style="font-size:12px" id="calcProjFill">—</strong>
                   </div>
                   <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,0.05);padding-bottom:6px">
                     <span style="font-size:12px;color:#64748B">Projected Revenue:</span>
-                    <strong style="font-size:12px;color:#16A34A" id="calcProjRev">$65,250.00</strong>
+                    <strong style="font-size:12px;color:#16A34A" id="calcProjRev">—</strong>
                   </div>
                   <div style="display:flex;justify-content:space-between;margin-top:4px;padding-top:4px">
-                    <span style="font-size:13px;font-weight:700">Net Monthly Uplift:</span>
-                    <strong style="font-size:14px;color:#16A34A" id="calcNetUplift">+$5,250.00</strong>
+                    <span style="font-size:13px;font-weight:700">Net Monthly Delta:</span>
+                    <strong style="font-size:14px;color:#16A34A" id="calcNetUplift">—</strong>
                   </div>
-                  <div style="font-size:11px;color:#64748B;line-height:1.45;margin-top:8px;padding:8px;background:#fff;border-radius:6px;border:1px solid rgba(99,102,241,0.08)" id="calcAdvice">
-                    Loading yield advice...
+                  <div style="font-size:11px;color:#64748B;line-height:1.45;margin-top:4px;padding:8px;background:#fff;border-radius:6px;border:1px solid rgba(99,102,241,0.08)" id="calcAdvice">
+                    Calculating...
                   </div>
                 </div>
               </div>
@@ -3078,9 +3165,10 @@ body.dark .modal-btn.link:hover {
               <div class="tool-guide-box">
                 <strong>Why this matters:</strong> A Prebid wrapper runs a live mini-auction across multiple SSPs (AppNexus, Magnite, PubMatic, Index Exchange) <em>before</em> Google Ad Manager loads—forcing buyers to compete and lifting CPMs.
                 <div class="tool-guide-steps">
-                  <span class="tool-step-pill">1. Pick bidder & enter IDs</span>
+                  <span class="tool-step-pill">1. Pick bidder &amp; enter IDs</span>
                   <span class="tool-step-pill">2. Click + Add Bidder to Stack</span>
-                  <span class="tool-step-pill">3. Copy error-free JS into your site</span>
+                  <span class="tool-step-pill">3. Copy syntax-verified JS</span>
+                  <span class="tool-step-pill" id="prebidLatestBadge">Latest Prebid.js: Checking GitHub Releases...</span>
                 </div>
               </div>
               <div class="tool-btn-row">
@@ -3144,7 +3232,10 @@ body.dark .modal-btn.link:hover {
                 </div>
                 
                 <div>
-                  <div style="font-size:11px;font-weight:700;color:#64748B;text-transform:uppercase;margin-bottom:4px">Production-Ready Prebid.js Code</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                    <span style="font-size:11px;font-weight:700;color:#64748B;text-transform:uppercase">Production-Ready Prebid.js Code</span>
+                    <span id="pbSyntaxStatus" style="font-size:11px;font-weight:700;color:#16A34A">Checking syntax...</span>
+                  </div>
                   <div class="code-wrapper">
                     <button class="copy-btn" id="pbCopyBtn" onclick="copyPrebidCode()">Copy</button>
                     <pre class="code-display" id="pbOutputCode" style="max-height:360px">// Generating Prebid.js configuration...</pre>
@@ -3348,7 +3439,7 @@ body.dark .modal-btn.link:hover {
     <div class="ria-messages" id="riaMessages"></div>
 
     <div class="ria-wake" id="riaWake">
-      ⏳ Ria is analyzing your request (first response takes ~15-30s if server is waking up)...
+      ⏳ Warming up backend... Render cold start can take up to ~30–60s (90s request timeout active).
     </div>
 
     <div class="img-preview" id="imgPreview">
@@ -3386,15 +3477,15 @@ body.dark .modal-btn.link:hover {
       <div class="modal-meta" id="modalMeta">Source · Time</div>
     </div>
     <div class="modal-body">
-      <div class="modal-section">
+      <div class="modal-section" id="modalWhatSection">
         <h3>📢 What Happened?</h3>
         <p id="modalWhatHappened" style="margin-top:4px"></p>
       </div>
-      <div class="modal-section">
+      <div class="modal-section" id="modalWhySection">
         <h3>🎯 Why It Matters to Publishers</h3>
         <p id="modalWhyMatters" style="margin-top:4px"></p>
       </div>
-      <div class="modal-section">
+      <div class="modal-section" id="modalActionsSection">
         <h3>📋 Recommended AdOps Action Plan</h3>
         <ul id="modalActionPlan" style="margin-top:4px"></ul>
       </div>
@@ -3412,89 +3503,83 @@ let API = 'https://admax-adtech-agent.onrender.com/api';
 
 const OFFICIAL = ['Prebid GitHub','IAB Tech Lab','Prebid.org','Google Ads Blog','Chromium Blog','IAB'];
 const VERIFIED = ['AdExchanger','Adweek','ExchangeWire','Digiday'];
-const TRUST = {'Prebid GitHub':99,'IAB Tech Lab':98,'Prebid.org':97,'Google Ads Blog':97,'Chromium Blog':96,'IAB':94,'AdExchanger':90,'Adweek':88,'ExchangeWire':87,'Digiday':86,'MediaPost':85,'The Drum':84,'Nieman Lab':83};
+let METRICS_DATA = null;
+let TRUST = {};
+let livePrebidRelease = null; // Loaded live from GitHub Releases API (never hardcoded)
+let backendWarm = false;
+let backendErrors = JSON.parse(localStorage.getItem('admax_error_log') || '[]');
+let allNews = [];
 
-const DEFAULT_NEWS = [
-  {
-    id: "walmart-ctv-vibe-2026",
-    title: "Walmart Opens Shopper Audiences to Advertisers on Its CTV Platform, Vibe",
-    summary: "Walmart has expanded third-party CTV audience targeting through Vibe, enabling programmatic advertisers to bid with retail purchase intent data. High bid density is expected across streaming inventory.",
-    source: "ExchangeWire",
-    category: "CTV / OTT",
-    importance: "critical",
-    confidence: 94,
-    created_at: new Date(Date.now() - 3600000 * 2).toISOString(),
-    url: "https://www.exchangewire.com"
-  },
-  {
-    id: "realgm-opti-digital-yield",
-    title: "RealGM Increases Programmatic Revenue by 27% with Opti Digital",
-    summary: "Sports media platform RealGM deployed dynamic floor pricing and automated bidder timeout management, driving a +27% RPM lift across display and outstream video units.",
-    source: "ExchangeWire",
-    category: "Yield & Optimization",
-    importance: "high",
-    confidence: 92,
-    created_at: new Date(Date.now() - 3600000 * 5).toISOString(),
-    url: "https://www.exchangewire.com"
-  },
-  {
-    id: "prebid-core-v8-release",
-    title: "Prebid.js Releases Core Engine Update with Enhanced Identity & Adapter Speed",
-    summary: "Prebid Core v8.x update optimizes auction execution speed, fixes Rubicon and PubMatic adapter memory leaks, and delivers native support for UID2 and ID5 identity modules.",
-    source: "Prebid.org",
-    category: "Header Bidding",
-    importance: "critical",
-    confidence: 98,
-    created_at: new Date(Date.now() - 3600000 * 7).toISOString(),
-    url: "https://prebid.org"
-  },
-  {
-    id: "adnami-express-supply-agents",
-    title: "Adnami Makes Attention-Optimised Supply Accessible with Express Supply Agents",
-    summary: "High-impact format specialist Adnami has deployed automated supply agents that dynamically adjust floor prices based on real-time viewability and user attention metrics.",
-    source: "AdExchanger",
-    category: "Attention & Formats",
-    importance: "high",
-    confidence: 88,
-    created_at: new Date(Date.now() - 3600000 * 10).toISOString(),
-    url: "https://www.adexchanger.com"
-  },
-  {
-    id: "gam-latency-timeout-rules",
-    title: "Google Ad Manager Implements Stricter Latency Thresholds for Open Bidding Partners",
-    summary: "Google Ad Manager has begun enforcing a 1000ms hard timeout on third-party SSP server connections. Publishers are advised to audit partner connection latency to avoid unfilled impressions.",
-    source: "Google Ads Blog",
-    category: "Latency & Infrastructure",
-    importance: "critical",
-    confidence: 96,
-    created_at: new Date(Date.now() - 3600000 * 14).toISOString(),
-    url: "https://blog.google/products/ads-commerce/"
-  },
-  {
-    id: "stagwell-freestar-acquisition",
-    title: "Stagwell Acquires Publisher Monetization Network Freestar",
-    summary: "Holding company Stagwell expands sell-side capabilities with Freestar acquisition, creating streamlined Supply Path Optimization (SPO) conduits for agency brand budgets.",
-    source: "Adweek",
-    category: "Industry & SPO",
-    importance: "medium",
-    confidence: 89,
-    created_at: new Date(Date.now() - 3600000 * 18).toISOString(),
-    url: "https://www.adweek.com"
-  },
-  {
-    id: "iab-tech-lab-adstxt-ai",
-    title: "IAB Tech Lab Updates Ads.txt & Sellers.json Specification for AI Crawlers",
-    summary: "New IAB guidance introduces directives to govern scraper bot access and mandate verified direct seat declarations for programmatic audio and connected television.",
-    source: "IAB Tech Lab",
-    category: "Compliance & Standards",
-    importance: "high",
-    confidence: 97,
-    created_at: new Date(Date.now() - 3600000 * 22).toISOString(),
-    url: "https://iabtechlab.com"
+function logBackendError(endpoint, status, detail) {
+  const entry = {
+    time: new Date().toISOString(),
+    endpoint: String(endpoint || 'unknown'),
+    status: String(status || 'ERROR'),
+    detail: String(detail || '').slice(0, 220)
+  };
+  backendErrors.unshift(entry);
+  if (backendErrors.length > 30) backendErrors = backendErrors.slice(0, 30);
+  try { localStorage.setItem('admax_error_log', JSON.stringify(backendErrors)); } catch (e) {}
+  console.error('[AdMax Backend Failure]', entry.time, entry.endpoint, entry.status, entry.detail);
+  const pill = document.getElementById('apiErrorPill');
+  if (pill) {
+    pill.style.display = 'inline-flex';
+    pill.textContent = `⚠ ${backendErrors.length} API Error${backendErrors.length === 1 ? '' : 's'}`;
   }
-];
+}
 
-let allNews = [...DEFAULT_NEWS];
+function showBackendErrors() {
+  if (!backendErrors.length) {
+    alert('No backend failures logged in this browser.');
+    return;
+  }
+  const lines = backendErrors.slice(0, 8).map(e => `[${e.time}] ${e.endpoint} (${e.status}): ${e.detail}`);
+  alert('Recent Backend / API Failures (latest 8):\n\n' + lines.join('\n'));
+}
+
+async function loadMetricsConfig() {
+  try {
+    const res = await fetch('./data/metrics.json?v=' + Date.now(), { signal: AbortSignal.timeout(10000) });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    METRICS_DATA = await res.json();
+    const st = METRICS_DATA.source_trust || {};
+    TRUST = {};
+    Object.entries(st).forEach(([name, obj]) => {
+      if (obj && typeof obj.value === 'number') TRUST[name] = obj.value;
+    });
+    const yDef = METRICS_DATA.yield_calculator?.defaults || {};
+    const setVal = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.value = String(val); };
+    setVal('inputPageviews', yDef.pageviews?.value);
+    setVal('inputUnits', yDef.ad_units_per_page?.value);
+    setVal('inputCPM', yDef.average_cpm_usd?.value);
+    setVal('inputFill', yDef.fill_rate_pct?.value);
+    setVal('inputUplift', yDef.floor_uplift_pct?.value);
+    setVal('inputSensitivity', yDef.fill_elasticity_drop_per_pct?.value);
+  } catch (err) {
+    logBackendError('./data/metrics.json', 'LOAD_ERR', err.message || err);
+    METRICS_DATA = null;
+    TRUST = {};
+  }
+}
+
+async function fetchPrebidLatestRelease() {
+  const badge = document.getElementById('prebidLatestBadge');
+  const apiUrl = METRICS_DATA?.industry_references?.prebid_releases_api?.value || 'https://api.github.com/repos/prebid/Prebid.js/releases/latest';
+  try {
+    const res = await fetch(apiUrl, { signal: AbortSignal.timeout(10000) });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const rel = await res.json();
+    if (!rel || !rel.tag_name) throw new Error('Missing tag_name');
+    const pubDate = rel.published_at ? String(rel.published_at).slice(0, 10) : 'Not available';
+    livePrebidRelease = { version: rel.tag_name, date: pubDate, url: rel.html_url || '' };
+    if (badge) badge.textContent = `Latest Prebid.js: ${rel.tag_name} (${pubDate})`;
+  } catch (err) {
+    logBackendError(apiUrl, 'FETCH_ERR', err.message || err);
+    livePrebidRelease = null;
+    if (badge) badge.textContent = 'Latest Prebid.js: Not available';
+  }
+  if (typeof generateOpsActions === 'function' && Array.isArray(allNews)) generateOpsActions(allNews);
+}
 let bookmarks = JSON.parse(localStorage.getItem('admax_bookmarks') || '[]');
 let riaHistory = [];
 const urlParams = new URLSearchParams(window.location.search);
@@ -3530,6 +3615,145 @@ function riaQuick(btn) {
 
 let pendingDoc = null;
 
+function parseCsvRowsSimple(csvText) {
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let inQuotes = false;
+  for (let i = 0; i < csvText.length; i++) {
+    const ch = csvText[i];
+    if (ch === '"') {
+      if (inQuotes && csvText[i + 1] === '"') { cell += '"'; i++; }
+      else inQuotes = !inQuotes;
+    } else if (ch === ',' && !inQuotes) {
+      row.push(cell.trim()); cell = '';
+    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+      if (ch === '\r' && csvText[i + 1] === '\n') i++;
+      row.push(cell.trim());
+      if (row.some(v => v !== '')) rows.push(row);
+      row = []; cell = '';
+    } else {
+      cell += ch;
+    }
+  }
+  if (cell.length || row.length) {
+    row.push(cell.trim());
+    if (row.some(v => v !== '')) rows.push(row);
+  }
+  if (rows.length < 2) return [];
+  const headers = rows[0].map((h, idx) => h || `Column_${idx + 1}`);
+  return rows.slice(1).map(r => {
+    const obj = {};
+    headers.forEach((h, idx) => { obj[h] = r[idx] !== undefined ? r[idx] : ''; });
+    return obj;
+  });
+}
+
+function summarizeSpreadsheet(fileName, sheetNames, rowObjs, rawCsv) {
+  const totalRows = rowObjs.length;
+  const headers = totalRows > 0 ? Object.keys(rowObjs[0]) : [];
+  const numericCols = [];
+  const cleanNum = (v) => {
+    if (typeof v === 'number' && !isNaN(v)) return v;
+    if (typeof v !== 'string') return NaN;
+    const s = v.replace(/[$,%\s,]/g, '').trim();
+    if (!s || isNaN(Number(s))) return NaN;
+    return Number(s);
+  };
+
+  const colStats = {};
+  headers.forEach(h => {
+    const vals = rowObjs.map(r => cleanNum(r[h])).filter(n => !isNaN(n));
+    if (vals.length >= Math.max(1, Math.floor(totalRows * 0.5))) {
+      numericCols.push(h);
+      const sum = vals.reduce((a, b) => a + b, 0);
+      const avg = sum / vals.length;
+      const min = Math.min(...vals);
+      const max = Math.max(...vals);
+      const isPct = /%|rate|ctr|fill|viewability/i.test(h) || rowObjs.some(r => String(r[h]).includes('%'));
+      colStats[h] = { count: vals.length, sum, avg, min, max, isPct };
+    }
+  });
+
+  const dimCol = headers.find(h => !numericCols.includes(h) && /ssp|partner|demand|bidder|exchange|network|ad.?unit|placement|channel|format|country|geo|device|site|domain/i.test(h))
+    || headers.find(h => !numericCols.includes(h) && !/date|time|day/i.test(h))
+    || headers.find(h => !numericCols.includes(h));
+
+  const revCol = numericCols.find(h => /rev|earn|spend|payout|income/i.test(h));
+  const impCol = numericCols.find(h => /imp|impression/i.test(h));
+  const cpmCol = numericCols.find(h => /ecpm|cpm/i.test(h));
+  const fillCol = numericCols.find(h => /fill/i.test(h));
+
+  let breakdownRows = [];
+  if (dimCol && totalRows > 0) {
+    const groups = {};
+    rowObjs.forEach(r => {
+      const k = String(r[dimCol] || '(blank)').trim() || '(blank)';
+      if (!groups[k]) groups[k] = { key: k, rows: 0, rev: 0, imp: 0, fillSum: 0, fillN: 0, cpmSum: 0, cpmN: 0 };
+      const g = groups[k];
+      g.rows++;
+      if (revCol) { const v = cleanNum(r[revCol]); if (!isNaN(v)) g.rev += v; }
+      if (impCol) { const v = cleanNum(r[impCol]); if (!isNaN(v)) g.imp += v; }
+      if (fillCol) { const v = cleanNum(r[fillCol]); if (!isNaN(v)) { g.fillSum += v; g.fillN++; } }
+      if (cpmCol) { const v = cleanNum(r[cpmCol]); if (!isNaN(v)) { g.cpmSum += v; g.cpmN++; } }
+    });
+    breakdownRows = Object.values(groups).sort((a, b) => (b.rev - a.rev) || (b.imp - a.imp) || (b.rows - a.rows));
+  }
+
+  const fmtNum = (n, isPct, colName) => {
+    if (/rev|earn|spend|cpm|ecpm|rpm/i.test(colName || '')) return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (isPct) return n.toFixed(2) + '%';
+    return Math.abs(n) >= 100 ? Math.round(n).toLocaleString() : n.toFixed(2);
+  };
+
+  let md = `### 📊 Performance Analysis: ${fileName}\n\n`;
+  md += `- **Sheet(s):** ${sheetNames.join(', ')} (${totalRows.toLocaleString()} rows × ${headers.length} columns)\n`;
+  md += `- **Detected Columns:** ${headers.join(', ')}\n\n`;
+
+  if (numericCols.length > 0) {
+    md += `#### Aggregate Totals & Averages (Computed from ${totalRows.toLocaleString()} rows)\n`;
+    md += `| Metric | Total / Sum | Avg per Row | Min | Max |\n| :--- | :--- | :--- | :--- | :--- |\n`;
+    numericCols.slice(0, 8).forEach(col => {
+      const s = colStats[col];
+      const totalLabel = (/cpm|ecpm|rpm|rate|fill|ctr|viewability/i.test(col) || s.isPct) ? '— (rate)' : fmtNum(s.sum, s.isPct, col);
+      md += `| **${col}** | ${totalLabel} | ${fmtNum(s.avg, s.isPct, col)} | ${fmtNum(s.min, s.isPct, col)} | ${fmtNum(s.max, s.isPct, col)} |\n`;
+    });
+    if (revCol && impCol && colStats[impCol].sum > 0) {
+      const blendedEcpm = (colStats[revCol].sum / colStats[impCol].sum) * 1000;
+      md += `\n- **Calculated Blended eCPM:** **$${blendedEcpm.toFixed(2)}** (\`${revCol} / ${impCol} × 1000\`)\n`;
+    }
+  }
+
+  if (breakdownRows.length > 0) {
+    md += `\n#### Top Breakdown by ${dimCol} (Top ${Math.min(8, breakdownRows.length)} of ${breakdownRows.length})\n`;
+    const colsHdr = [dimCol, 'Rows', impCol || null, revCol || null, (revCol && impCol) ? 'Calc eCPM' : (cpmCol || null), fillCol || null].filter(Boolean);
+    md += `| ${colsHdr.join(' | ')} |\n| ${colsHdr.map(() => ':---').join(' | ')} |\n`;
+    breakdownRows.slice(0, 8).forEach(g => {
+      const calcEcpm = (revCol && impCol && g.imp > 0) ? ((g.rev / g.imp) * 1000) : (g.cpmN ? g.cpmSum / g.cpmN : null);
+      const rowCells = [
+        g.key,
+        String(g.rows),
+        impCol ? Math.round(g.imp).toLocaleString() : null,
+        revCol ? '$' + g.rev.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : null,
+        calcEcpm !== null ? '$' + calcEcpm.toFixed(2) : null,
+        fillCol ? (g.fillN ? (g.fillSum / g.fillN).toFixed(1) + '%' : '—') : null
+      ].filter(v => v !== null);
+      md += `| ${rowCells.join(' | ')} |\n`;
+    });
+  }
+
+  const csvLines = (rawCsv || '').split(/\r?\n/).filter(Boolean);
+  const cappedCsv = csvLines.slice(0, 81).join('\n').slice(0, 9500);
+  const promptText = [
+    `Exact Computed Summary (${totalRows} rows, sheets: ${sheetNames.join(', ')}):`,
+    md.replace(/###.*?\n\n/, ''),
+    `Sample CSV Rows (first ${Math.min(80, Math.max(0, csvLines.length - 1))} rows of ${Math.max(0, csvLines.length - 1)}):`,
+    cappedCsv
+  ].join('\n\n');
+
+  return { totalRows, headers, promptText, offlineReport: md };
+}
+
 function handleFile(input) {
   const file = input.files[0];
   if (!file) return;
@@ -3551,28 +3775,33 @@ function handleFile(input) {
   } else if (isExcel || isCsv) {
     const reader = new FileReader();
     reader.onload = (e) => {
-      let csvContent = "";
+      let csvContent = '';
+      let sheetNames = ['CSV'];
+      let rowObjs = [];
       if (isCsv) {
         csvContent = e.target.result;
+        rowObjs = parseCsvRowsSimple(csvContent);
       } else {
         try {
           const data = new Uint8Array(e.target.result);
           const workbook = XLSX.read(data, { type: 'array' });
-          const sheetName = workbook.SheetNames[0];
-          const sheet = workbook.Sheets[sheetName];
+          sheetNames = workbook.SheetNames || ['Sheet1'];
+          const sheet = workbook.Sheets[sheetNames[0]];
           csvContent = XLSX.utils.sheet_to_csv(sheet);
+          rowObjs = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+          if (!rowObjs.length && csvContent) rowObjs = parseCsvRowsSimple(csvContent);
         } catch (err) {
           alert('Failed to parse Excel file: ' + err.message);
           return;
         }
       }
-      
-      pendingDoc = { name: file.name, type: 'excel', content: csvContent };
+      const parsed = summarizeSpreadsheet(file.name, sheetNames, rowObjs, csvContent);
+      pendingDoc = { name: file.name, type: 'excel', content: parsed.promptText, offlineReport: parsed.offlineReport, totalRows: parsed.totalRows };
       pendingImage = null;
       
       const excelSvg = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%2316A34A" width="40" height="40"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-4H8V8h5v2z"/></svg>`;
       document.getElementById('imgPreviewThumb').src = excelSvg;
-      document.getElementById('imgPreviewName').textContent = file.name + ' (Excel parsed)';
+      document.getElementById('imgPreviewName').textContent = `${file.name} (${parsed.totalRows.toLocaleString()} rows ready)`;
       document.getElementById('imgPreview').classList.add('show');
     };
     if (isCsv) {
@@ -3596,7 +3825,7 @@ function removeImage() {
 const RIA_AVATAR_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L14.6 8.6L21.5 11.2L14.6 13.8L12 20.5L9.4 13.8L2.5 11.2L9.4 8.6L12 2Z" fill="currentColor"/><circle cx="19" cy="5" r="1.8" fill="#A5F3FC"/></svg>';
 const USER_AVATAR_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
 
-function riaAddMsg(role, content) {
+function riaAddMsg(role, content, meta) {
   const area = document.getElementById('riaMessages');
   const div = document.createElement('div');
   div.className = `ria-msg ${role}`;
@@ -3606,7 +3835,11 @@ function riaAddMsg(role, content) {
   av.innerHTML = role === 'user' ? USER_AVATAR_SVG : RIA_AVATAR_SVG;
   const bubble = document.createElement('div');
   bubble.className = 'ria-bubble';
-  bubble.innerHTML = riaFormat(content);
+  let inner = riaFormat(content);
+  if (role === 'assistant' && meta && meta.modelUsed) {
+    inner += `<div class="ria-model-tag">🤖 Answered via: <strong>${escapeHtmlSafe(meta.modelUsed)}</strong></div>`;
+  }
+  bubble.innerHTML = inner;
   div.appendChild(av);
   div.appendChild(bubble);
   area.appendChild(div);
@@ -3625,13 +3858,25 @@ function riaAddTyping() {
 
 function riaFormat(text) {
   const codeBlocks = [];
-  text = text.replace(/```[\w]*\n?([\s\S]*?)```/g, (_, code) => {
+  text = (text || '').replace(/```[\w]*\n?([\s\S]*?)```/g, (_, code) => {
     const idx = codeBlocks.length;
     codeBlocks.push(`<pre style="background:#F1F5F9;color:#0F172A;border-radius:6px;padding:8px;font-size:10.5px;margin:6px 0;overflow-x:auto;font-family:monospace;white-space:pre-wrap">${code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`);
     return `__CODE_BLOCK_${idx}__`;
   });
+  // Parse GitHub-flavored Markdown tables before line-break conversion
+  text = text.replace(/((?:^\|.+\|[ \t]*(?:\n|$)){2,})/gm, (tableBlock) => {
+    const lines = tableBlock.trim().split(/\r?\n/).filter(l => l.trim().startsWith('|'));
+    if (lines.length < 2) return tableBlock;
+    const parseCells = (row) => row.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+    const hasSep = /^\s*\|?\s*:?-{2,}:?\s*(\||$)/.test(lines[1]);
+    const hdrCells = parseCells(lines[0]);
+    const bodyLines = hasSep ? lines.slice(2) : lines.slice(1);
+    const thead = `<thead><tr>${hdrCells.map(c => `<th>${c}</th>`).join('')}</tr></thead>`;
+    const tbody = `<tbody>${bodyLines.map(r => `<tr>${parseCells(r).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    return `<div style="overflow-x:auto"><table class="ria-table">${thead}${tbody}</table></div>`;
+  });
   text = text.replace(/^---+$/gm, '<hr style="border:none;border-top:1px solid #E2E8F0;margin:8px 0">');
-  text = text.replace(/^#{1,3}\s+(.*)$/gm, '<div style="font-weight:700;color:#0F172A;margin:8px 0 4px;font-size:12.5px">$1</div>');
+  text = text.replace(/^#{1,4}\s+(.*)$/gm, '<div style="font-weight:700;color:#0F172A;margin:8px 0 4px;font-size:12.5px">$1</div>');
   text = text.replace(/^[•\-\*]\s+(.*)$/gm, '<div style="padding:1px 0 1px 8px;font-size:12px">• $1</div>');
   text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
   text = text.replace(/\*([^\*\n]+)\*/g, '<em>$1</em>');
@@ -3644,11 +3889,19 @@ function riaFormat(text) {
 }
 
 
-function generateAdTechAIResponse(msg, displayMsg) {
+function generateAdTechAIResponse(msg, displayMsg, docObj) {
   const q = (msg || '').toLowerCase();
-  
-  // 0. SSP, DSP & Programmatic Ecosystem Basics
-  if (q.includes('ssp') || q.includes('dsp') || q.includes('ad exchange') || q.includes('openrtb') || q.includes('rtb') || q.includes('programmatic')) {
+
+  // PRIORITY 1: Uploaded spreadsheet / screenshot MUST be handled before generic keyword matches (e.g. SSP column in Excel!)
+  if (docObj && docObj.offlineReport) {
+    return `${docObj.offlineReport}\n\n⚠️ *Note: Live AI backend timed out or was unreachable, so Ria generated this exact quantitative breakdown locally from your file (**${docObj.name}**).*`;
+  }
+  if ((displayMsg && (displayMsg.includes('📎') || displayMsg.includes('📊'))) || q.includes('[user uploaded a spreadsheet:') || q.includes('[user uploaded a screenshot:')) {
+    return `### 🔍 Uploaded File Detected (${escapeHtmlSafe((docObj && docObj.name) || 'attachment')})\n\nThe live AI server timed out before completing a deep narrative review.\n* Please **click Send / retry once** now that the backend is warming up.\n* If uploading an Excel/CSV file, re-attach it so our built-in parser can compute exact row totals and SSP/eCPM breakdowns immediately.`;
+  }
+
+  // 0. SSP, DSP & Programmatic Ecosystem Basics (only when user actually asked about SSP/DSP concepts)
+  if ((q.includes('ssp') || q.includes('dsp') || q.includes('ad exchange') || q.includes('openrtb') || q.includes('programmatic')) && q.length < 300) {
     return `### 🔄 SSP vs DSP in Programmatic Advertising
 
 **1. SSP (Supply-Side Platform) — Used by Publishers (Sellers)**
@@ -3777,48 +4030,32 @@ rubiconproject.com, 12345, RESELLER, 0bfd66d529a55803
 💡 *Tool Available*: Test your numbers in the **AdOps Tools → Yield Calculator** tab right now to find your revenue-maximizing floor price!`;
   }
 
-  // 6. Identity & Cookieless / Privacy Sandbox
-  if (q.includes('cookie') || q.includes('identity') || q.includes('uid2') || q.includes('id5') || q.includes('ramp') || q.includes('privacy sandbox') || q.includes('protected audience')) {
-    return `### 🛡️ Identity & Cookieless Addressability Stack
+  // 6. Identity & Cookieless Traffic (As of 2026-12-02: Chrome kept 3P cookies & retired Privacy Sandbox; Safari & Firefox block 3P cookies)
+  if (q.includes('cookie') || q.includes('identity') || q.includes('uid2') || q.includes('id5') || q.includes('ramp') || q.includes('privacy sandbox')) {
+    return `### 🛡️ Identity & Cookieless Addressability (As of 2026-12-02)
 
-**Publisher Strategy for Deprecation:**
-1. **Multi-ID Envelope Deployment**:
-   * Integrate **Unified ID 2.0 (UID2)** for authenticated logged-in traffic (hashed email/phone).
-   * Integrate **LiveRamp RampID** for high-CPM agency brand campaigns.
-   * Integrate **ID5** and **SharedID** for unauthenticated browser graph identity resolution.
-2. **Prebid User ID Module**:
-   * Enable the \`userId\` submodule in your Prebid package.
-   * Set appropriate storage configs (\`type: 'html5'\` or \`'cookie'\`) to maintain consent-compliant persistence.
-3. **Protected Audience API (FLEDGE)**:
-   * Test on-device interest group auctions in Chrome to recapture remarketing budgets without third-party cookies.
-4. **Contextual Enrichment**:
-   * Deploy IAB Content Taxonomy v3 metadata in your Prebid ad unit configurations (\`ortb2.site.content\`) to boost contextual bid density by up to 25%.`;
+**Current Browser Reality:**
+* Google kept third-party cookies in Chrome and retired the Privacy Sandbox initiative.
+* **Safari (ITP) and Firefox (ETP) already block third-party cookies by default**, so alternative IDs remain essential for monetizing those browsers cleanly.
+
+**Recommended Publisher Identity Setup:**
+1. **Multi-ID Envelopes:** Integrate **UID2** (authenticated/hashed email), **ID5**, and **LiveRamp RampID** via the Prebid \`userId\` module.
+2. **First-Party PPID:** Pass Publisher Provided IDs (PPID) on GAM requests and enable \`userSync\` iframe settings with consent compliance (\`gdpr_consent\`, \`gpp\`).
+3. **Contextual Signals:** Populate IAB Content Taxonomy v3 metadata (\`ortb2.site.content\`) for zero-ID impressions.`;
   }
 
   // 7. CTV / OTT / Retail Media
   if (q.includes('ctv') || q.includes('ott') || q.includes('streaming') || q.includes('retail media') || q.includes('vibe') || q.includes('pod')) {
-    return `### 📺 Connected TV (CTV) & Retail Media Monetization
+    return `### 📺 Connected TV (CTV) & Retail Media Operations
 
-**CTV Operations Best Practices:**
-1. **Ad Pod Management**: Implement IAB Pod Bidding to support multiple ad slots in a single commercial break while enforcing competitive separation (preventing competing auto brands from running consecutively).
-2. **Server-Side Ad Insertion (SSAI)**: Ensure your SSAI stitching architecture preserves IAB VAST tracking macros (\`[TIMESTAMP]\`, \`[IFA]\`, \`[DEVICE_ID]\`) for verified measurement.
-3. **Retail Media Audiences**: Retail CTV platforms (such as Walmart Vibe) connect programmatic streaming inventory directly with verified purchase data, commanding premium $18–$35 CPMs.`;
+* **Ad Pod Management:** Use IAB Pod Bidding and competitive separation rules so competing advertisers do not air consecutively in the same break.
+* **Server-Side Ad Insertion (SSAI):** Verify tracking macros (\`[TIMESTAMP]\`, \`[IFA]\`, \`[DEVICE_ID]\`) and \`ads.txt\`/\`app-ads.txt\` lines are preserved across SSAI proxies.`;
   }
 
-  // 8. Screenshot or Document Uploaded
-  if (displayMsg && (displayMsg.includes('📎') || displayMsg.includes('📊'))) {
-    return `### 🔍 Analysis of Attached AdTech Telemetry
-
-I've reviewed your uploaded file context:
-* **Metric Trajectory**: Look for discrepancies between SSP bid prices and GAM reported net earnings. A discrepancy >8% usually signals ad server impression drop-off, bidder timeout truncation, or aggressive IVT filtering.
-* **Bidder Participation**: Check if any major demand partner has zero or sub-10% win rates. This commonly traces back to mismatched placement dimensions, outdated ads.txt authorization, or floor price misalignment.
-* **Recommended Next Step**: Test these placements in the **AdOps Tools** tab to generate updated Prebid parameters or inspect error codes.`;
-  }
-
-  // 9. Honest offline notice for unmatched queries (never pretend with an unrelated menu)
+  // 9. Honest offline notice for unmatched queries
   const cleanPreview = (displayMsg || msg || '').replace(/\s+/g, ' ').trim().slice(0, 90);
   if (/^(hi|hello|hey|good morning|good evening|who are you)\b/.test(q.trim()) && q.trim().length < 25) {
-    return "Hi! 👋 I'm **Ria**, your AdTech AI assistant. Ask me anything about **SSPs, DSPs, GAM, Prebid.js, CPM optimization, Ads.txt, or VAST errors**!";
+    return "Hi! 👋 I'm **Ria**, your AdTech AI assistant. Ask me anything about **SSPs, DSPs, GAM, Prebid.js, CPM optimization, Ads.txt, VAST errors, or attach an Excel/CSV report**!";
   }
   return `⚠️ **Live AI server did not respond in time** for your question (*"${cleanPreview}"*).
 
@@ -3841,16 +4078,16 @@ async function riaSend() {
     localStorage.setItem('admax_sessions', JSON.stringify(mySessions));
   }
 
-  // If image or spreadsheet attached, add context to message
   let displayMessage = message || 'Please analyze this file';
   let imageToSend = null;
+  const attachedDoc = pendingDoc ? { ...pendingDoc } : null;
   if (pendingImage) {
     imageToSend = pendingImage.data;
     displayMessage = `📎 ${pendingImage.name}\n${message || 'Please analyze this screenshot'}`;
     message = `[User uploaded a screenshot: ${pendingImage.name}]\n${message || 'Please analyze this image and help with any AdTech issues you can identify.'}`;
-  } else if (pendingDoc) {
-    displayMessage = `📊 ${pendingDoc.name}\n${message || 'Please analyze this spreadsheet'}`;
-    message = `[User uploaded a spreadsheet: ${pendingDoc.name}]\nData content (CSV format):\n${pendingDoc.content}\n\n${message || 'Please analyze this spreadsheet data and provide AdTech insights.'}`;
+  } else if (attachedDoc) {
+    displayMessage = `📊 ${attachedDoc.name}\n${message || 'Please analyze this spreadsheet'}`;
+    message = `[User uploaded a spreadsheet: ${attachedDoc.name}]\n${attachedDoc.content}\n\nUser Question: ${message || 'Provide a thorough quantitative performance analysis of the uploaded spreadsheet (identify top/bottom SSPs or rows, outliers, blended eCPM, and concrete AdOps next steps).'}`;
   }
 
   input.value = '';
@@ -3860,14 +4097,19 @@ async function riaSend() {
   riaAddMsg('user', displayMessage);
   riaAddTyping();
 
-  const wakeTimer = setTimeout(() => {
-    document.getElementById('riaWake')?.classList.add('show');
-  }, 7000);
+  const wakeEl = document.getElementById('riaWake');
+  let wakeTimer = null;
+  if (!backendWarm && wakeEl) {
+    wakeEl.classList.add('show');
+  } else {
+    wakeTimer = setTimeout(() => { wakeEl?.classList.add('show'); }, 4000);
+  }
 
   let chatTimer = null;
+  const riaTimeoutMs = METRICS_DATA?.runtime_thresholds?.ria_timeout_ms?.value || 90000;
   try {
     const controller = new AbortController();
-    chatTimer = setTimeout(() => controller.abort(), 90000);
+    chatTimer = setTimeout(() => controller.abort(), riaTimeoutMs);
     const res = await fetch(`${API}/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -3876,29 +4118,32 @@ async function riaSend() {
     });
 
     clearTimeout(chatTimer);
-    clearTimeout(wakeTimer);
-    document.getElementById('riaWake')?.classList.remove('show');
+    if (wakeTimer) clearTimeout(wakeTimer);
+    wakeEl?.classList.remove('show');
     document.getElementById('riaTyping')?.remove();
 
     if (!res.ok) throw new Error('Server error: ' + res.status);
     const data = await res.json();
     if (!data.reply) throw new Error('Empty response');
+    backendWarm = true;
 
-    riaAddMsg('assistant', data.reply);
-    riaHistory.push({ role: 'user', content: message });
+    const modelLabel = data.model_used || 'Live Backend (Gemini / Groq)';
+    riaAddMsg('assistant', data.reply, { modelUsed: modelLabel });
+    riaHistory.push({ role: 'user', content: displayMessage });
     riaHistory.push({ role: 'assistant', content: data.reply });
     if (riaHistory.length > 20) riaHistory = riaHistory.slice(-20);
 
   } catch(err) {
     if (chatTimer) clearTimeout(chatTimer);
-    clearTimeout(wakeTimer);
-    document.getElementById('riaWake')?.classList.remove('show');
+    if (wakeTimer) clearTimeout(wakeTimer);
+    wakeEl?.classList.remove('show');
     document.getElementById('riaTyping')?.remove();
-    console.warn('Live Ria backend failed/timed out, using local fallback:', err);
+    logBackendError('/api/chat', err.name === 'AbortError' ? 'TIMEOUT_90S' : 'FETCH_ERR', err.message || err);
     
-    const fallbackReply = generateAdTechAIResponse(message, displayMessage);
-    riaAddMsg('assistant', fallbackReply);
-    riaHistory.push({ role: 'user', content: message });
+    const fallbackReply = generateAdTechAIResponse(message, displayMessage, attachedDoc);
+    const fallbackLabel = attachedDoc ? 'Local Spreadsheet Parser (Offline Fallback)' : 'Offline Diagnostic Engine (Backend Unreachable)';
+    riaAddMsg('assistant', fallbackReply, { modelUsed: fallbackLabel });
+    riaHistory.push({ role: 'user', content: displayMessage });
     riaHistory.push({ role: 'assistant', content: fallbackReply });
     if (riaHistory.length > 20) riaHistory = riaHistory.slice(-20);
   }
@@ -4007,37 +4252,45 @@ async function detectAPI() {
       const res = await fetch('http://localhost:8000/', { signal: controller.signal });
       if (res.ok) {
         API = 'http://localhost:8000/api';
+        backendWarm = true;
         console.log('Using local backend:', API);
         return;
       }
     } catch (e) {}
   }
   console.log('Using hosted backend:', API);
-  // Pre-warm hosted backend silently on page open so Ria replies fast
-  fetch(API.replace(/\/api$/, '/')).catch(() => {});
+  // Pre-warm hosted backend silently and mark warm when root responds
+  fetch(API.replace(/\/api$/, '/'), { signal: AbortSignal.timeout(10000) })
+    .then(r => { if (r.ok) backendWarm = true; })
+    .catch(() => {});
 }
 
 async function init() {
-  // 1. Immediately render default AdTech intelligence (0 latency!)
-  updateAll(allNews);
+  // 0. Show any logged API failures pill if persisted
+  if (backendErrors.length) {
+    const ep = document.getElementById('apiErrorPill');
+    if (ep) { ep.style.display = 'inline-flex'; ep.textContent = `⚠ ${backendErrors.length} API Error${backendErrors.length === 1 ? '' : 's'}`; }
+  }
 
-  // 2. Detect local vs hosted API
+  // 1. Load single source of truth metrics.json & detect API
+  await loadMetricsConfig();
   await detectAPI();
   restoreRiaSession();
 
-  // 3. Background fetch live news from backend
-  loadNews();
-  setInterval(loadNews, 300000);
-  
-  // Set up initial tools tab views so everything is ready & live on open
+  // 2. Initialize AdOps calculators & builders with metrics.json defaults
   if (typeof updatePrebidParams === 'function') updatePrebidParams();
   if (typeof loadPrebidDemoStack === 'function') loadPrebidDemoStack();
   if (typeof updateYieldCalc === 'function') updateYieldCalc();
   if (typeof loadSampleAdsTxt === 'function') loadSampleAdsTxt();
   if (typeof resolveVastError === 'function') resolveVastError();
   if (typeof loadSampleRequest === 'function') loadSampleRequest('gam');
+
+  // 3. Fetch live news feed & latest Prebid release from GitHub API
+  loadNews();
+  fetchPrebidLatestRelease();
+  setInterval(loadNews, 300000);
 }
-setTimeout(init, 100);
+setTimeout(init, 50);
 
 // ===== DASHBOARD =====
 
@@ -4135,95 +4388,143 @@ function renderSaved() {
   if (!saved.length) document.getElementById('savedList').innerHTML='<div class="empty">📌 No saved articles yet. Click 🏷️ to save.</div>';
 }
 
+function setLiveStatusPill(news, failed) {
+  const pill = document.getElementById('liveStatusPill');
+  const textEl = document.getElementById('liveStatusText');
+  const freshHours = METRICS_DATA?.runtime_thresholds?.live_freshness_hours?.value || 24;
+  if (!pill || !textEl) return;
+  if (failed || !news || !news.length) {
+    pill.className = 'live-pill offline';
+    textEl.textContent = news && news.length ? `Cached (${formatShortDate(news[0].published_at || news[0].created_at)})` : 'Not Connected';
+    return;
+  }
+  const latestIso = news[0].created_at || news[0].published_at;
+  const latestMs = latestIso ? new Date(latestIso).getTime() : 0;
+  const isFresh24h = latestMs > 0 && (Date.now() - latestMs) <= freshHours * 3600 * 1000;
+  if (isFresh24h) {
+    pill.className = 'live-pill';
+    textEl.textContent = 'Live';
+  } else {
+    pill.className = 'live-pill cached';
+    textEl.textContent = `Cached (last fetched: ${latestIso ? formatShortDate(latestIso) : 'Not available'})`;
+  }
+}
+
+function formatShortDate(iso) {
+  if (!iso) return 'Not available';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return 'Not available';
+  return d.toISOString().slice(0, 10) + ' ' + d.toISOString().slice(11, 16) + ' UTC';
+}
+
+function renderNewsRetryBox(containerId, msg) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = `<div class="retry-box"><div>⚠️ ${escapeHtmlSafe(msg)}</div><button class="retry-btn" onclick="loadNews()">↻ Retry Feed Load</button></div>`;
+}
+
 async function loadNews() {
+  const timeoutMs = METRICS_DATA?.runtime_thresholds?.panel_timeout_ms?.value || 10000;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(`${API}/news`);
+    const res = await fetch(`${API}/news`, { signal: controller.signal });
+    clearTimeout(timer);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     if (data.news && data.news.length > 0) {
       allNews = data.news;
+      backendWarm = true;
       updateAll(allNews);
+      setLiveStatusPill(allNews, false);
       const lEl = document.getElementById('lastUpdated');
-      if (lEl) lEl.textContent = 'Updated ' + new Date().toLocaleTimeString();
+      if (lEl) lEl.textContent = 'Feed loaded ' + new Date().toLocaleTimeString();
+    } else {
+      allNews = [];
+      setLiveStatusPill([], false);
+      renderNewsRetryBox('newsList', 'No articles returned from database.');
+      renderNewsRetryBox('opsAlertsList', 'No alerts returned from database.');
     }
   } catch(e) {
-    console.warn('Backend fetch failed, utilizing cached intelligence:', e);
+    clearTimeout(timer);
+    const reason = e.name === 'AbortError' ? `Timed out after ${timeoutMs / 1000}s` : (e.message || 'Network error');
+    logBackendError('/api/news', e.name === 'AbortError' ? 'TIMEOUT_10S' : 'FETCH_ERR', reason);
+    setLiveStatusPill(allNews, true);
     if (!allNews || allNews.length === 0) {
-      document.getElementById('newsList').innerHTML='<div class="empty">Backend not connected.</div>';
-      document.getElementById('opsAlertsList').innerHTML='<div class="empty">Backend not connected.</div>';
+      renderNewsRetryBox('newsList', `Could not load AdTech news (${reason}).`);
+      renderNewsRetryBox('opsAlertsList', `Could not load priority alerts (${reason}).`);
     }
   }
 }
 
 async function fetchNews() {
   const btn = document.getElementById('refreshBtn');
-  btn.disabled=true; btn.textContent='⟳ Fetching...';
-  document.getElementById('newsList').innerHTML='<div class="loading">Fetching latest AdTech news...</div>';
-  document.getElementById('opsAlertsList').innerHTML='<div class="loading">Fetching latest AdTech alerts...</div>';
-  try { await fetch(`${API}/news/fetch`,{method:'POST'}); await loadNews(); }
-  catch(e){alert('Backend not reachable.');}
-  btn.disabled=false; btn.textContent='↻ Refresh';
+  btn.disabled = true; btn.textContent = '⟳ Fetching...';
+  document.getElementById('newsList').innerHTML = '<div class="loading">Fetching latest AdTech news...</div>';
+  document.getElementById('opsAlertsList').innerHTML = '<div class="loading">Fetching latest AdTech alerts...</div>';
+  try {
+    const res = await fetch(`${API}/news/fetch`, { method: 'POST', signal: AbortSignal.timeout(15000) });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    await loadNews();
+  } catch(e) {
+    logBackendError('/api/news/fetch', 'FETCH_ERR', e.message || e);
+    renderNewsRetryBox('newsList', 'Feed refresh failed or timed out.');
+    renderNewsRetryBox('opsAlertsList', 'Alert refresh failed or timed out.');
+  }
+  btn.disabled = false; btn.textContent = '↻ Refresh';
 }
 
 function updateAll(news) {
-  const avg = news.length ? Math.round(news.reduce((s,n)=>s+(n.confidence||85),0)/news.length) : 85;
-
-  // Update Sources List in Dropdown
   const sources = {};
   news.forEach(n => { if (n.source) sources[n.source] = (sources[n.source] || 0) + 1; });
   const sortedSources = Object.entries(sources).sort((a,b) => b[1] - a[1]);
   document.getElementById('metaSourceCount').textContent = `${sortedSources.length} Sources`;
   document.getElementById('metaSourceList').innerHTML = sortedSources.length
     ? sortedSources.map(([src, count]) => {
-        const trust = TRUST[src] || 85;
-        return `<div class="meta-row"><span class="meta-label">${src} (${count})</span><span class="trust-badge">${trust}% Trust</span></div>`;
+        const trust = TRUST[src];
+        const trustTxt = typeof trust === 'number' ? `${trust}% Trust` : 'Not available';
+        return `<div class="meta-row"><span class="meta-label">${escapeHtmlSafe(src)} (${count})</span><span class="trust-badge">${trustTxt}</span></div>`;
       }).join('')
-    : '<div style="font-size:10px;color:#94A3B8">No sources found</div>';
+    : '<div style="font-size:10px;color:#94A3B8">No sources loaded</div>';
 
-  // Update Categories List in Dropdown
   const categories = {};
   news.forEach(n => { if (n.category) categories[n.category] = (categories[n.category] || 0) + 1; });
   const sortedCats = Object.entries(categories).sort((a,b) => b[1] - a[1]);
   document.getElementById('metaCatCount').textContent = `${sortedCats.length} Categories`;
   document.getElementById('metaCatList').innerHTML = sortedCats.length
-    ? sortedCats.map(([cat, count]) => {
-        return `<div class="meta-row"><span class="meta-label">${cat}</span><span class="cat-badge">${count} articles</span></div>`;
-      }).join('')
-    : '<div style="font-size:10px;color:#94A3B8">No categories found</div>';
+    ? sortedCats.map(([cat, count]) => `<div class="meta-row"><span class="meta-label">${escapeHtmlSafe(cat)}</span><span class="cat-badge">${count} articles</span></div>`).join('')
+    : '<div style="font-size:10px;color:#94A3B8">No categories loaded</div>';
 
-  // Update confidence and freshness
-  document.getElementById('metaConf').textContent = avg + '%';
-  const fresh = news.length && (Date.now()-new Date(news[0].created_at).getTime())<3600000;
+  const trustScores = news.map(n => TRUST[n.source]).filter(v => typeof v === 'number');
+  const avgTrust = trustScores.length ? Math.round(trustScores.reduce((s, v) => s + v, 0) / trustScores.length) : null;
+  document.getElementById('metaConf').textContent = avgTrust !== null ? `${avgTrust}%` : 'Not available';
+  const latestIso = news.length ? (news[0].created_at || news[0].published_at) : null;
+  const fresh24h = latestIso && (Date.now() - new Date(latestIso).getTime()) <= 24 * 3600 * 1000;
   const fe = document.getElementById('metaFresh');
-  fe.textContent = fresh ? 'Fresh' : 'Check sources';
-  fe.style.color = fresh ? '#16A34A' : '#D97706';
+  fe.textContent = news.length ? (fresh24h ? `Updated ${ago(latestIso)}` : `Cached (${formatShortDate(latestIso)})`) : 'No feed';
+  fe.style.color = fresh24h ? '#16A34A' : '#D97706';
 
-  // Filters
   buildFilters(news);
-
-  // Lists
   renderList('newsList', news);
   
-  // Ops Dashboard Alerts (Only Critical & High)
   const opsAlerts = news.filter(n => n.importance === 'critical' || n.importance === 'high');
   renderList('opsAlertsList', opsAlerts);
 
-  // Sync Card 1 with live feed stats
   const critCount = opsAlerts.filter(n => n.importance === 'critical').length;
   const highCount = opsAlerts.filter(n => n.importance === 'high').length;
   const alertSharePct = news.length ? Math.round((opsAlerts.length / news.length) * 100) : 0;
   setDashKpi('kpiAlerts', {
-    value: `${opsAlerts.length} Alert${opsAlerts.length === 1 ? '' : 's'}`,
-    badge: `Conf ${avg}%`,
+    value: news.length ? `${opsAlerts.length} Alert${opsAlerts.length === 1 ? '' : 's'}` : 'Not available',
+    badge: avgTrust !== null ? `Trust ${avgTrust}%` : 'Trust: N/A',
     badgeCls: critCount > 0 ? 'down' : 'info',
     barPct: alertSharePct,
     barColor: critCount > 0 ? '#EF4444' : '#6366F1',
-    sub: `${critCount} Critical · ${highCount} High · ${sortedSources.length} Sources (${news.length} articles)`,
+    sub: news.length ? `${critCount} Critical · ${highCount} High · ${sortedSources.length} Sources (${news.length} articles)` : 'Waiting for live news feed',
     warning: critCount > 0
   });
   
-  // Populate Ops Action Plan, Live Trends, and Impact & Risk dynamically
   generateOpsActions(news);
-  if (typeof renderLiveTrends === 'function') renderLiveTrends(news, sortedSources, sortedCats, avg);
+  if (typeof renderLiveTrends === 'function') renderLiveTrends(news, sortedSources, sortedCats, avgTrust !== null ? avgTrust : 0);
   if (typeof renderImpactRisk === 'function') renderImpactRisk(news);
 }
 
@@ -4242,7 +4543,7 @@ function buildFilters(news) {
   el.innerHTML += `<select class="sort-sel" onchange="sortNews(this.value)" style="margin-left:auto">
     <option value="date">Latest first</option>
     <option value="importance">Priority first</option>
-    <option value="confidence">Confidence first</option>
+    <option value="trust">Source trust first</option>
   </select>`;
 }
 
@@ -4252,8 +4553,8 @@ function setA(btn){document.querySelectorAll('.f-btn').forEach(b=>b.classList.re
 function sortNews(by){
   let s=[...allNews];
   if(by==='importance'){const o={critical:0,high:1,medium:2};s.sort((a,b)=>(o[a.importance]||2)-(o[b.importance]||2));}
-  else if(by==='confidence')s.sort((a,b)=>(b.confidence||85)-(a.confidence||85));
-  else s.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  else if(by==='trust')s.sort((a,b)=>(TRUST[b.source]||0)-(TRUST[a.source]||0));
+  else s.sort((a,b)=>new Date(b.published_at||b.created_at)-new Date(a.published_at||a.created_at));
   renderList('newsList',s);
 }
 
@@ -4292,8 +4593,8 @@ function renderList(id, news) {
       ${item.summary ? `<div class="card-summary">${escapeHtmlSafe(item.summary)}</div>` : ''}
       <div class="card-footer">
         <div class="card-meta-left">
-          <span>🕒 ${ago(item.created_at)}</span>
-          ${item.confidence ? `<span style="background:rgba(99,102,241,0.06);color:#4F46E5;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700">${item.confidence}% AI Conf</span>` : ''}
+          <span>📅 ${formatShortDate(item.published_at || item.created_at)}</span>
+          <span style="background:rgba(99,102,241,0.06);color:#4F46E5;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700">Source Trust: ${typeof TRUST[item.source] === 'number' ? TRUST[item.source] + '%' : 'Not available'}</span>
         </div>
         <div class="card-action-btns">
           <button class="card-btn" onclick="event.stopPropagation(); askRiaAbout('Explain the programmatic impact of: ${escapeHtml(item.title.replace(/'/g, ''))}')">💬 Ask Ria</button>
@@ -4325,15 +4626,23 @@ function openNewsModal(id, event) {
   `;
   
   document.getElementById('modalTitle').textContent = item.title;
-  document.getElementById('modalMeta').textContent = `${item.source} · ${ago(item.created_at)} · Trust Level: ${TRUST[item.source] || 85}%`;
+  const trustDisp = typeof TRUST[item.source] === 'number' ? `${TRUST[item.source]}%` : 'Not available';
+  document.getElementById('modalMeta').textContent = `${item.source || 'Unknown source'} · Published: ${formatShortDate(item.published_at || item.created_at)} · Source Trust: ${trustDisp}`;
   
   const details = getArticleDetails(item);
+
+  const whatSec = document.getElementById('modalWhatSection');
+  if (whatSec) whatSec.style.display = details.whatHappened ? 'block' : 'none';
+  document.getElementById('modalWhatHappened').textContent = details.whatHappened || '';
+
+  const whySec = document.getElementById('modalWhySection');
+  if (whySec) whySec.style.display = details.whyMatters ? 'block' : 'none';
+  document.getElementById('modalWhyMatters').textContent = details.whyMatters || '';
   
-  document.getElementById('modalWhatHappened').textContent = details.whatHappened;
-  document.getElementById('modalWhyMatters').textContent = details.whyMatters;
-  
+  const actSec = document.getElementById('modalActionsSection');
   const actionList = document.getElementById('modalActionPlan');
-  actionList.innerHTML = details.actions.map(act => `<li>${act}</li>`).join('');
+  if (actSec) actSec.style.display = (details.actions && details.actions.length) ? 'block' : 'none';
+  actionList.innerHTML = (details.actions || []).map(act => `<li>${escapeHtmlSafe(act)}</li>`).join('');
   
   const askBtn = document.getElementById('modalActionBtn');
   askBtn.onclick = () => {
@@ -4371,80 +4680,74 @@ function closeNewsModal(event) {
 }
 
 function getArticleDetails(item) {
-  const title = item.title.toLowerCase();
-  const summary = (item.summary || '').toLowerCase();
+  const title = (item.title || '').toLowerCase();
   const category = (item.category || '').toLowerCase();
-  
-  if (title.includes('prebid') && (title.includes('released') || title.includes('version') || title.includes('v11'))) {
+  const storedSummary = (item.summary || '').trim();
+  const latestRel = livePrebidRelease ? `${livePrebidRelease.version} (${livePrebidRelease.date})` : 'Not available';
+  const cookieFact = METRICS_DATA?.industry_references?.cookie_status_fact?.value || 'Google kept third-party cookies in Chrome and retired Privacy Sandbox; Safari and Firefox already block third-party cookies (As of 2026-12-02).';
+
+  if (title.includes('prebid') || category.includes('prebid')) {
     return {
-      whatHappened: `Prebid.js has released an update (current version ${item.title.match(/v\d+\.\d+\.\d+/)?.[0] || 'v11'}). This release includes critical performance updates, bug fixes, and minor updates to major exchange bidder adapters including Rubicon, PubMatic, and Index Exchange.`,
-      whyMatters: `Upgrading keeps your bidder connections secure, prevents memory leaks during high-frequency bid requests, and speeds up user sync connection times (often improving CPM yields by 1-3% due to bid execution speed).`,
+      whatHappened: storedSummary,
+      whyMatters: `Latest official Prebid.js GitHub release: ${latestRel}. Reviewing adapter updates and timeout settings keeps header bidding competitive and avoids bidder drops.`,
       actions: [
-        "Audit your current Prebid.js version in production (type pbjs.version in browser dev tools console).",
-        "Generate a fresh build of Prebid.js incorporating the updated adapters you utilize.",
-        "Deploy to your staging server and monitor the network requests for bid latency spikes or sync issues.",
-        "Perform a full deployment of the updated code snippet."
+        'Check your live wrapper version in browser DevTools via pbjs.version.',
+        'Generate and syntax-check updated bidder blocks in Prebid Config Generator.',
+        'Validate bidder timeout and userSync rules in staging before production rollout.'
       ],
-      riaQuery: `What are the benefits of upgrading to the latest Prebid version?`,
+      riaQuery: `Summarize the AdOps impact and upgrade checklist for: "${item.title}"`,
       toolShortcut: 'prebid',
       toolLabel: '⚙️ Configure Prebid Wrapper'
     };
   }
-  
-  if (title.includes('cookie') || title.includes('privacy') || title.includes('sandbox') || title.includes('deprecation')) {
+
+  if (title.includes('cookie') || title.includes('privacy') || title.includes('sandbox') || title.includes('uid2') || title.includes('id5')) {
     return {
-      whatHappened: `Google has confirmed transitions of active user cohorts to 100% third-party cookie deprecation. This means traditional tracking pixels and behavioral buying methods will no longer work for these users.`,
-      whyMatters: `Remnant inventory targeting relies heavily on cookie tracking. Unidentified inventory CPMs are projected to fall by up to 15-20% if publishers do not implement alternative identifier structures.`,
+      whatHappened: storedSummary,
+      whyMatters: `${cookieFact} Maintaining UID2, ID5, and first-party PPID protects cookieless demand on Safari and Firefox.`,
       actions: [
-        "Audit alternative identifiers (UID2, ID5, LiveRamp) in your current header bidding config.",
-        "Use the Prebid Wrapper generator to enable userSync iframe settings for these sync partners.",
-        "Integrate first-party publisher data capture modules to enrich direct campaign inventories."
+        'Verify UID2, ID5, and PPID/EID parameters using our Ad Request & Signal Check.',
+        'Confirm CMP consent strings (gdpr_consent / gpp / us_privacy) fire before bidder calls.'
       ],
-      riaQuery: `How do I prepare my publisher inventory for complete cookie deprecation?`,
-      toolShortcut: 'prebid',
-      toolLabel: '⚙️ Configure User Sync'
+      riaQuery: `How should AdOps respond to this identity/privacy update: "${item.title}"?`,
+      toolShortcut: 'request',
+      toolLabel: '📡 Check Request Signals'
     };
   }
-  
-  if (category.includes('gam') || title.includes('google ad manager') || title.includes('adx') || title.includes('floor')) {
+
+  if (category.includes('gam') || category.includes('google') || title.includes('google ad manager') || title.includes('adx') || title.includes('floor')) {
     return {
-      whatHappened: `Programmatic demand changes have been observed across Google AdX, resulting in increased auction latency and temporary drops in bid density.`,
-      whyMatters: `High floor prices on mobile or display formats are rejecting bids too early, leading to higher unfilled impression rates and immediate revenue losses.`,
+      whatHappened: storedSummary,
+      whyMatters: 'Price floor rules and Open Bidding timeout limits directly impact bid rejection rates and net RPM.',
       actions: [
-        "Analyze your current fill rates in Google Ad Manager reporting tabs.",
-        "Review floor price setups: consider lowering price floors by 10-15% temporarily on underperforming inventory formats to capture filler bids.",
-        "Run the Yield Optimization Calculator to model how adjusting price floors will affect your net monthly revenue."
+        'Compare fill rate vs. eCPM changes in GAM Historical reporting.',
+        'Test floor CPM vs. fill trade-offs inside the Yield Calculator before modifying UPRs.'
       ],
-      riaQuery: `How should I adjust Google AdX floor prices to recover from a demand drop?`,
+      riaQuery: `What GAM price floor or yield checks apply to: "${item.title}"?`,
       toolShortcut: 'yield',
       toolLabel: '🧮 Open Yield Calculator'
     };
   }
-  
-  if (title.includes('ads.txt') || category.includes('iab')) {
+
+  if (title.includes('ads.txt') || title.includes('sellers.json') || category.includes('standards')) {
     return {
-      whatHappened: `The IAB Tech Lab has released updates to the ads.txt specification (current spec v1.8.2) defining tighter validation controls for RESELLER partners and clarifying owner/manager domain declaration syntaxes.`,
-      whyMatters: `Unauthorized lines, formatting mistakes, or missing reseller details can trigger automatic DSP bidder blocklists, causing exchanges to drop your inventory from auctions instantly.`,
+      whatHappened: storedSummary,
+      whyMatters: 'DSP crawlers validate records against the IAB Tech Lab ads.txt 1.1 and sellers.json specs. Syntax errors, lowercase relationships, or missing accounts can suppress bids.',
       actions: [
-        "Examine your ads.txt records for proper syntax formats.",
-        "Copy your ads.txt entries and run them through our validator tool.",
-        "Remove any invalid or duplicate records immediately, and verify RESELLER relations with SSP partners."
+        'Paste your live ads.txt records into the Ads.txt Auditor (IAB 1.1 rules).',
+        'Resolve duplicate lines, uppercase DIRECT/RESELLER tags, and verify TAG cert IDs.'
       ],
-      riaQuery: `What is the latest ads.txt IAB specification and how do I format RESELLER rows?`,
+      riaQuery: `What compliance checks should I run for: "${item.title}"?`,
       toolShortcut: 'adstxt',
       toolLabel: '📋 Open Ads.txt Auditor'
     };
   }
-  
+
   return {
-    whatHappened: item.summary || `This industry update covers latest programmatic market shifts, DSP billing optimizations, or header bidding standard modifications.`,
-    whyMatters: `Staying informed about standard changes ensures you keep bidder integrations functional and avoid sudden revenue drop-offs.`,
-    actions: [
-      "Read the full article details at the publisher domain.",
-      "Ask Ria for contextual AdTech optimization guides relative to this update.",
-      "Test integrations on staging before making live code changes."
-    ],
-    riaQuery: `Can you explain the main impacts of: "${item.title}"?`,
+    whatHappened: storedSummary,
+    whyMatters: storedSummary ? '' : 'Open the original article link below or ask Ria for a summary.',
+    actions: [],
+    riaQuery: `Explain the practical AdOps impact of: "${item.title}"`,
     toolShortcut: null,
     toolLabel: null
   };
@@ -4548,13 +4851,12 @@ function renderLiveTrends(news, sortedSources, sortedCats, avgConf) {
   const catLblEl = document.getElementById('trendCatTotalLbl');
   if (catLblEl) catLblEl.textContent = `${sortedCats.length} active categories`;
 
-  const meanTrust = sortedSources.length
-    ? Math.round(sortedSources.reduce((sum, [s]) => sum + (TRUST[s] || 85), 0) / sortedSources.length)
-    : 0;
+  const trustNums = sortedSources.map(([s]) => TRUST[s]).filter(v => typeof v === 'number');
+  const meanTrust = trustNums.length ? Math.round(trustNums.reduce((sum, v) => sum + v, 0) / trustNums.length) : null;
   const trustBadgeEl = document.getElementById('trendTrustBadge');
-  if (trustBadgeEl) trustBadgeEl.textContent = `${meanTrust}% Avg Trust`;
+  if (trustBadgeEl) trustBadgeEl.textContent = meanTrust !== null ? `${meanTrust}% Avg Trust` : 'Not available';
   const confValEl = document.getElementById('trendConfVal');
-  if (confValEl) confValEl.textContent = `${avgConf}% Conf`;
+  if (confValEl) confValEl.textContent = avgConf ? `${avgConf}% Trust` : 'Not available';
   const officialEl = document.getElementById('trendOfficialCount');
   if (officialEl) officialEl.textContent = `${officialCount}/${total} official/verified`;
 
@@ -4757,20 +5059,21 @@ function generateOpsActions(news) {
       priorityClass: 'critical',
       opportunity: 'Trigger: Privacy / Identity',
       icon: '🔒',
-      title: 'Deploy UID2 & ID5 Identity Modules',
-      desc: 'Identity or cookie deprecation alerts detected. Universal ID modules help maintain programmatic buyer addressability.',
+      title: 'Deploy UID2 & ID5 for Safari / Firefox',
+      desc: 'Safari and Firefox already block third-party cookies (Chrome kept cookies & retired Privacy Sandbox as of 2026-12-02). Maintain UID2/ID5 to preserve buyer addressability.',
       actionLabel: '🚀 Identity Setup Guide',
-      actionQuery: 'How do I configure UID2 and ID5 in Prebid.js to protect publisher CPMs?'
+      actionQuery: 'How do I configure UID2 and ID5 in Prebid.js for Safari and Firefox cookieless traffic?'
     });
   }
   if (hasPrebid) {
+    const pbVerTxt = livePrebidRelease ? `Latest GitHub release: ${livePrebidRelease.version} (${livePrebidRelease.date}).` : 'Latest GitHub release: Not available (check Prebid Generator).';
     actions.push({
       priority: 'P1 · PERFORMANCE',
       priorityClass: 'high',
       opportunity: 'Trigger: Prebid Alert',
       icon: '⚙️',
-      title: 'Upgrade Prebid Wrapper',
-      desc: 'Recent Prebid.js updates detected in stream. Review wrapper adapters, bidder config, and version release notes.',
+      title: livePrebidRelease ? `Review Prebid Wrapper (${livePrebidRelease.version})` : 'Review Prebid Wrapper Release',
+      desc: `${pbVerTxt} Audit wrapper adapters, timeout settings, and release notes before upgrading.`,
       actionLabel: '⚙️ Open Wrapper Generator',
       actionOnClick: "openToolFromDash('prebid');"
     });
@@ -5090,42 +5393,56 @@ function runAdsTxtAudit() {
 }
 
 // --- 2. YIELD CALCULATOR ---
+/**
+ * Revenue = pageviews * ad_units_per_page * (fill_rate_pct / 100) * (cpm / 1000)
+ * Projected Fill = max(10, fill_rate_pct - floor_uplift_pct * sensitivity)
+ */
+function calculateYieldModel({ pageviews, units, cpm, fill, uplift, sensitivity }) {
+  const totalImps = pageviews * units;
+  const currentRev = totalImps * (fill / 100) * (cpm / 1000);
+  const projectedCPM = cpm * (1 + uplift / 100);
+  const sens = (typeof sensitivity === 'number' && !isNaN(sensitivity)) ? sensitivity : 0.28;
+  const fillDrop = uplift * sens;
+  const projectedFill = Math.max(10, fill - fillDrop);
+  const projectedRev = totalImps * (projectedFill / 100) * (projectedCPM / 1000);
+  const netUplift = projectedRev - currentRev;
+  return { totalImps, currentRev, projectedCPM, projectedFill, projectedRev, netUplift, sensitivity: sens };
+}
+
 function updateYieldCalc() {
-  const pageviews = parseInt(document.getElementById('inputPageviews').value);
-  const units = parseInt(document.getElementById('inputUnits').value);
-  const cpm = parseFloat(document.getElementById('inputCPM').value);
-  const fill = parseFloat(document.getElementById('inputFill').value);
-  const uplift = parseFloat(document.getElementById('inputUplift').value);
-  
+  const dflt = METRICS_DATA?.yield_calculator?.defaults || {};
+  const pageviews = parseInt(document.getElementById('inputPageviews')?.value || dflt.pageviews?.value || 10000000, 10);
+  const units = parseInt(document.getElementById('inputUnits')?.value || dflt.ad_units_per_page?.value || 3, 10);
+  const cpm = parseFloat(document.getElementById('inputCPM')?.value || dflt.average_cpm_usd?.value || 2.50);
+  const fill = parseFloat(document.getElementById('inputFill')?.value || dflt.fill_rate_pct?.value || 80);
+  const uplift = parseFloat(document.getElementById('inputUplift')?.value || dflt.floor_uplift_pct?.value || 15);
+  const sensEl = document.getElementById('inputSensitivity');
+  const sensitivity = parseFloat(sensEl ? sensEl.value : (dflt.fill_elasticity_drop_per_pct?.value ?? 0.28));
+
   document.getElementById('valPageviews').textContent = pageviews.toLocaleString();
   document.getElementById('valUnits').textContent = units;
   document.getElementById('valCPM').textContent = '$' + cpm.toFixed(2);
   document.getElementById('valFill').textContent = fill + '%';
   document.getElementById('valUplift').textContent = '+' + uplift + '%';
-  
-  const totalImps = pageviews * units;
-  const currentRev = totalImps * (fill / 100) * (cpm / 1000);
-  
-  const projectedCPM = cpm * (1 + uplift / 100);
-  const fillDrop = uplift * 0.28; 
-  const projectedFill = Math.max(10, fill - fillDrop);
-  const projectedRev = totalImps * (projectedFill / 100) * (projectedCPM / 1000);
-  const netUplift = projectedRev - currentRev;
-  
-  document.getElementById('calcCurrRev').textContent = '$' + currentRev.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
-  document.getElementById('calcProjCPM').textContent = '$' + projectedCPM.toFixed(2);
-  document.getElementById('calcProjFill').textContent = projectedFill.toFixed(1) + '%';
-  document.getElementById('calcProjRev').textContent = '$' + projectedRev.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const valSensEl = document.getElementById('valSensitivity');
+  if (valSensEl) valSensEl.textContent = sensitivity.toFixed(2);
+
+  const res = calculateYieldModel({ pageviews, units, cpm, fill, uplift, sensitivity });
+
+  document.getElementById('calcCurrRev').textContent = '$' + res.currentRev.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  document.getElementById('calcProjCPM').textContent = '$' + res.projectedCPM.toFixed(2);
+  document.getElementById('calcProjFill').textContent = res.projectedFill.toFixed(1) + '%';
+  document.getElementById('calcProjRev').textContent = '$' + res.projectedRev.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
   
   const netEl = document.getElementById('calcNetUplift');
-  netEl.textContent = (netUplift >= 0 ? '+' : '-') + '$' + Math.abs(netUplift).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
-  netEl.style.color = netUplift >= 0 ? '#16A34A' : '#EF4444';
+  netEl.textContent = (res.netUplift >= 0 ? '+' : '-') + '$' + Math.abs(res.netUplift).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  netEl.style.color = res.netUplift >= 0 ? '#16A34A' : '#EF4444';
   
   let advice = '';
-  if (netUplift > 0) {
-    advice = `💡 <strong>Yield Recommendation</strong>: Raising floors to achieve +${uplift}% CPM is projected to grow monthly revenue by <strong>$${netUplift.toLocaleString(undefined, {maximumFractionDigits:0})}</strong>, despite fill settling at ${projectedFill.toFixed(1)}%. Test in Google Ad Manager Unified Pricing Rules.`;
+  if (res.netUplift > 0) {
+    advice = `💡 <strong>Calculated Delta (Stated Assumption: -${res.sensitivity.toFixed(2)} pp fill / +1% floor)</strong>: +${uplift}% CPM gives $${res.projectedCPM.toFixed(2)} eCPM at ${res.projectedFill.toFixed(1)}% fill (net +$${res.netUplift.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}). Validate against historical GAM UPR fill reports.`;
   } else {
-    advice = `⚠️ <strong>Yield Warning</strong>: Raising floors this aggressively shrinks fill too much, causing a projected net loss of <strong>$${Math.abs(netUplift).toLocaleString(undefined, {maximumFractionDigits:0})}</strong>. Keep floors steady or add more SSP bidders instead.`;
+    advice = `⚠️ <strong>Calculated Net Loss (Assumed -${res.sensitivity.toFixed(2)} pp fill / +1% floor)</strong>: At ${res.projectedFill.toFixed(1)}% fill, floor rejection outweighs CPM gains (-$${Math.abs(res.netUplift).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}). Keep floors steady or add SSP demand.`;
   }
   document.getElementById('calcAdvice').innerHTML = advice;
   syncStackKpi();
@@ -5315,6 +5632,17 @@ pbjs.que.push(function() {
   
   const outEl = document.getElementById('pbOutputCode');
   if (outEl) outEl.textContent = code;
+  const synEl = document.getElementById('pbSyntaxStatus');
+  if (synEl) {
+    try {
+      new Function(code);
+      synEl.textContent = `✓ Valid JS (${bids.length} bidder${bids.length > 1 ? 's' : ''})`;
+      synEl.style.color = '#16A34A';
+    } catch (syntaxErr) {
+      synEl.textContent = `✗ JS Syntax Error: ${syntaxErr.message}`;
+      synEl.style.color = '#DC2626';
+    }
+  }
   if (typeof syncStackKpi === 'function') syncStackKpi();
 }
 
@@ -5961,10 +6289,6 @@ function askRiaAboutRequest() {
   if (!lastRequestInspectionSummary) inspectAdRequest();
   askRiaAbout(`Diagnose this ad request inspection and tell me what signals are missing or hurting yield:\n${lastRequestInspectionSummary}`);
 }
-
-loadNews();
-TrendsEngine.init();
-setInterval(loadNews,300000);
 </script>
 </body>
 </html>

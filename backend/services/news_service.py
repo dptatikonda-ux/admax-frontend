@@ -89,6 +89,17 @@ HIGH_KEYWORDS = [
     "new version", "breaking change", "important update"
 ]
 
+from calendar import timegm
+
+def extract_published_iso(entry) -> str:
+    parsed = entry.get("published_parsed") or entry.get("updated_parsed")
+    if parsed:
+        try:
+            return datetime.fromtimestamp(timegm(parsed), tz=timezone.utc).isoformat()
+        except Exception:
+            pass
+    return datetime.now(timezone.utc).isoformat()
+
 def clean_text(text: str) -> str:
     text = re.sub(r'<[^>]+>', '', text)
     text = re.sub(r'https?://\S+\.(jpg|jpeg|png|gif|webp|svg)\S*', '', text, flags=re.IGNORECASE)
@@ -194,7 +205,7 @@ def fetch_and_store_news():
                         "category": feed_info["category"],
                         "importance": importance,
                         "confidence": confidence,
-                        "published_at": datetime.now(timezone.utc).isoformat()
+                        "published_at": extract_published_iso(entry)
                     }).execute()
                     saved += 1
                 except Exception:
