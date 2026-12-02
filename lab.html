@@ -51,6 +51,10 @@
             <div class="tool-menu-top"><span>Ads.txt Website Checker</span><span class="audit-status valid">Working</span></div>
             <span class="tool-menu-sub">Check if lines exist on a live website</span>
           </button>
+          <button type="button" class="tool-menu-item" data-tool="yield" onclick="selectTool('yield')">
+            <div class="tool-menu-top"><span>Yield Analyzer</span><span class="audit-status valid">Working</span></div>
+            <span class="tool-menu-sub">Break-even fill &amp; floor ROI</span>
+          </button>
           <button type="button" class="tool-menu-item" data-tool="request" onclick="selectTool('request')">
             <div class="tool-menu-top"><span>Request Analysis</span><span class="audit-status valid">Working</span></div>
             <span class="tool-menu-sub">Inspect GAM, VAST &amp; OpenRTB</span>
@@ -123,7 +127,70 @@
             </div>
           </section>
 
-          <!-- 2. REQUEST ANALYSIS -->
+          <!-- 2. YIELD ANALYZER (EXECUTIVE INSIGHTS & BREAK-EVEN GUARDRAILS) -->
+          <section class="tool-pane" id="tool-yield" aria-label="Yield Analyzer">
+            <div class="tool-hdr-row">
+              <h2 class="tool-title">Yield Analyzer</h2>
+              <span class="status-badge status-success">Working</span>
+            </div>
+            <p class="sec-sub" style="margin-bottom:var(--space-2)">Test price floor changes before deploying in GAM or Prebid: calculates exact monthly/annual revenue lift and the <strong>break-even fill guardrail</strong> where raising floors starts losing money.</p>
+            <div class="tool-btn-row" style="margin-bottom:var(--space-3)">
+              <button type="button" class="tool-btn-sec" onclick="applyYieldPreset(10000000,3,2.50,80,15,0.28)">Display Baseline ($2.50)</button>
+              <button type="button" class="tool-btn-sec" onclick="applyYieldPreset(5000000,2,14.00,72,10,0.35)">Video / High-CPM ($14)</button>
+              <button type="button" class="tool-btn-sec" onclick="applyYieldPreset(25000000,4,1.75,85,10,0.20)">High-Volume Mobile ($1.75)</button>
+            </div>
+            <div class="tool-two-col">
+              <div>
+                <div class="form-group">
+                  <label for="inputPageviews">Monthly Pageviews: <strong id="valPageviews">10,000,000</strong></label>
+                  <input type="range" id="inputPageviews" min="1000000" max="100000000" step="1000000" value="10000000" class="form-control" oninput="updateYieldCalc()">
+                </div>
+                <div class="form-group">
+                  <label for="inputUnits">Ad Units Per Page: <strong id="valUnits">3</strong></label>
+                  <input type="range" id="inputUnits" min="1" max="10" step="1" value="3" class="form-control" oninput="updateYieldCalc()">
+                </div>
+                <div class="form-group">
+                  <label for="inputCPM">Average CPM ($): <strong id="valCPM">$2.50</strong></label>
+                  <input type="range" id="inputCPM" min="0.50" max="25.00" step="0.10" value="2.50" class="form-control" oninput="updateYieldCalc()">
+                </div>
+                <div class="form-group">
+                  <label for="inputFill">Current Fill Rate (%): <strong id="valFill">80%</strong></label>
+                  <input type="range" id="inputFill" min="20" max="100" step="1" value="80" class="form-control" oninput="updateYieldCalc()">
+                </div>
+                <div class="form-group">
+                  <label for="inputUplift">Target Floor Uplift (%): <strong id="valUplift">+15%</strong></label>
+                  <input type="range" id="inputUplift" min="0" max="40" step="1" value="15" class="form-control" oninput="updateYieldCalc()">
+                </div>
+                <div class="form-group">
+                  <label for="inputSensitivity">Assumed Fill Drop (pp per +1% floor): <strong id="valSensitivity">0.28</strong></label>
+                  <input type="range" id="inputSensitivity" min="0" max="0.80" step="0.02" value="0.28" class="form-control" oninput="updateYieldCalc()">
+                </div>
+                <p class="sec-sub">Formula: <code>revenue = pageviews × ad units × fill × CPM / 1000</code></p>
+              </div>
+
+              <div class="calc-summary-panel">
+                <div class="section-hdr" style="margin-bottom:0">
+                  <h3 class="sec-lbl">Yield Insights &amp; Guardrail</h3>
+                  <span class="status-badge status-success" id="yieldVerdictBadge">Net Gain</span>
+                </div>
+                <div class="calc-summary-row"><span>Current Revenue / mo:</span><strong id="calcCurrRev">$60,000.00</strong></div>
+                <div class="calc-summary-row"><span>Current Page RPM:</span><strong id="calcPageRpm">$6.00</strong></div>
+                <div class="calc-summary-row"><span>Projected Revenue / mo:</span><strong id="calcProjRev">$65,377.50</strong></div>
+                <div class="calc-summary-row"><span>Net Monthly Impact:</span><strong id="calcNetUplift">+$5,377.50</strong></div>
+                <div class="calc-summary-row"><span>Annualized Impact:</span><strong id="calcAnnualUplift">+$64,530.00</strong></div>
+                <div class="calc-summary-row"><span>Break-Even Minimum Fill:</span><strong id="calcBreakEvenFill">69.6%</strong></div>
+                <div class="calc-advice-box" id="calcInsightText">Safe margin (+6.2 pp above break-even).</div>
+                <div class="audit-table-wrap" style="margin-top:var(--space-2)">
+                  <table class="audit-table">
+                    <thead><tr><th>Floor Uplift</th><th>Proj. CPM</th><th>Proj. Fill</th><th>Net / Mo</th></tr></thead>
+                    <tbody id="yieldScenarioBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. REQUEST ANALYSIS -->
           <section class="tool-pane" id="tool-request" aria-label="Request Analysis">
             <div class="tool-hdr-row">
               <h2 class="tool-title">Request Analysis</h2>
@@ -593,6 +660,90 @@ function renderSavedBookmarks() {
   el.innerHTML = bms.map(id => `<div class="directive-item"><span>Saved Article ID: <code>${escapeHtmlSafe(id)}</code></span><a href="index.html?tab=updates" class="btn-quiet">Open in Latest AdTech News</a></div>`).join('');
 }
 
+// 5. YIELD ANALYZER
+function calculateYieldModel({ pageviews, units, cpm, fill, uplift, sensitivity }) {
+  const totalImps = pageviews * units;
+  const currentRev = totalImps * (fill / 100) * (cpm / 1000);
+  const pageRpm = pageviews > 0 ? (currentRev / pageviews) * 1000 : 0;
+  const projectedCPM = cpm * (1 + uplift / 100);
+  const sens = (typeof sensitivity === 'number' && !isNaN(sensitivity)) ? sensitivity : 0.28;
+  const projectedFill = Math.max(10, fill - uplift * sens);
+  const projectedRev = totalImps * (projectedFill / 100) * (projectedCPM / 1000);
+  const netUplift = projectedRev - currentRev;
+  const breakEvenFill = fill / (1 + uplift / 100);
+  const safetyMarginPp = projectedFill - breakEvenFill;
+  return {
+    totalImps, currentRev, pageRpm, projectedCPM, projectedFill,
+    projectedRev, netUplift, annualImpact: netUplift * 12,
+    breakEvenFill, safetyMarginPp, sensitivity: sens
+  };
+}
+
+function applyYieldPreset(pv, un, cpm, fill, uplift, sens) {
+  document.getElementById('inputPageviews').value = pv;
+  document.getElementById('inputUnits').value = un;
+  document.getElementById('inputCPM').value = cpm;
+  document.getElementById('inputFill').value = fill;
+  document.getElementById('inputUplift').value = uplift;
+  document.getElementById('inputSensitivity').value = sens;
+  updateYieldCalc();
+}
+
+function updateYieldCalc() {
+  const pageviews = parseInt(document.getElementById('inputPageviews').value || 10000000, 10);
+  const units = parseInt(document.getElementById('inputUnits').value || 3, 10);
+  const cpm = parseFloat(document.getElementById('inputCPM').value || 2.50);
+  const fill = parseFloat(document.getElementById('inputFill').value || 80);
+  const uplift = parseFloat(document.getElementById('inputUplift').value || 15);
+  const sensitivity = parseFloat(document.getElementById('inputSensitivity').value ?? 0.28);
+
+  document.getElementById('valPageviews').textContent = pageviews.toLocaleString();
+  document.getElementById('valUnits').textContent = units;
+  document.getElementById('valCPM').textContent = '$' + cpm.toFixed(2);
+  document.getElementById('valFill').textContent = fill + '%';
+  document.getElementById('valUplift').textContent = '+' + uplift + '%';
+  document.getElementById('valSensitivity').textContent = sensitivity.toFixed(2);
+
+  const res = calculateYieldModel({ pageviews, units, cpm, fill, uplift, sensitivity });
+  const fmtMoney = (n) => '$' + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  document.getElementById('calcCurrRev').textContent = fmtMoney(res.currentRev);
+  document.getElementById('calcPageRpm').textContent = '$' + res.pageRpm.toFixed(2);
+  document.getElementById('calcProjRev').textContent = fmtMoney(res.projectedRev);
+  document.getElementById('calcNetUplift').textContent = (res.netUplift >= 0 ? '+' : '-') + fmtMoney(res.netUplift);
+  document.getElementById('calcAnnualUplift').textContent = (res.annualImpact >= 0 ? '+' : '-') + fmtMoney(res.annualImpact);
+  document.getElementById('calcBreakEvenFill').textContent = res.breakEvenFill.toFixed(1) + '%';
+
+  const verdict = document.getElementById('yieldVerdictBadge');
+  const insight = document.getElementById('calcInsightText');
+  if (res.netUplift > 0) {
+    if (verdict) { verdict.className = 'status-badge status-success'; verdict.textContent = 'Net Revenue Gain'; }
+    if (insight) insight.textContent = `Safe margin: projected fill (${res.projectedFill.toFixed(1)}%) stays +${res.safetyMarginPp.toFixed(1)} pp above the ${res.breakEvenFill.toFixed(1)}% break-even guardrail. Run a 10% A/B GAM UPR test before full rollout.`;
+  } else if (res.netUplift < 0) {
+    if (verdict) { verdict.className = 'status-badge status-danger'; verdict.textContent = 'Fill Loss Risk'; }
+    if (insight) insight.textContent = `Revenue drops ${fmtMoney(res.netUplift)}/mo because projected fill (${res.projectedFill.toFixed(1)}%) falls below the ${res.breakEvenFill.toFixed(1)}% break-even floor. Lower uplift target or test soft Prebid floors only.`;
+  } else {
+    if (verdict) { verdict.className = 'status-badge status-info'; verdict.textContent = 'Break-Even'; }
+    if (insight) insight.textContent = 'Zero net change from baseline.';
+  }
+
+  const scenBody = document.getElementById('yieldScenarioBody');
+  if (scenBody) {
+    const steps = [5, 10, 15, 20, 25];
+    const list = steps.map(u => ({ u, ...calculateYieldModel({ pageviews, units, cpm, fill, uplift: u, sensitivity }) }));
+    const best = list.reduce((a, b) => (b.netUplift > a.netUplift ? b : a), list[0]);
+    scenBody.innerHTML = list.map(s => {
+      const sign = s.netUplift >= 0 ? '+' : '-';
+      const isBest = s.u === best.u && s.netUplift > 0;
+      return `<tr>
+        <td>+${s.u}% ${isBest ? '<span class="audit-status valid">Best</span>' : ''}</td>
+        <td>$${s.projectedCPM.toFixed(2)}</td>
+        <td>${s.projectedFill.toFixed(1)}%</td>
+        <td><strong>${sign}${fmtMoney(s.netUplift)}</strong></td>
+      </tr>`;
+    }).join('');
+  }
+}
+
 async function initLab() {
   try {
     const r = await fetch('./data/metrics.json?v=' + Date.now(), { signal: AbortSignal.timeout(10000) });
@@ -603,9 +754,12 @@ async function initLab() {
       }
     }
   } catch (e) {}
+  updateYieldCalc();
   resolveVastError();
   loadSampleRequest('gam');
   renderSavedBookmarks();
+  const qpTool = new URLSearchParams(window.location.search).get('tool');
+  if (qpTool) selectTool(qpTool);
 }
 initLab();
 </script>

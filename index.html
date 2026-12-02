@@ -1723,6 +1723,90 @@ function riaRetryLast() {
   riaSend();
 }
 
+function isRawBackendError(replyText) {
+  const s = String(replyText || '').toLowerCase();
+  return s.includes('chat agent error')
+    || s.includes('gemini error')
+    || s.includes('groq error')
+    || s.includes('quota exceeded')
+    || s.includes('model_not_found')
+    || s.includes('invalid_request_error');
+}
+
+function answerFromVerifiedLocalData(query) {
+  const q = String(query || '').toLowerCase();
+  const recs = TRENDS_DATA.records || [];
+
+  if (q.includes('disagree') || q.includes('conflict') || q.includes('51') || q.includes('24.2')) {
+    return [
+      '**June 2026 US Programmatic YoY CPM Conflict (+51.0% vs +24.2%)**:',
+      '- PPC Land & Playwire report **+51.0% YoY** from DataBeat June 2026 exchange data.',
+      '- MediaPost summarizes the same dataset at **+24.2% YoY** without specifying the exact slice; therefore the chart excludes +24.2% and shows both side by side in Sources.',
+      '*(Verified dataset answer while live AI model quota/fallback is offline.)*'
+    ].join('\n');
+  }
+
+  if (q.includes('ctv') || q.includes('truecpm') || q.includes('upfront')) {
+    const ctvB = recs.find(r => r.id === 'ana_ctv_cpm');
+    const ctvT = recs.find(r => r.id === 'ana_ctv_truecpm');
+    const ctvP = recs.find(r => r.id === 'ctv_publisher_cpm');
+    const upf = recs.find(r => r.id === 'upfront_ctv');
+    return [
+      '**Verified 2026 CTV Benchmarks:**',
+      ctvB ? `- **Buyer side (ANA panel, 102 marketers):** Q2 **$${ctvB.periods['Q2 2026']}** → Q3 **$${ctvB.periods['Q3 2026']}** (${ctvB.change})` : '',
+      ctvT ? `- **Quality-adjusted TrueCPM:** Q2 **$${ctvT.periods['Q2 2026']}** → Q3 **$${ctvT.periods['Q3 2026']}** (${ctvT.change})` : '',
+      ctvP ? `- **What publishers earn (secondary):** Apr **$${ctvP.periods['Apr 2026']}** · Jun **$${ctvP.periods['Jun 2026']}**` : '',
+      upf ? `- **Upfront CTV (2026-27 direct):** **$${upf.periods['2026-27 Primetime CPM'].toFixed(2)}** (${upf.change} YoY)` : '',
+      '*(Q1 and Q4 CTV open-auction prices are not yet verified. Answered from local verified JSON while live AI backend is limited.)*'
+    ].filter(Boolean).join('\n');
+  }
+
+  if (q.includes('q4') || q.includes('outlook') || q.includes('no data') || q.includes('missing') || q.includes('forecast')) {
+    return [
+      '**Q4 2026 Status & Missing Data:**',
+      '- Q4 is still in progress; **no October or November 2026 actuals are verified yet** (`No data`).',
+      '- Only **Display prospecting** computes a Q4 seasonal estimate band from a single verified Q3 partial index (**74.5**): **Low 74.5 (0%)**, **Base 79.0 (+6%)**, **High 83.4 (+12%)** (*Forecast, not a published figure*).',
+      '- Unverified gaps: CTV Q1, Mobile & Desktop Q1/Q3, In-app dollar levels, Display dollar levels, Video Q1–Q3 dollar levels.',
+      '*(Answered from local verified seasonality/trends JSON while live AI backend is limited.)*'
+    ].join('\n');
+  }
+
+  if (q.includes('cookie') || q.includes('safari') || q.includes('firefox') || q.includes('chrome') || q.includes('floor') || q.includes('yield')) {
+    const cf = METRICS_DATA?.industry_references?.cookie_status_fact;
+    const fp = METRICS_DATA?.industry_references?.unified_floor_policy;
+    return [
+      '**Browser & Yield Guidance (2026-12-03):**',
+      cf ? `- **Cookies:** ${cf.value}` : '',
+      fp ? `- **Floors:** ${fp.value}` : '',
+      '*(Answered from verified metrics policy while live AI backend is limited.)*'
+    ].filter(Boolean).join('\n');
+  }
+
+  // Match against verified trend records OR loaded AdTech news articles
+  const matchedRecs = recs.filter(r => `${r.channel} ${r.metric} ${r.scope}`.toLowerCase().split(/\s+/).some(w => w.length >= 4 && q.includes(w))).slice(0, 3);
+  if (matchedRecs.length) {
+    return [
+      '**Verified Benchmark Matches:**',
+      ...matchedRecs.map(r => `- **${r.channel} (${r.metric}):** ${r.display_value} (${r.change_basis}) — *${r.source}*`),
+      '*(Answered from local verified JSON while live AI backend quota resets or Render backend is updated.)*'
+    ].join('\n');
+  }
+
+  const matchedNews = (allNews || []).filter(isStrictAdTechArticle).filter(n => {
+    const t = `${n.title} ${n.summary}`.toLowerCase();
+    return q.split(/\s+/).some(w => w.length >= 4 && t.includes(w));
+  }).slice(0, 3);
+  if (matchedNews.length) {
+    return [
+      '**Related Latest AdTech News:**',
+      ...matchedNews.map(n => `- **${decodeHtmlEntities(n.title)}** (*${n.source}*): ${decodeHtmlEntities(n.summary || '').slice(0, 140)}...`),
+      '*(Answered from loaded AdTech feed while live AI backend quota resets.)*'
+    ].join('\n');
+  }
+
+  return 'Live LLM quota/fallback on the Render server is currently unavailable (Gemini free daily limit hit & hosted Groq fallback awaits backend deploy). Ask about **CTV benchmarks**, **Display Q3**, **Mobile/Desktop**, **June +51% conflict**, **Q4 outlook**, or **Safari/Firefox cookies** for instant verified dataset answers.';
+}
+
 async function riaSend() {
   const inp = document.getElementById('riaInput');
   const message = (inp?.value || '').trim();
@@ -1757,9 +1841,10 @@ async function riaSend() {
     const data = await res.json();
     backendWarm = true;
 
-    if (data.status === 'unavailable') {
-      setRiaStatus('unavailable', `Unavailable (retry ~${data.retry_after_seconds || 49}s)`);
-      riaAddError(data.reply || 'Ria is temporarily unavailable. Please try again shortly.');
+    if (data.status === 'unavailable' || isRawBackendError(data.reply)) {
+      setRiaStatus('limited', 'Verified Local Mode (AI quota/model limit)');
+      const fallbackReply = answerFromVerifiedLocalData(message);
+      riaAddMsg('assistant', fallbackReply, { modelUsed: 'Verified Local Dataset (AI quota limit)' });
     } else {
       setRiaStatus(data.status === 'limited' ? 'limited' : 'online', data.status === 'limited' ? 'Limited (quota)' : 'Online');
       riaAddMsg('assistant', data.reply, { modelUsed: data.model_used || 'Backend AI' });
@@ -1769,10 +1854,8 @@ async function riaSend() {
   } catch (e) {
     if (wakeTimer) clearTimeout(wakeTimer);
     wakeEl?.classList.remove('show');
-    setRiaStatus('unavailable', 'Unavailable');
-    riaAddError(e.name === 'AbortError'
-      ? 'Request timed out after 90 seconds while warming up the server.'
-      : 'Ria backend could not be reached right now.');
+    setRiaStatus('limited', 'Verified Local Mode');
+    riaAddMsg('assistant', answerFromVerifiedLocalData(message), { modelUsed: 'Verified Local Dataset (Backend unreachable)' });
   }
   riaLoading = false;
   document.getElementById('riaSend').disabled = false;
