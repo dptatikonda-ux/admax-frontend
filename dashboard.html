@@ -384,6 +384,12 @@ body {
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
   border-color: #CBD5E1;
 }
+.kpi-card.clickable {
+  cursor: pointer;
+}
+.kpi-card.clickable:hover {
+  border-color: rgba(99, 102, 241, 0.45);
+}
 .kpi-card.warning {
   border-left: 3px solid #F59E0B;
 }
@@ -422,6 +428,10 @@ body {
 .kpi-trend.down {
   background: rgba(239, 68, 68, 0.08);
   color: #DC2626;
+}
+.kpi-trend.info {
+  background: rgba(79, 70, 229, 0.08);
+  color: #4F46E5;
 }
 .kpi-meter-wrap {
   width: 100%;
@@ -918,7 +928,9 @@ body.dark .kpi-card:hover, body.dark .news-card:hover, body.dark .playbook-card:
 }
 body.dark .kpi-title { color: #94A3B8; }
 body.dark .kpi-value { color: #F8FAFC; }
-body.dark .kpi-subtitle { color: #64748B; }
+body.dark .kpi-subtitle { color: #94A3B8; }
+body.dark .kpi-trend.info { background: rgba(129, 140, 248, 0.16); color: #A5B4FC; }
+body.dark .playbook-main-val, body.dark .playbook-title { color: #F8FAFC !important; }
 body.dark .kpi-meter-wrap { background: #1E293B; }
 body.dark .sec-lbl { color: #F8FAFC; }
 
@@ -2748,51 +2760,51 @@ body.dark .modal-btn.link:hover {
     <div class="news-body">
       <!-- OPS DASHBOARD -->
       <div class="tab-pane active" id="tab-ops-dashboard">
-        <!-- KPI Metrics Grid -->
+        <!-- Live Operational Command Cards -->
         <div class="kpi-grid">
-          <div class="kpi-card">
+          <div class="kpi-card clickable" id="kpiAlertsCard" onclick="document.getElementById('opsAlertsList')?.scrollIntoView({behavior:'smooth', block:'start'})" title="Live count from backend AdTech alert stream">
             <div class="kpi-top">
-              <span class="kpi-title">Programmatic Yield (RPM)</span>
-              <span class="kpi-trend up">↑ 8.4%</span>
+              <span class="kpi-title">Live Priority Alerts</span>
+              <span class="kpi-trend info" id="kpiAlertsBadge">Conf —%</span>
             </div>
-            <div class="kpi-value">$4.92</div>
+            <div class="kpi-value" id="kpiAlertsValue">—</div>
             <div class="kpi-meter-wrap">
-              <div class="kpi-meter-bar" style="width:84%;background:#10B981"></div>
+              <div class="kpi-meter-bar" id="kpiAlertsBar" style="width:0%;background:#6366F1"></div>
             </div>
-            <div class="kpi-subtitle">Pacing 84% to target ($5.85) · vs 30d avg ($4.54)</div>
+            <div class="kpi-subtitle" id="kpiAlertsSub">Syncing live AdTech stream...</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <span class="kpi-title">Avg Industry CPM</span>
-              <span class="kpi-trend up">↑ 4.1%</span>
-            </div>
-            <div class="kpi-value">$3.85</div>
-            <div class="kpi-meter-wrap">
-              <div class="kpi-meter-bar" style="width:78%;background:#6366F1"></div>
-            </div>
-            <div class="kpi-subtitle">CTV $42.10 · Video $15.20 · Display $2.40</div>
-          </div>
-          <div class="kpi-card warning">
-            <div class="kpi-top">
-              <span class="kpi-title">Bid Stream Latency</span>
-              <span class="kpi-trend down">12% latency</span>
-            </div>
-            <div class="kpi-value">842ms</div>
-            <div class="kpi-meter-wrap">
-              <div class="kpi-meter-bar" style="width:72%;background:#F59E0B"></div>
-            </div>
-            <div class="kpi-subtitle">Google OB latency warning · 1000ms threshold</div>
-          </div>
-          <div class="kpi-card">
+          <div class="kpi-card clickable" id="kpiAdsTxtCard" onclick="openToolFromDash('adstxt')" title="Click to audit or paste your publisher ads.txt">
             <div class="kpi-top">
               <span class="kpi-title">Ads.txt Integrity</span>
-              <span class="kpi-trend up">Valid</span>
+              <span class="kpi-trend info" id="kpiAdsTxtBadge">Audit Tool →</span>
             </div>
-            <div class="kpi-value">100%</div>
+            <div class="kpi-value" id="kpiAdsTxtValue">Ready</div>
             <div class="kpi-meter-wrap">
-              <div class="kpi-meter-bar" style="width:100%;background:#10B981"></div>
+              <div class="kpi-meter-bar" id="kpiAdsTxtBar" style="width:0%;background:#10B981"></div>
             </div>
-            <div class="kpi-subtitle">48 verified publisher seats · 0 unauthorized lines</div>
+            <div class="kpi-subtitle" id="kpiAdsTxtSub">Click to paste &amp; verify ads.txt lines</div>
+          </div>
+          <div class="kpi-card clickable" id="kpiReqCard" onclick="openToolFromDash('reqcheck')" title="Click to inspect GAM, VAST or OpenRTB request signals">
+            <div class="kpi-top">
+              <span class="kpi-title">Request Signal Score</span>
+              <span class="kpi-trend info" id="kpiReqBadge">Inspect Tag →</span>
+            </div>
+            <div class="kpi-value" id="kpiReqValue">Ready</div>
+            <div class="kpi-meter-wrap">
+              <div class="kpi-meter-bar" id="kpiReqBar" style="width:0%;background:#06B6D4"></div>
+            </div>
+            <div class="kpi-subtitle" id="kpiReqSub">Click to audit GAM, VAST or OpenRTB tags</div>
+          </div>
+          <div class="kpi-card clickable" id="kpiStackCard" onclick="openToolFromDash('prebid')" title="Click to configure Prebid SSP stack & yield model">
+            <div class="kpi-top">
+              <span class="kpi-title">Prebid &amp; Yield Stack</span>
+              <span class="kpi-trend info" id="kpiStackBadge">1200ms tmax</span>
+            </div>
+            <div class="kpi-value" id="kpiStackValue">Ready</div>
+            <div class="kpi-meter-wrap">
+              <div class="kpi-meter-bar" id="kpiStackBar" style="width:100%;background:#6366F1"></div>
+            </div>
+            <div class="kpi-subtitle" id="kpiStackSub">Click to build Prebid config or model yield</div>
           </div>
         </div>
         
@@ -2806,17 +2818,17 @@ body.dark .modal-btn.link:hover {
           </div>
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-              <div class="sec-lbl" style="margin-bottom:0">📋 High-Priority Yield Playbook</div>
-              <span class="playbook-score-pill">Health 94/100</span>
+              <div class="sec-lbl" style="margin-bottom:0">📋 Signal-to-Action Playbook</div>
+              <span class="playbook-score-pill" id="playbookStatusPill">0 Runbooks</span>
             </div>
             <div class="playbook-overview">
               <div>
-                <div style="font-size:11px;font-weight:700;color:#4F46E5;text-transform:uppercase;letter-spacing:0.4px">Monetization Engine</div>
-                <div style="font-size:16px;font-weight:800;color:#0F172A;margin-top:2px">+$18,500 <span style="font-size:11px;font-weight:600;color:#10B981">est. monthly lift</span></div>
+                <div style="font-size:11px;font-weight:700;color:#4F46E5;text-transform:uppercase;letter-spacing:0.4px">Live Feed Rule Engine</div>
+                <div class="playbook-main-val" style="font-size:15px;font-weight:800;color:#0F172A;margin-top:2px"><span id="playbookActionCount">0</span> Playbooks Triggered</div>
               </div>
               <div style="text-align:right">
-                <div style="font-size:10.5px;color:#64748B">3 Active Actions</div>
-                <div style="font-size:11px;font-weight:700;color:#0F172A;margin-top:2px">Zero Leakage Target</div>
+                <div style="font-size:10.5px;color:#64748B" id="playbookCritText">0 Critical · 0 High</div>
+                <div class="playbook-main-val" style="font-size:11px;font-weight:700;color:#0F172A;margin-top:2px">Matched from Live Alerts</div>
               </div>
             </div>
             <div id="opsActionList" style="display:flex;flex-direction:column;gap:10px">
@@ -2835,583 +2847,102 @@ body.dark .modal-btn.link:hover {
 
       <!-- TRENDS & BENCHMARKS (EXECUTIVE TERMINAL REDESIGN) -->
       <div class="tab-pane" id="tab-trends">
-        <!-- AUTOMATED HEADER BAR -->
+        <!-- LIVE FEED ANALYTICS HEADER BAR -->
         <div class="trend-auto-bar">
           <div class="trend-title-group">
             <div class="trend-main-ttl">
-              <span>📈</span> Market Pulse & Programmatic Yield Intelligence
+              <span>📈</span> Live Intelligence &amp; Signal Trends
             </div>
             <div class="trend-sub-ttl">
-              <span>Active Cycle: <span id="trendSeasonPill" class="trend-season-pill">Q4 Holiday Peak</span></span>
+              <span>Source Data: <span id="trendSeasonPill" class="trend-season-pill">Live Backend Stream</span></span>
               <span>·</span>
-              <span id="trendSubtitle">Automated Pacing Engine · 95% Confidence</span>
+              <span id="trendSubtitle">100% computed from fetched AdTech articles &amp; trust scores (no estimates)</span>
             </div>
           </div>
           <div class="trend-toggle-group">
-            <button class="trend-tbtn active" id="btnTrendReported" onclick="setTrendQuarter('reported')">Q3 Reported</button>
-            <button class="trend-tbtn" id="btnTrendForecast" onclick="setTrendQuarter('forecast')">Q4 Forecast 🔮 (Peak)</button>
+            <button class="trend-tbtn active" onclick="fetchNews()">↻ Sync Live Feed</button>
           </div>
         </div>
 
-        <!-- HERO MACRO STRIP (3-CARD EXECUTIVE SUMMARY) -->
+        <!-- 3 REAL FEED SUMMARY CARDS -->
         <div class="trend-hero-strip">
           <div class="trend-hero-card">
             <div class="trend-hero-top">
-              <span class="trend-hero-lbl">🌐 Blended Programmatic CPM</span>
-              <span class="trend-hero-delta up">↑ +14.2% YoY</span>
+              <span class="trend-hero-lbl">📡 Live Feed Volume</span>
+              <span class="trend-hero-delta up" id="trendVolDelta">Live</span>
             </div>
-            <div class="trend-hero-val">$8.40 <span style="font-size:12px;font-weight:600;color:#94A3B8">avg</span></div>
-            <div class="trend-hero-sub">Pacing across Top 7 Programmatic Exchanges</div>
+            <div class="trend-hero-val" id="trendLiveTotal">— Articles</div>
+            <div class="trend-hero-sub" id="trendVolSub">Waiting for backend articles...</div>
             <div class="trend-hero-action">
-              <span style="font-size:10.5px;color:#16A34A;font-weight:600">● 4.8B Daily Ad Bids Scanned</span>
-              <span style="font-size:10.5px;color:#64748B">Q4 Index</span>
+              <span style="font-size:10.5px;color:#16A34A;font-weight:600" id="trendFreshTag">● Real-Time Feed</span>
+              <button class="trend-hero-btn" onclick="switchTab('updates')">View All Updates</button>
             </div>
           </div>
 
           <div class="trend-hero-card">
             <div class="trend-hero-top">
-              <span class="trend-hero-lbl">🚀 Highest Yield Format</span>
-              <span class="trend-hero-delta accent">Score 95/100</span>
+              <span class="trend-hero-lbl">📂 Top Active Category</span>
+              <span class="trend-hero-delta accent" id="trendTopCatShare">—% Share</span>
             </div>
-            <div class="trend-hero-val">CTV / OTT <span style="font-size:14px;font-weight:700;color:#16A34A">$42.50</span></div>
-            <div class="trend-hero-sub">+24% YoY growth driven by live streaming & upfronts</div>
+            <div class="trend-hero-val" id="trendTopCatVal">—</div>
+            <div class="trend-hero-sub" id="trendTopCatSub">Exact share of current article stream</div>
             <div class="trend-hero-action">
-              <span style="font-size:10.5px;color:#64748B">Market Avg: $38-$45</span>
-              <button class="trend-hero-btn" onclick="askRiaAbout('How should I optimize my CTV floor prices for Q4?')">Optimize CTV Floors</button>
+              <span style="font-size:10.5px;color:#64748B" id="trendCatTotalLbl">0 categories</span>
+              <button class="trend-hero-btn" onclick="askRiaAbout('Summarize the latest key updates in our AdTech news feed right now')">Summarize Feed</button>
             </div>
           </div>
 
           <div class="trend-hero-card">
             <div class="trend-hero-top">
-              <span class="trend-hero-lbl">🎯 Top Operational Directive</span>
-              <span class="trend-hero-delta up">Active Window</span>
+              <span class="trend-hero-lbl">🛡️ Source Trust &amp; Confidence</span>
+              <span class="trend-hero-delta up" id="trendTrustBadge">—% Trust</span>
             </div>
-            <div class="trend-hero-val" style="font-size:18px">Raise Floors +15%</div>
-            <div class="trend-hero-sub">Capture US Election budget overflow & Cyber Week surge</div>
+            <div class="trend-hero-val" id="trendConfVal">—% Conf</div>
+            <div class="trend-hero-sub" id="trendTrustSub">Mean AI confidence across active sources</div>
             <div class="trend-hero-action">
-              <span style="font-size:10.5px;color:#D97706;font-weight:600">Action: Video & In-App</span>
-              <button class="trend-hero-btn" onclick="askRiaAbout('Simulate the revenue impact of raising floors by 15% across mobile in-app and video')">Simulate Floor Uplift</button>
+              <span style="font-size:10.5px;color:#4F46E5;font-weight:600" id="trendOfficialCount">0 official/verified</span>
+              <button class="trend-hero-btn" onclick="openToolFromDash('reqcheck')">Open Signal Check</button>
             </div>
           </div>
         </div>
 
-        <!-- TRAJECTORY STUDIO & RIA DIRECTIVES (SPLIT VIEW) -->
+        <!-- LIVE BREAKDOWN SPLIT: CATEGORIES + ADOPS TOPIC SIGNALS -->
         <div class="forecast-split">
-          <!-- LEFT: CHART STUDIO CARD -->
           <div class="chart-studio-card">
             <div class="chart-studio-hdr">
               <div class="chart-title-block">
-                <h3>📈 Programmatic CPM Trajectory (2026)</h3>
-                <p>Quarterly progression & peak season pricing benchmarks</p>
-              </div>
-              <div class="chart-filter-pills">
-                <button class="chart-fpill active" onclick="filterChartFormat('all', this)">All</button>
-                <button class="chart-fpill" onclick="filterChartFormat('ctv', this)">CTV</button>
-                <button class="chart-fpill" onclick="filterChartFormat('video', this)">Video</button>
-                <button class="chart-fpill" onclick="filterChartFormat('inapp', this)">In-App</button>
-                <button class="chart-fpill" onclick="filterChartFormat('display', this)">Display</button>
+                <h3>📊 Live Category Distribution</h3>
+                <p>Exact article count and priority concentration per category (click a bar to filter)</p>
               </div>
             </div>
-
-            <!-- 4 FORMAT SUMMARY CARDS -->
-            <div class="cpm-format-cards">
-              <div class="cpm-fcard active" id="fcard-ctv" onclick="filterChartFormat('ctv')">
-                <div class="cpm-fcard-top">
-                  <span class="cpm-fcard-name">📺 CTV / OTT</span>
-                  <span class="cpm-fcard-badge" style="background:#F3E8FF;color:#7C3AED">+24% YoY</span>
-                </div>
-                <div class="cpm-fcard-price">$45.20 <span class="cpm-fcard-unit">Q4 Peak</span></div>
-                <div class="cpm-fcard-sub">Q1: $38.20 → Q4: $45.20</div>
-              </div>
-
-              <div class="cpm-fcard active" id="fcard-video" onclick="filterChartFormat('video')">
-                <div class="cpm-fcard-top">
-                  <span class="cpm-fcard-name">🎬 Video</span>
-                  <span class="cpm-fcard-badge" style="background:#E0F2FE;color:#0284C7">+18% YoY</span>
-                </div>
-                <div class="cpm-fcard-price">$17.50 <span class="cpm-fcard-unit">Q4 Peak</span></div>
-                <div class="cpm-fcard-sub">Q1: $14.20 → Q4: $17.50</div>
-              </div>
-
-              <div class="cpm-fcard active" id="fcard-inapp" onclick="filterChartFormat('inapp')">
-                <div class="cpm-fcard-top">
-                  <span class="cpm-fcard-name">📱 In-App</span>
-                  <span class="cpm-fcard-badge" style="background:#D1FAE5;color:#059669">+12% YoY</span>
-                </div>
-                <div class="cpm-fcard-price">$12.80 <span class="cpm-fcard-unit">Q4 Peak</span></div>
-                <div class="cpm-fcard-sub">Q1: $10.50 → Q4: $12.80</div>
-              </div>
-
-              <div class="cpm-fcard active" id="fcard-display" onclick="filterChartFormat('display')">
-                <div class="cpm-fcard-top">
-                  <span class="cpm-fcard-name">🖥️ Display</span>
-                  <span class="cpm-fcard-badge" style="background:#F1F5F9;color:#475569">+8% YoY</span>
-                </div>
-                <div class="cpm-fcard-price">$5.20 <span class="cpm-fcard-unit">Q4 Peak</span></div>
-                <div class="cpm-fcard-sub">Q1: $4.10 → Q4: $5.20</div>
-              </div>
-            </div>
-
-            <!-- SVG LINE GRAPH WITH SMOOTH BEZIER PATHS -->
-            <div class="trend-chart-container" id="chartContainer">
-              <svg viewBox="0 0 680 240" id="trajectorySvg" preserveAspectRatio="none">
-                <defs>
-                  <!-- Gradients for Area Fills -->
-                  <linearGradient id="areaCTV" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.22" />
-                    <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.01" />
-                  </linearGradient>
-                  <linearGradient id="areaVideo" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#0284C7" stop-opacity="0.18" />
-                    <stop offset="100%" stop-color="#0284C7" stop-opacity="0.01" />
-                  </linearGradient>
-                  <linearGradient id="areaInApp" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#10B981" stop-opacity="0.16" />
-                    <stop offset="100%" stop-color="#10B981" stop-opacity="0.01" />
-                  </linearGradient>
-                  
-                  <!-- Line Gradients -->
-                  <linearGradient id="lineCTV" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#8B5CF6" />
-                    <stop offset="100%" stop-color="#6366F1" />
-                  </linearGradient>
-                  <linearGradient id="lineVideo" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#06B6D4" />
-                    <stop offset="100%" stop-color="#2563EB" />
-                  </linearGradient>
-                </defs>
-
-                <!-- Horizontal Grid Lines -->
-                <g stroke="rgba(99, 102, 241, 0.08)" stroke-width="1" stroke-dasharray="2 3">
-                  <line x1="55" y1="25" x2="640" y2="25" />
-                  <line x1="55" y1="59" x2="640" y2="59" />
-                  <line x1="55" y1="93" x2="640" y2="93" />
-                  <line x1="55" y1="127" x2="640" y2="127" />
-                  <line x1="55" y1="161" x2="640" y2="161" />
-                  <line x1="55" y1="195" x2="640" y2="195" stroke-dasharray="none" stroke="rgba(99, 102, 241, 0.2)" />
-                </g>
-
-                <!-- Y-Axis Price Labels -->
-                <g fill="#94A3B8" font-size="9.5" text-anchor="end" font-weight="600" font-family="'Inter', sans-serif">
-                  <text x="45" y="28">$50</text>
-                  <text x="45" y="62">$40</text>
-                  <text x="45" y="96">$30</text>
-                  <text x="45" y="130">$20</text>
-                  <text x="45" y="164">$10</text>
-                  <text x="45" y="198">$0</text>
-                </g>
-
-                <!-- Dynamic Vertical Timeline Columns -->
-                <g stroke="rgba(99, 102, 241, 0.05)" stroke-width="1">
-                  <line x1="85" y1="25" x2="85" y2="195" />
-                  <line x1="260" y1="25" x2="260" y2="195" />
-                  <line x1="435" y1="25" x2="435" y2="195" />
-                  <line x1="610" y1="25" x2="610" y2="195" stroke="rgba(99, 102, 241, 0.15)" stroke-width="2" />
-                </g>
-
-                <!-- X-Axis Labels -->
-                <g font-size="10" font-family="'Plus Jakarta Sans', sans-serif">
-                  <text x="85" y="215" fill="#64748B" font-weight="600" text-anchor="middle" id="axisQ1">Q1 (Act)</text>
-                  <text x="260" y="215" fill="#64748B" font-weight="600" text-anchor="middle" id="axisQ2">Q2 (Act)</text>
-                  <text x="435" y="215" fill="#64748B" font-weight="600" text-anchor="middle" id="axisQ3">Q3 (Act)</text>
-                  <text x="610" y="215" fill="#4F46E5" font-weight="700" text-anchor="middle" id="axisQ4">Q4 (Peak Forecast 🔮)</text>
-                </g>
-
-                <!-- AREA FILLS -->
-                <path id="areaPathCTV" d="M 85 65.1 C 170 65, 175 60.7, 260 60.7 C 345 60.7, 350 52.9, 435 52.9 C 520 52.9, 525 41.3, 610 41.3 L 610 195 L 85 195 Z" fill="url(#areaCTV)" />
-                <path id="areaPathVideo" d="M 85 146.7 C 170 146.7, 175 144.7, 260 144.7 C 345 144.7, 350 142.3, 435 142.3 C 520 142.3, 525 135.5, 610 135.5 L 610 195 L 85 195 Z" fill="url(#areaVideo)" />
-                <path id="areaPathInApp" d="M 85 159.3 C 170 159.3, 175 157.6, 260 157.6 C 345 157.6, 350 155.6, 435 155.6 C 520 155.6, 525 151.5, 610 151.5 L 610 195 L 85 195 Z" fill="url(#areaInApp)" />
-
-                <!-- CURVE LINES -->
-                <!-- CTV -->
-                <path id="pathCTV" d="M 85 65.1 C 170 65, 175 60.7, 260 60.7 C 345 60.7, 350 52.9, 435 52.9 C 520 52.9, 525 41.3, 610 41.3" fill="none" stroke="url(#lineCTV)" stroke-width="3" stroke-linecap="round" />
-                <!-- Video -->
-                <path id="pathVideo" d="M 85 146.7 C 170 146.7, 175 144.7, 260 144.7 C 345 144.7, 350 142.3, 435 142.3 C 520 142.3, 525 135.5, 610 135.5" fill="none" stroke="url(#lineVideo)" stroke-width="2.6" stroke-linecap="round" />
-                <!-- In-App -->
-                <path id="pathInApp" d="M 85 159.3 C 170 159.3, 175 157.6, 260 157.6 C 345 157.6, 350 155.6, 435 155.6 C 520 155.6, 525 151.5, 610 151.5" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" />
-                <!-- Display -->
-                <path id="pathDisplay" d="M 85 181.1 C 170 181.1, 175 180.4, 260 180.4 C 345 180.4, 350 179.4, 435 179.4 C 520 179.4, 525 177.3, 610 177.3" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="3 3" stroke-linecap="round" />
-
-                <!-- INTERACTIVE SCRUBBER VERTICAL CROSSHAIR -->
-                <line id="scrubberLine" x1="610" y1="25" x2="610" y2="195" stroke="#4F46E5" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.8" />
-
-                <!-- ACTIVE NODES (SNAP TO SCRUBBER) -->
-                <circle id="dotCTV" cx="610" cy="41.3" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2" />
-                <circle id="dotVideo" cx="610" cy="135.5" r="4.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="2" />
-                <circle id="dotInApp" cx="610" cy="151.5" r="4.5" fill="#10B981" stroke="#FFFFFF" stroke-width="2" />
-                <circle id="dotDisplay" cx="610" cy="177.3" r="4" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.5" />
-
-                <!-- MOUSE CAPTURE OVERLAY -->
-                <rect id="chartOverlay" x="55" y="20" width="590" height="185" fill="transparent" style="cursor:crosshair" />
-              </svg>
-
-              <!-- DYNAMIC FLOATING TOOLTIP -->
-              <div class="chart-floating-tooltip show" id="floatingTip">
-                <div class="chart-tip-hdr">
-                  <span id="tipQuarter">Q4 2026 · Peak Demand Forecast 🔮</span>
-                  <span style="color:#A7F3D0">+21% Blended</span>
-                </div>
-                <div class="chart-tip-row">
-                  <span class="chart-tip-label"><span class="chart-tip-dot" style="background:#7C3AED"></span>CTV / OTT:</span>
-                  <span class="chart-tip-val" id="tipValCTV">$45.20</span>
-                </div>
-                <div class="chart-tip-row">
-                  <span class="chart-tip-label"><span class="chart-tip-dot" style="background:#0284C7"></span>Online Video:</span>
-                  <span class="chart-tip-val" id="tipValVideo">$17.50</span>
-                </div>
-                <div class="chart-tip-row">
-                  <span class="chart-tip-label"><span class="chart-tip-dot" style="background:#10B981"></span>Mobile In-App:</span>
-                  <span class="chart-tip-val" id="tipValInApp">$12.80</span>
-                </div>
-                <div class="chart-tip-row">
-                  <span class="chart-tip-label"><span class="chart-tip-dot" style="background:#94A3B8"></span>Display Banner:</span>
-                  <span class="chart-tip-val" id="tipValDisplay">$5.20</span>
-                </div>
-              </div>
+            <div id="liveCategoryBars" style="display:flex;flex-direction:column;gap:10px;padding:6px 2px">
+              <div style="font-size:12px;color:#94A3B8">Loading live category metrics...</div>
             </div>
           </div>
 
-          <!-- RIGHT: RIA'S STRATEGIC DIRECTIVES -->
           <div class="forecast-insights-card">
             <div>
               <div class="directive-hdr">
-                <span>🔮</span> Ria's Operational Intelligence
+                <span>🎯</span> Live Topic Signal Counts
               </div>
-              <div class="directive-item">
-                <span class="directive-icon">📺</span>
-                <div>
-                  <strong>CTV Yield Climax</strong>: CTV CPMs pacing towards <strong>$45.20</strong> (+24% YoY). Programmatic buyers prioritize direct PMP deals over open auction.
-                </div>
-              </div>
-              <div class="directive-item">
-                <span class="directive-icon">🛍️</span>
-                <div>
-                  <strong>Retail & Cyber Surge</strong>: Retail Media bid density up <strong>+25%</strong>. Brands compete aggressively for high-viewability in-app & outstream video.
-                </div>
-              </div>
-              <div class="directive-item">
-                <span class="directive-icon">🔑</span>
-                <div>
-                  <strong>Floor Price Action</strong>: Keep video & CTV price floors elevated by <strong>+15%</strong> through mid-November to capture peak election & holiday budgets.
-                </div>
+              <div id="liveTopicSignals" style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+                <div style="font-size:11.5px;color:#94A3B8">Scanning article keywords...</div>
               </div>
             </div>
-            <button class="directive-btn" onclick="askRiaAbout('Give me the top 3 tactical yield recommendations for my programmatic setup right now')">
-              💬 Consult Ria on Active Directives
+            <button class="directive-btn" onclick="askRiaAbout('Based on our latest critical and high alerts, what should AdOps prioritize today?')">
+              💬 Ask Ria to Prioritize Today's Alerts
             </button>
           </div>
         </div>
 
-        <!-- DSP & DEMAND FLOW (3-COLUMN COMPACT CARDS) -->
+        <!-- LIVE SOURCE COVERAGE GRID -->
         <div class="sec-lbl" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center">
-          <span>DSP & Platform Demand Flow</span>
-          <span style="font-size:10px;color:#94A3B8;text-transform:none">Toggle Reported vs Forecast at top</span>
+          <span>Active Intelligence Sources — Real Article Counts &amp; Trust Scores</span>
+          <span style="font-size:10.5px;color:#16A34A;font-weight:600" id="trendSourceMeta">● Synced with Backend</span>
         </div>
 
-        <!-- REPORTED DSP GRID (ACTIVE BY DEFAULT) -->
-        <div class="dsp-flow-grid" id="trendGridReported">
-          <div class="dsp-card">
-            <div class="dsp-hdr">
-              <div><div class="dsp-name">The Trade Desk</div><div class="dsp-meta" id="lblConfTTD">Reported Actuals · 96% conf</div></div>
-              <span class="t-up">↑ Strong</span>
-            </div>
-            <div class="dsp-val-row"><div class="dsp-metric">+24%</div><span style="font-size:11px;color:#16A34A;font-weight:600">YoY Growth</span></div>
-            <div class="dsp-desc">Surge in CTV & political programmatic spend across open web.</div>
-            <button class="dsp-action-btn" onclick="askRiaAbout('How to activate OpenPath and UID2 deals with The Trade Desk?')">Expand UID2 & OpenPath</button>
-          </div>
-
-          <div class="dsp-card">
-            <div class="dsp-hdr">
-              <div><div class="dsp-name">Google AdX</div><div class="dsp-meta" id="lblConfAdX">Reported Actuals · 98% conf</div></div>
-              <span class="t-up">↑ Up</span>
-            </div>
-            <div class="dsp-val-row"><div class="dsp-metric">+7%</div><span style="font-size:11px;color:#16A34A;font-weight:600">Ad Revenue</span></div>
-            <div class="dsp-desc">Healthy programmatic yield from YouTube & DV360 programmatic surge.</div>
-            <button class="dsp-action-btn" onclick="askRiaAbout('What are best practices for Google Ad Manager first-price floor optimization?')">Optimize GAM Floors</button>
-          </div>
-
-          <div class="dsp-card">
-            <div class="dsp-hdr">
-              <div><div class="dsp-name">Magnite</div><div class="dsp-meta" id="lblConfMGNI">Reported Actuals · 94% conf</div></div>
-              <span class="t-up">↑ High</span>
-            </div>
-            <div class="dsp-val-row"><div class="dsp-metric">+16%</div><span style="font-size:11px;color:#16A34A;font-weight:600">CTV Revenue</span></div>
-            <div class="dsp-desc">Live streaming sports & FAST channel programmatic monetization.</div>
-            <button class="dsp-action-btn" onclick="askRiaAbout('How to setup ClearLine direct deals with Magnite?')">Expand ClearLine PMPs</button>
-          </div>
-
-          <div class="dsp-card">
-            <div class="dsp-hdr">
-              <div><div class="dsp-name">PubMatic</div><div class="dsp-meta" id="lblConfPUBM">Reported Actuals · 95% conf</div></div>
-              <span class="t-up">↑ Up</span>
-            </div>
-            <div class="dsp-val-row"><div class="dsp-metric">+14%</div><span style="font-size:11px;color:#16A34A;font-weight:600">Programmatic</span></div>
-            <div class="dsp-desc">Supply Path Optimization (SPO) deals and omnichannel video growth.</div>
-            <button class="dsp-action-btn" onclick="askRiaAbout('How to configure PubMatic OpenWrap wrapper for maximum yield?')">Deploy OpenWrap HB</button>
-          </div>
-
-          <div class="dsp-card">
-            <div class="dsp-hdr">
-              <div><div class="dsp-name">Index Exchange</div><div class="dsp-meta" id="lblConfIX">Reported Actuals · 90% conf</div></div>
-              <span class="t-up">↑ Up</span>
-            </div>
-            <div class="dsp-val-row"><div class="dsp-metric">+6%</div><span style="font-size:11px;color:#16A34A;font-weight:600">Header Bidding</span></div>
-            <div class="dsp-desc">Prebid Server PBS enhancements & multi-format video efficiency.</div>
-            <button class="dsp-action-btn" onclick="askRiaAbout('Optimize Index Exchange Prebid Server adapter settings')">Maintain IX PBS</button>
-          </div>
-
-          <div class="dsp-card">
-            <div class="dsp-hdr">
-              <div><div class="dsp-name">Criteo</div><div class="dsp-meta" id="lblConfCRTO">Reported Actuals · 91% conf</div></div>
-              <span class="t-up">↑ Up</span>
-            </div>
-            <div class="dsp-val-row"><div class="dsp-metric">+4%</div><span style="font-size:11px;color:#16A34A;font-weight:600">Retail Media</span></div>
-            <div class="dsp-desc">Retail media and commerce data offset legacy retargeting transition.</div>
-            <button class="dsp-action-btn" onclick="askRiaAbout('How to integrate with Criteo Commerce Grid?')">Activate Commerce Grid</button>
-          </div>
-        </div>
-
-        <!-- FORECAST DSP GRID (TOGGLEABLE) -->
-        <div class="dsp-flow-grid" id="trendGridForecast" style="display:none">
-          <div class="dsp-card">
-            <div class="dsp-hdr">
-              <div><div class="dsp-name">The Trade Desk</div><div class="dsp-meta">Holiday Forecast · 90% conf</div></div>
-              <span class="t-up">↑ Peak</span>
-            </div>
-            <div class="dsp-val-row"><div class="dsp-metric">+26%</div><span style="font-size:11px;color:#16A34A;font-weight:600">Est. Growth</span></div>
-            <div class="dsp-desc">Peak holiday retail shopping & election climax budget concentration.</div>
-            <button class="dsp-action-btn" onclick="askRiaAbout('Maximize programmatic guaranteed deals with The Trade Desk')">Maximize PG Deals</button>
-          </div>
-
-          <div class="dsp-card">
-            <div class="dsp-hdr">
-              <div><div class="dsp-name">Google AdX</div><div class="dsp-meta">Holiday Forecast · 88% conf</div></div>
-              <span class="t-up">↑ Strong</span>
-            </div>
-            <div class="dsp-val-row"><div class="dsp-metric">+9%</div><span style="font-size:11px;color:#16A34A;font-weight:600">Est. Growth</span></div>
-            <div class="dsp-desc">Performance Max and retail campaign demand surges across display & video.</div>
-            <button class="dsp-action-btn" onclick="askRiaAbout('Setup dynamic floor pricing in Google Ad Manager')">Deploy Dynamic Floors</button>
-          </div>
-
-          <div class="dsp-card">
-            <div class="dsp-hdr">
-              <div><div class="dsp-name">Magnite</div><div class="dsp-meta">Holiday Forecast · 92% conf</div></div>
-              <span class="t-up">↑ High</span>
-            </div>
-            <div class="dsp-val-row"><div class="dsp-metric">+20%</div><span style="font-size:11px;color:#16A34A;font-weight:600">Est. Growth</span></div>
-            <div class="dsp-desc">Record live holiday events streaming & programmatic upfront executions.</div>
-            <button class="dsp-action-btn" onclick="askRiaAbout('How to open live ad pods in Magnite streaming?')">Open Live Pods</button>
-          </div>
-
-          <div class="dsp-card">
-            <div class="dsp-hdr">
-              <div><div class="dsp-name">PubMatic</div><div class="dsp-meta">Holiday Forecast · 89% conf</div></div>
-              <span class="t-up">↑ High</span>
-            </div>
-            <div class="dsp-val-row"><div class="dsp-metric">+15%</div><span style="font-size:11px;color:#16A34A;font-weight:600">Est. Growth</span></div>
-            <div class="dsp-desc">Agency SPO consolidation during Q4 push and private marketplace growth.</div>
-            <button class="dsp-action-btn" onclick="askRiaAbout('Prioritize PubMatic direct PMP deals')">Scale Direct PMPs</button>
-          </div>
-
-          <div class="dsp-card">
-            <div class="dsp-hdr">
-              <div><div class="dsp-name">Index Exchange</div><div class="dsp-meta">Holiday Forecast · 84% conf</div></div>
-              <span class="t-up">↑ Moderate</span>
-            </div>
-            <div class="dsp-val-row"><div class="dsp-metric">+8%</div><span style="font-size:11px;color:#16A34A;font-weight:600">Est. Growth</span></div>
-            <div class="dsp-desc">Holiday bid volume scaling and mobile app SDK expansion across exchanges.</div>
-            <button class="dsp-action-btn" onclick="askRiaAbout('Tune Prebid timeout settings for high holiday volume')">Tune Bid Timeouts</button>
-          </div>
-
-          <div class="dsp-card">
-            <div class="dsp-hdr">
-              <div><div class="dsp-name">Criteo</div><div class="dsp-meta">Holiday Forecast · 85% conf</div></div>
-              <span class="t-up">↑ Moderate</span>
-            </div>
-            <div class="dsp-val-row"><div class="dsp-metric">+8%</div><span style="font-size:11px;color:#16A34A;font-weight:600">Est. Growth</span></div>
-            <div class="dsp-desc">Heavy Black Friday / Cyber Week retail media network spend.</div>
-            <button class="dsp-action-btn" onclick="askRiaAbout('Scale retail media campaigns with Criteo')">Scale Retail Deals</button>
-          </div>
-        </div>
-
-        <!-- FINANCIAL MARKET MATRIX (PROGRAMMATIC BENCHMARKS TABLE) -->
-        <div class="sec-lbl" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center">
-          <span id="matrixTitle">Current Programmatic Market Benchmarks — Real-Time Yield Matrix</span>
-          <span style="font-size:10.5px;color:#16A34A;font-weight:600">● Live Exchange Baseline</span>
-        </div>
-
-        <div class="market-matrix">
-          <div class="matrix-row matrix-hdr">
-            <div>Format & Channel</div>
-            <div>Category</div>
-            <div>Avg CPM</div>
-            <div>Market Range (P25 - P90)</div>
-            <div>YoY</div>
-            <div>Yield Index</div>
-            <div>Directive</div>
-          </div>
-
-          <div class="matrix-row">
-            <div><strong>📺 CTV / OTT</strong><div style="font-size:10px;color:#94A3B8">Living Room Streaming</div></div>
-            <div><span class="format-pill video">Video</span></div>
-            <div style="color:#16A34A;font-weight:700;font-size:13px">$42.50</div>
-            <div class="price-range-slider">
-              <span style="font-size:10px;color:#94A3B8">$28</span>
-              <div class="range-track"><div class="range-highlight" style="left:30%;width:55%"></div></div>
-              <span style="font-size:10px;color:#94A3B8">$65</span>
-            </div>
-            <div style="color:#16A34A;font-weight:700">+24%</div>
-            <div><div class="opp-wrap"><div class="opp-bar"><div class="opp-fill" style="width:95%"></div></div><span style="font-size:10px;font-weight:700;color:#2563EB">95</span></div></div>
-            <div><button class="matrix-btn high" onclick="askRiaAbout('How can I maximize my CTV PMP deals?')">↑ Maximize PMPs</button></div>
-          </div>
-
-          <div class="matrix-row">
-            <div><strong>📱 Mobile In-App Video</strong><div style="font-size:10px;color:#94A3B8">Rewarded & Interstitial</div></div>
-            <div><span class="format-pill inapp">In-App</span></div>
-            <div style="color:#16A34A;font-weight:700;font-size:13px">$21.00</div>
-            <div class="price-range-slider">
-              <span style="font-size:10px;color:#94A3B8">$12</span>
-              <div class="range-track"><div class="range-highlight" style="left:20%;width:60%"></div></div>
-              <span style="font-size:10px;color:#94A3B8">$35</span>
-            </div>
-            <div style="color:#16A34A;font-weight:700">+21%</div>
-            <div><div class="opp-wrap"><div class="opp-bar"><div class="opp-fill" style="width:89%"></div></div><span style="font-size:10px;font-weight:700;color:#2563EB">89</span></div></div>
-            <div><button class="matrix-btn high" onclick="askRiaAbout('What SDK bidders should I add for Mobile In-App video?')">↑ Add SDK Bidders</button></div>
-          </div>
-
-          <div class="matrix-row">
-            <div><strong>📻 Audio & Podcast</strong><div style="font-size:10px;color:#94A3B8">Programmatic Audio</div></div>
-            <div><span class="format-pill audio">Audio</span></div>
-            <div style="color:#16A34A;font-weight:700;font-size:13px">$25.00</div>
-            <div class="price-range-slider">
-              <span style="font-size:10px;color:#94A3B8">$18</span>
-              <div class="range-track"><div class="range-highlight" style="left:25%;width:50%"></div></div>
-              <span style="font-size:10px;color:#94A3B8">$40</span>
-            </div>
-            <div style="color:#16A34A;font-weight:700">+28%</div>
-            <div><div class="opp-wrap"><div class="opp-bar"><div class="opp-fill" style="width:86%"></div></div><span style="font-size:10px;font-weight:700;color:#2563EB">86</span></div></div>
-            <div><button class="matrix-btn high" onclick="askRiaAbout('How to activate programmatic audio demand?')">↑ Explore Audio</button></div>
-          </div>
-
-          <div class="matrix-row">
-            <div><strong>🎬 Outstream Video</strong><div style="font-size:10px;color:#94A3B8">In-Article & In-Feed</div></div>
-            <div><span class="format-pill video">Video</span></div>
-            <div style="color:#16A34A;font-weight:700;font-size:13px">$15.20</div>
-            <div class="price-range-slider">
-              <span style="font-size:10px;color:#94A3B8">$9</span>
-              <div class="range-track"><div class="range-highlight" style="left:15%;width:62%"></div></div>
-              <span style="font-size:10px;color:#94A3B8">$24</span>
-            </div>
-            <div style="color:#16A34A;font-weight:700">+12%</div>
-            <div><div class="opp-wrap"><div class="opp-bar"><div class="opp-fill" style="width:78%"></div></div><span style="font-size:10px;font-weight:700;color:#2563EB">78</span></div></div>
-            <div><button class="matrix-btn high" onclick="askRiaAbout('What are optimal floor prices for Outstream video?')">↑ Add Placements</button></div>
-          </div>
-
-          <div class="matrix-row">
-            <div><strong>📸 Native Content</strong><div style="font-size:10px;color:#94A3B8">Recommendation Feeds</div></div>
-            <div><span class="format-pill display">Native</span></div>
-            <div style="font-weight:700;font-size:13px">$6.20</div>
-            <div class="price-range-slider">
-              <span style="font-size:10px;color:#94A3B8">$3.50</span>
-              <div class="range-track"><div class="range-highlight" style="left:20%;width:55%"></div></div>
-              <span style="font-size:10px;color:#94A3B8">$10</span>
-            </div>
-            <div style="color:#16A34A;font-weight:700">+8%</div>
-            <div><div class="opp-wrap"><div class="opp-bar"><div class="opp-fill" style="width:64%"></div></div><span style="font-size:10px;font-weight:700;color:#2563EB">64</span></div></div>
-            <div><button class="matrix-btn high" style="background:#F1F5F9;color:#475569;border-color:#E2E8F0" onclick="askRiaAbout('How to optimize native widget viewability and CPM?')">→ Optimize</button></div>
-          </div>
-
-          <div class="matrix-row">
-            <div><strong>📱 Mobile In-App Display</strong><div style="font-size:10px;color:#94A3B8">Banners & MRECs</div></div>
-            <div><span class="format-pill inapp">In-App</span></div>
-            <div style="color:#16A34A;font-weight:700;font-size:13px">$5.10</div>
-            <div class="price-range-slider">
-              <span style="font-size:10px;color:#94A3B8">$3</span>
-              <div class="range-track"><div class="range-highlight" style="left:15%;width:65%"></div></div>
-              <span style="font-size:10px;color:#94A3B8">$9.50</span>
-            </div>
-            <div style="color:#16A34A;font-weight:700">+15%</div>
-            <div><div class="opp-wrap"><div class="opp-bar"><div class="opp-fill" style="width:79%"></div></div><span style="font-size:10px;font-weight:700;color:#2563EB">79</span></div></div>
-            <div><button class="matrix-btn high" onclick="askRiaAbout('How to optimize mobile in-app display SDKs?')">↑ Optimize SDKs</button></div>
-          </div>
-
-          <div class="matrix-row">
-            <div><strong>🖥️ Desktop Display</strong><div style="font-size:10px;color:#94A3B8">Leaderboard & Billboard</div></div>
-            <div><span class="format-pill display">Web</span></div>
-            <div style="font-weight:700;font-size:13px">$4.40</div>
-            <div class="price-range-slider">
-              <span style="font-size:10px;color:#94A3B8">$2</span>
-              <div class="range-track"><div class="range-highlight" style="left:10%;width:70%"></div></div>
-              <span style="font-size:10px;color:#94A3B8">$8.50</span>
-            </div>
-            <div style="color:#64748B;font-weight:700">+5%</div>
-            <div><div class="opp-wrap"><div class="opp-bar"><div class="opp-fill" style="width:48%"></div></div><span style="font-size:10px;font-weight:700;color:#64748B">48</span></div></div>
-            <div><button class="matrix-btn high" style="background:#F1F5F9;color:#475569;border-color:#E2E8F0" onclick="askRiaAbout('Desktop display floor price strategy')">→ Maintain</button></div>
-          </div>
-
-          <div class="matrix-row">
-            <div><strong>📱 Mobile Web Display</strong><div style="font-size:10px;color:#94A3B8">Responsive Web 300x250</div></div>
-            <div><span class="format-pill display">Web</span></div>
-            <div style="color:#DC2626;font-weight:700;font-size:13px">$2.40</div>
-            <div class="price-range-slider">
-              <span style="font-size:10px;color:#94A3B8">$1</span>
-              <div class="range-track"><div class="range-highlight" style="left:5%;width:60%;background:#EF4444"></div></div>
-              <span style="font-size:10px;color:#94A3B8">$4.80</span>
-            </div>
-            <div style="color:#DC2626;font-weight:700">+2%</div>
-            <div><div class="opp-wrap"><div class="opp-bar"><div class="opp-fill" style="width:34%;background:#EF4444"></div></div><span style="font-size:10px;font-weight:700;color:#DC2626">34</span></div></div>
-            <div><button class="matrix-btn low" onclick="askRiaAbout('How to handle softening mobile web display CPMs?')">↓ Adjust Floors</button></div>
-          </div>
-        </div>
-
-        <!-- BENCHMARK METHODOLOGY & DATA SOURCES -->
-        <div class="trend-provenance-card">
-          <div class="provenance-hdr">
-            <div style="display:flex;align-items:center;gap:8px">
-              <span style="font-size:16px">📚</span>
-              <div>
-                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:700;color:#0F172A">
-                  Benchmark Methodology & Official Data Citations
-                </div>
-                <div style="font-size:10.5px;color:#64748B">
-                  US Programmatic Market Composite Index · Validated against Tier-1 Industry Reports
-                </div>
-              </div>
-            </div>
-            <span class="provenance-pill">● IAB / SEC Verified Composite</span>
-          </div>
-
-          <div class="provenance-grid">
-            <div class="provenance-col">
-              <div class="provenance-ttl">🏢 Industry Research Indices</div>
-              <ul class="provenance-list">
-                <li><strong>IAB / PwC Revenue Index</strong>: Annual and half-year programmatic benchmarks for digital video and open display pacing.</li>
-                <li><strong>eMarketer / Insider Intelligence</strong>: US Connected TV (CTV) and mobile in-app clearing eCPM ranges.</li>
-                <li><strong>Jounce Media Market Audits</strong>: Supply Path Optimization (SPO), bid density, and exchange take-rate tracking.</li>
-              </ul>
-            </div>
-
-            <div class="provenance-col">
-              <div class="provenance-ttl">📊 SEC Filings (10-Q Quarterly Actuals)</div>
-              <ul class="provenance-list">
-                <li><strong>The Trade Desk (TTD)</strong>: +24% YoY growth; programmatic buyer concentration in CTV & retail media.</li>
-                <li><strong>Magnite (MGNI)</strong>: +16% YoY CTV revenue growth; live sports & upfronts momentum.</li>
-                <li><strong>PubMatic (PUBM)</strong>: +14% YoY omnichannel video growth and supply-path consolidation.</li>
-                <li><strong>Alphabet / Google AdX (GOOGL)</strong>: +7% network programmatic baseline growth.</li>
-              </ul>
-            </div>
-
-            <div class="provenance-col">
-              <div class="provenance-ttl">📐 P25 – P90 Yield Methodology</div>
-              <p style="font-size:11px;color:#64748B;line-height:1.5;margin-bottom:6px">
-                Benchmarks represent <strong>P25 to P90 percentiles</strong> across US programmatic inventory. 
-                Private Marketplace (PMP) deals clear in the P75–P90 tier, while open auction remnant settles in the P25–P50 baseline.
-              </p>
-              <div style="font-size:10.5px;color:#4F46E5;font-weight:600">
-                ● Pacing curves dynamically reflect seasonal ad spending cycles (Q1 slump → Q4 peak).
-              </div>
-            </div>
-          </div>
+        <div class="dsp-flow-grid" id="liveSourceCards">
+          <div style="font-size:12px;color:#94A3B8">Loading live source coverage...</div>
         </div>
       </div>
 
@@ -3765,41 +3296,25 @@ body.dark .modal-btn.link:hover {
 
       <!-- IMPACT & RISK -->
       <div class="tab-pane" id="tab-impact-risk">
-        <div class="sec-lbl">Industry Risk Assessment Matrix</div>
-        <div class="risk-grid">
-          <div class="risk-card">
-            <div class="risk-hdr"><div class="risk-dot" style="background:#DC2626"></div><div class="risk-ttl">High Risk / Immediate Mitigation</div></div>
-            <div class="risk-item"><div class="risk-name">Cookie Deprecation Phaseout</div><div class="risk-det">Google Privacy Sandbox · -8% to -15% Remnant RPM</div><span class="risk-mit" style="background:#FEF2F2;color:#DC2626">Deploy UID2 / ID5 Shared ID wrapper</span></div>
-            <div class="risk-item"><div class="risk-name">User Tracking Refusal</div><div class="risk-det">Safari ITP / iOS App Tracking · -5% to -12% CPMs</div><span class="risk-mit" style="background:#FEF2F2;color:#DC2626">Contextual categorization tags</span></div>
-          </div>
-          <div class="risk-card">
-            <div class="risk-hdr"><div class="risk-dot" style="background:#D97706"></div><div class="risk-ttl">Medium Risk / Action Recommended</div></div>
-            <div class="risk-item"><div class="risk-name">Google AdX Demand Softening</div><div class="risk-det">Remnant Open Auction · -3% to -5% overall CPMs</div><span class="risk-mit" style="background:#FFFBEB;color:#D97706">Add programmatic SSP partners</span></div>
-            <div class="risk-item"><div class="risk-name">Floor Price Sensitivity</div><div class="risk-det">Bid rejection rate increase · -2% to -8% fill</div><span class="risk-mit" style="background:#FFFBEB;color:#D97706">Set dynamic floor bidding pricing</span></div>
-          </div>
-          <div class="risk-card">
-            <div class="risk-hdr"><div class="risk-dot" style="background:#16A34A"></div><div class="risk-ttl">Opportunities & Uplifts</div></div>
-            <div class="risk-item"><div class="risk-name">CTV & Live Video Growth</div><div class="risk-det">Premium bidding demand · +15% to +22% Yield</div><span class="risk-mit" style="background:#F0FDF4;color:#16A34A">Increase CTV direct placements</span></div>
-            <div class="risk-item"><div class="risk-name">Audio/Podcast Advertising</div><div class="risk-det">Podcast sponsorships · +25% to +35% direct CPMs</div><span class="risk-mit" style="background:#F0FDF4;color:#16A34A">Integrate SSP Audio player tags</span></div>
-          </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div class="sec-lbl" style="margin-bottom:0">🎯 Live Operations Risk &amp; Signal Matrix</div>
+          <span style="font-size:11px;color:#64748B;font-weight:600" id="impactLiveBadge">Computed from live alerts &amp; your diagnostic checks</span>
+        </div>
+        <div class="risk-grid" id="impactRiskMatrix">
+          <div class="risk-card"><div class="risk-ttl">Loading live risk matrix...</div></div>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px">
           <div>
-            <div class="sec-lbl">Revenue Impact Details</div>
-            <div class="impact-grid" style="grid-template-columns:1fr;gap:10px">
-              <div class="impact-card"><div class="impact-hdr"><div class="impact-ttl">Google AdX Demand Softening</div><span class="il il-m">Medium</span></div><div class="impact-row"><span class="impact-k">Revenue impact</span><span class="impact-v" style="color:#DC2626">-3% to -5%</span></div><div class="impact-row"><span class="impact-k">Formats</span><span class="impact-v">Display, Mobile</span></div><div class="impact-act">Review floor prices. Activate additional SSPs.</div></div>
-              <div class="impact-card"><div class="impact-hdr"><div class="impact-ttl">CTV Demand Surge</div><span class="il il-l">Opportunity</span></div><div class="impact-row"><span class="impact-k">Revenue impact</span><span class="impact-v" style="color:#16A34A">+15% to +22%</span></div><div class="impact-row"><span class="impact-k">Formats</span><span class="impact-v">Video, OTT, CTV</span></div><div class="impact-act">Increase CTV inventory immediately.</div></div>
-              <div class="impact-card"><div class="impact-hdr"><div class="impact-ttl">Cookie Deprecation</div><span class="il il-h">High Impact</span></div><div class="impact-row"><span class="impact-k">Revenue impact</span><span class="impact-v" style="color:#DC2626">-8% to -15%</span></div><div class="impact-row"><span class="impact-k">Formats</span><span class="impact-v">All retargeting</span></div><div class="impact-act">Activate UID2 and ID5 immediately.</div></div>
+            <div class="sec-lbl">Active AdTech Track Breakdown</div>
+            <div class="impact-grid" style="grid-template-columns:1fr;gap:10px" id="impactTrackCards">
+              <div class="impact-card"><div class="impact-ttl">Scanning live articles...</div></div>
             </div>
           </div>
           <div>
-            <div class="sec-lbl">Publisher Action Center</div>
+            <div class="sec-lbl">Live Priority Queue &amp; Diagnostics</div>
             <div style="background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;height:fit-content" id="actionCenterContainer">
-              <div style="display:flex;gap:10px;padding:9px;background:#F0FDF4;border-radius:7px;border:1px solid #BBF7D0"><span>🚀</span><div><div style="font-size:12px;font-weight:600;color:#16A34A;margin-bottom:2px">Immediate: Upgrade Prebid.js to v11.15</div><div style="font-size:11px;color:#064E3B">Latest release just published. Test in staging first.</div></div></div>
-              <div style="display:flex;gap:10px;padding:9px;background:#FFFBEB;border-radius:7px;border:1px solid #FCD34D"><span>⚠️</span><div><div style="font-size:12px;font-weight:600;color:#D97706;margin-bottom:2px">This Week: Review Floor Prices</div><div style="font-size:11px;color:#92400E">AdX demand softening Q2 2026. Lower floors 10-15% on mobile.</div></div></div>
-              <div style="display:flex;gap:10px;padding:9px;background:#EFF6FF;border-radius:7px;border:1px solid #BFDBFE"><span>📋</span><div><div style="font-size:12px;font-weight:600;color:#2563EB;margin-bottom:2px">This Month: Activate UID2</div><div style="font-size:11px;color:#1E3A8A">Protects 60-70% of retargeting revenue from cookie deprecation.</div></div></div>
-              <div style="display:flex;gap:10px;padding:9px;background:#F5F3FF;border-radius:7px;border:1px solid #DDD6FE"><span>📺</span><div><div style="font-size:12px;font-weight:600;color:#7C3AED;margin-bottom:2px">Q3 Goal: Expand CTV Supply</div><div style="font-size:11px;color:#4C1D95">CTV CPMs at $38 avg, +22% YoY. Highest opportunity format.</div></div></div>
+              <div style="font-size:12px;color:#64748B">Waiting for live backend stream...</div>
             </div>
           </div>
         </div>
@@ -4560,6 +4075,31 @@ function switchTab(tab, el) {
   if (tab === 'saved') renderSaved();
 }
 
+function openToolFromDash(toolName) {
+  switchTab('tools');
+  if (typeof selectTool === 'function') selectTool(toolName);
+}
+
+/** Update one of the 4 live Ops Dashboard KPI cards consistently. */
+function setDashKpi(prefix, opts) {
+  const card = document.getElementById(prefix + 'Card');
+  const valEl = document.getElementById(prefix + 'Value');
+  const badgeEl = document.getElementById(prefix + 'Badge');
+  const barEl = document.getElementById(prefix + 'Bar');
+  const subEl = document.getElementById(prefix + 'Sub');
+  if (valEl && opts.value !== undefined) valEl.textContent = opts.value;
+  if (badgeEl && opts.badge !== undefined) {
+    badgeEl.textContent = opts.badge;
+    badgeEl.className = 'kpi-trend ' + (opts.badgeCls || 'info');
+  }
+  if (barEl) {
+    if (opts.barPct !== undefined) barEl.style.width = Math.max(0, Math.min(100, opts.barPct)) + '%';
+    if (opts.barColor) barEl.style.background = opts.barColor;
+  }
+  if (subEl && opts.sub !== undefined) subEl.textContent = opts.sub;
+  if (card && opts.warning !== undefined) card.classList.toggle('warning', Boolean(opts.warning));
+}
+
 function handleSearch(q) {
   const el = document.getElementById('searchResults');
   if (!q||q.length<2){el.style.display='none';return;}
@@ -4666,9 +4206,25 @@ function updateAll(news) {
   // Ops Dashboard Alerts (Only Critical & High)
   const opsAlerts = news.filter(n => n.importance === 'critical' || n.importance === 'high');
   renderList('opsAlertsList', opsAlerts);
+
+  // Sync Card 1 with live feed stats
+  const critCount = opsAlerts.filter(n => n.importance === 'critical').length;
+  const highCount = opsAlerts.filter(n => n.importance === 'high').length;
+  const alertSharePct = news.length ? Math.round((opsAlerts.length / news.length) * 100) : 0;
+  setDashKpi('kpiAlerts', {
+    value: `${opsAlerts.length} Alert${opsAlerts.length === 1 ? '' : 's'}`,
+    badge: `Conf ${avg}%`,
+    badgeCls: critCount > 0 ? 'down' : 'info',
+    barPct: alertSharePct,
+    barColor: critCount > 0 ? '#EF4444' : '#6366F1',
+    sub: `${critCount} Critical · ${highCount} High · ${sortedSources.length} Sources (${news.length} articles)`,
+    warning: critCount > 0
+  });
   
-  // Populate Ops Action Plan dynamically
+  // Populate Ops Action Plan, Live Trends, and Impact & Risk dynamically
   generateOpsActions(news);
+  if (typeof renderLiveTrends === 'function') renderLiveTrends(news, sortedSources, sortedCats, avg);
+  if (typeof renderImpactRisk === 'function') renderImpactRisk(news);
 }
 
 function buildFilters(news) {
@@ -4944,209 +4500,211 @@ const TrendsEngine = {
   },
 
   init: function() {
-    try {
-      const info = this.getQuarterInfo();
-      
-      const seasonPill = document.getElementById('trendSeasonPill');
-      if (seasonPill) seasonPill.textContent = info.seasonLabel;
-      
-      const btnReported = document.getElementById('btnTrendReported');
-      const btnForecast = document.getElementById('btnTrendForecast');
-      if (btnReported) btnReported.textContent = `${info.reportedQuarter} Reported`;
-      if (btnForecast) btnForecast.textContent = `${info.forecastQuarter} Forecast 🔮 ${info.isPeak ? '(Peak)' : ''}`;
-      
-      const axisQ1 = document.getElementById('axisQ1');
-      const axisQ2 = document.getElementById('axisQ2');
-      const axisQ3 = document.getElementById('axisQ3');
-      const axisQ4 = document.getElementById('axisQ4');
-      if (axisQ1) axisQ1.textContent = 'Q1 (Act)';
-      if (axisQ2) axisQ2.textContent = 'Q2 (Act)';
-      if (axisQ3) axisQ3.textContent = `${info.reportedQuarter} (Act)`;
-      if (axisQ4) axisQ4.textContent = `${info.forecastQuarter} (${info.isPeak ? 'Peak' : 'Est'}) 🔮`;
-      
-      setTrendQuarter('reported');
-      initChartScrubber();
-      updateQuarterView('q4');
-    } catch (err) {
-      console.warn('TrendsEngine init notice:', err);
+    if (typeof allNews !== 'undefined' && Array.isArray(allNews)) {
+      updateAll(allNews);
     }
   }
 };
 
-function setTrendQuarter(q) {
-  const btnReported = document.getElementById('btnTrendReported') || document.getElementById('btnTrendQ3');
-  const btnForecast = document.getElementById('btnTrendForecast') || document.getElementById('btnTrendQ4');
-  const gridReported = document.getElementById('trendGridReported') || document.getElementById('trendGridQ3');
-  const gridForecast = document.getElementById('trendGridForecast') || document.getElementById('trendGridQ4');
-  const subtitle = document.getElementById('trendSubtitle');
-  
-  const isReported = (q === 'reported' || q === 'q3' || q === 'q1' || q === 'q2');
-  
-  if (isReported) {
-    if (btnReported) btnReported.classList.add('active');
-    if (btnForecast) btnForecast.classList.remove('active');
-    if (gridReported) gridReported.style.display = 'grid';
-    if (gridForecast) gridForecast.style.display = 'none';
-    if (subtitle) {
-      const info = (typeof TrendsEngine !== 'undefined') ? TrendsEngine.getQuarterInfo() : { reportedQuarter: 'Q3', reportedYear: 2026 };
-      subtitle.textContent = `${info.reportedQuarter} ${info.reportedYear} Confirmed Exchange Earnings · Automated Pacing Engine (95% Confidence)`;
-    }
-  } else {
-    if (btnReported) btnReported.classList.remove('active');
-    if (btnForecast) btnForecast.classList.add('active');
-    if (gridReported) gridReported.style.display = 'none';
-    if (gridForecast) gridForecast.style.display = 'grid';
-    if (subtitle) {
-      const info = (typeof TrendsEngine !== 'undefined') ? TrendsEngine.getQuarterInfo() : { forecastQuarter: 'Q4', forecastYear: 2026 };
-      subtitle.textContent = `${info.forecastQuarter} ${info.forecastYear} Programmatic Demand Flow & Peak Seasonality Index (91% Confidence)`;
-    }
+var lastAdsTxtStats = null;
+var lastReqStats = null;
+
+function jumpToCatFilter(cat) {
+  switchTab('updates');
+  const btns = Array.from(document.querySelectorAll('#filters .f-btn'));
+  const target = btns.find(b => b.textContent.toLowerCase().startsWith(cat.toLowerCase()));
+  filterBy(cat, target || btns[0]);
+}
+
+/** Populate Trends tab strictly from real fetched backend articles and trust scores. */
+function renderLiveTrends(news, sortedSources, sortedCats, avgConf) {
+  const total = news.length;
+  const critCount = news.filter(n => n.importance === 'critical').length;
+  const highCount = news.filter(n => n.importance === 'high').length;
+  const officialCount = news.filter(n => OFFICIAL.includes(n.source) || VERIFIED.includes(n.source)).length;
+
+  const pillEl = document.getElementById('trendSeasonPill');
+  if (pillEl) pillEl.textContent = `${total} Live Articles · ${sortedSources.length} Sources`;
+
+  const volEl = document.getElementById('trendLiveTotal');
+  if (volEl) volEl.textContent = `${total} Articles`;
+  const volDelta = document.getElementById('trendVolDelta');
+  if (volDelta) volDelta.textContent = `${critCount + highCount} Priority`;
+  const volSub = document.getElementById('trendVolSub');
+  if (volSub) volSub.textContent = `${critCount} Critical · ${highCount} High · ${Math.max(0, total - critCount - highCount)} Standard`;
+  const freshTag = document.getElementById('trendFreshTag');
+  if (freshTag && total > 0 && news[0].created_at) {
+    freshTag.textContent = `● Latest: ${ago(news[0].created_at)}`;
+  }
+
+  const topCat = sortedCats[0] || ['None', 0];
+  const topPct = total ? Math.round((topCat[1] / total) * 100) : 0;
+  const topCatShareEl = document.getElementById('trendTopCatShare');
+  if (topCatShareEl) topCatShareEl.textContent = `${topPct}% Share`;
+  const topCatValEl = document.getElementById('trendTopCatVal');
+  if (topCatValEl) topCatValEl.textContent = escapeHtmlSafe(topCat[0]);
+  const topCatSubEl = document.getElementById('trendTopCatSub');
+  if (topCatSubEl) topCatSubEl.textContent = `${topCat[1]} of ${total} live articles`;
+  const catLblEl = document.getElementById('trendCatTotalLbl');
+  if (catLblEl) catLblEl.textContent = `${sortedCats.length} active categories`;
+
+  const meanTrust = sortedSources.length
+    ? Math.round(sortedSources.reduce((sum, [s]) => sum + (TRUST[s] || 85), 0) / sortedSources.length)
+    : 0;
+  const trustBadgeEl = document.getElementById('trendTrustBadge');
+  if (trustBadgeEl) trustBadgeEl.textContent = `${meanTrust}% Avg Trust`;
+  const confValEl = document.getElementById('trendConfVal');
+  if (confValEl) confValEl.textContent = `${avgConf}% Conf`;
+  const officialEl = document.getElementById('trendOfficialCount');
+  if (officialEl) officialEl.textContent = `${officialCount}/${total} official/verified`;
+
+  const catBarsEl = document.getElementById('liveCategoryBars');
+  if (catBarsEl) {
+    catBarsEl.innerHTML = sortedCats.length ? sortedCats.map(([cat, count]) => {
+      const pct = total ? Math.round((count / total) * 100) : 0;
+      const prio = news.filter(n => n.category === cat && (n.importance === 'critical' || n.importance === 'high')).length;
+      return `
+        <div onclick="jumpToCatFilter('${escapeHtml(cat)}')" style="cursor:pointer;padding:8px 10px;border:1px solid #E2E8F0;border-radius:8px;transition:all .15s">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:12px">
+            <strong>${escapeHtmlSafe(cat)}</strong>
+            <span style="color:#64748B;font-size:11px"><strong>${count}</strong> articles (${pct}%)${prio ? ` · <span style="color:#D97706;font-weight:700">${prio} priority</span>` : ''}</span>
+          </div>
+          <div style="width:100%;height:6px;background:#F1F5F9;border-radius:3px;overflow:hidden">
+            <div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#6366F1,#06B6D4)"></div>
+          </div>
+        </div>`;
+    }).join('') : '<div style="font-size:12px;color:#94A3B8">No categories in stream yet.</div>';
+  }
+
+  const topics = [
+    { label: 'Prebid / Header Bidding', rx: /prebid|wrapper|bidder|adapter|timeout/i, tool: 'prebid' },
+    { label: 'Privacy / Cookie / Identity', rx: /privacy|cookie|sandbox|uid2|id5|gdpr|consent/i, tool: 'reqcheck' },
+    { label: 'GAM / AdX / Price Floors', rx: /gam|adx|ad manager|floor|pricing|ob\b/i, tool: 'yield' },
+    { label: 'Video / VAST / CTV / Audio', rx: /ctv|video|vast|ott|audio|podcast|streaming/i, tool: 'vast' },
+    { label: 'Ads.txt / Supply / M&A', rx: /ads\.txt|sellers\.json|spo|acquir|merger|deal/i, tool: 'adstxt' }
+  ];
+  const topicEl = document.getElementById('liveTopicSignals');
+  if (topicEl) {
+    topicEl.innerHTML = topics.map(t => {
+      const matched = news.filter(n => t.rx.test((n.title || '') + ' ' + (n.summary || '')));
+      return `
+        <div class="directive-item" style="justify-content:space-between;align-items:center;cursor:pointer" onclick="openToolFromDash('${t.tool}')">
+          <div><strong>${t.label}</strong><div style="font-size:10.5px;color:#64748B">${matched.length} matching live article${matched.length === 1 ? '' : 's'}</div></div>
+          <span class="cat-badge" style="font-weight:700">${matched.length}</span>
+        </div>`;
+    }).join('');
+  }
+
+  const srcCardsEl = document.getElementById('liveSourceCards');
+  if (srcCardsEl) {
+    srcCardsEl.innerHTML = sortedSources.length ? sortedSources.map(([src, count]) => {
+      const trust = TRUST[src] || 85;
+      const latest = news.find(n => n.source === src);
+      const badge = OFFICIAL.includes(src) ? 'Official' : VERIFIED.includes(src) ? 'Verified' : 'Monitored';
+      return `
+        <div class="dsp-card">
+          <div class="dsp-hdr">
+            <div><div class="dsp-name">${escapeHtmlSafe(src)}</div><div class="dsp-meta">${badge} · ${trust}% Source Trust</div></div>
+            <span class="t-up">${count} article${count === 1 ? '' : 's'}</span>
+          </div>
+          <div class="dsp-desc" style="margin-top:6px">${latest ? escapeHtmlSafe(latest.title) : 'No headline loaded'}</div>
+          <button class="dsp-action-btn" onclick="askRiaAbout('${escapeHtml('Summarize the key takeaway for AdOps from ' + src + ': ' + (latest ? latest.title : ''))}')">💬 Ask Ria About ${escapeHtmlSafe(src)}</button>
+        </div>`;
+    }).join('') : '<div style="font-size:12px;color:#94A3B8">No sources loaded yet.</div>';
   }
 }
 
-const QUARTER_DATA = {
-  q1: {
-    x: 85,
-    title: "Q1 2026 · Confirmed Actuals",
-    blended: "+11% YoY",
-    ctv: { y: 65.1, val: "$38.20" },
-    video: { y: 146.7, val: "$14.20" },
-    inapp: { y: 159.3, val: "$10.50" },
-    display: { y: 181.1, val: "$4.10" }
-  },
-  q2: {
-    x: 260,
-    title: "Q2 2026 · Confirmed Actuals",
-    blended: "+13% YoY",
-    ctv: { y: 60.7, val: "$39.50" },
-    video: { y: 144.7, val: "$14.80" },
-    inapp: { y: 157.6, val: "$11.00" },
-    display: { y: 180.4, val: "$4.30" }
-  },
-  q3: {
-    x: 435,
-    title: "Q3 2026 · Reported Actuals",
-    blended: "+15% YoY",
-    ctv: { y: 52.9, val: "$41.80" },
-    video: { y: 142.3, val: "$15.50" },
-    inapp: { y: 155.6, val: "$11.60" },
-    display: { y: 179.4, val: "$4.60" }
-  },
-  q4: {
-    x: 610,
-    title: "Q4 2026 · Peak Demand Forecast 🔮",
-    blended: "+21% YoY",
-    ctv: { y: 41.3, val: "$45.20" },
-    video: { y: 135.5, val: "$17.50" },
-    inapp: { y: 151.5, val: "$12.80" },
-    display: { y: 177.3, val: "$5.20" }
-  }
-};
+/** Populate Impact & Risk tab strictly from real feed alerts & active tool diagnostics. */
+function renderImpactRisk(news) {
+  const matrixEl = document.getElementById('impactRiskMatrix');
+  const tracksEl = document.getElementById('impactTrackCards');
+  const actionEl = document.getElementById('actionCenterContainer');
+  const badgeEl = document.getElementById('impactLiveBadge');
 
-function updateQuarterView(qKey) {
-  const d = QUARTER_DATA[qKey];
-  if (!d) return;
+  const critItems = news.filter(n => n.importance === 'critical');
+  const highItems = news.filter(n => n.importance === 'high');
+  if (badgeEl) badgeEl.textContent = `${critItems.length} Critical · ${highItems.length} High · Verified Tool States`;
 
-  const scrubber = document.getElementById('scrubberLine');
-  const dotCTV = document.getElementById('dotCTV');
-  const dotVideo = document.getElementById('dotVideo');
-  const dotInApp = document.getElementById('dotInApp');
-  const dotDisplay = document.getElementById('dotDisplay');
+  if (matrixEl) {
+    const critHtml = critItems.slice(0, 3).map(item => `
+      <div class="risk-item">
+        <div class="risk-name">${escapeHtmlSafe(item.title)}</div>
+        <div class="risk-det">${escapeHtmlSafe(item.source || 'AdTech')} · Impact ${impactScore(item)}/10</div>
+        <span class="risk-mit" style="background:#FEF2F2;color:#DC2626;cursor:pointer" onclick="askRiaAbout('${escapeHtml('Action plan for: ' + item.title)}')">Ask Ria Mitigation →</span>
+      </div>`).join('') || '<div class="risk-item"><div class="risk-name">No critical alerts in current feed</div><div class="risk-det">0 items marked importance=critical</div></div>';
 
-  if (scrubber && typeof scrubber.setAttribute === 'function') {
-    scrubber.setAttribute('x1', d.x);
-    scrubber.setAttribute('x2', d.x);
-  }
-  if (dotCTV && typeof dotCTV.setAttribute === 'function') { dotCTV.setAttribute('cx', d.x); dotCTV.setAttribute('cy', d.ctv.y); }
-  if (dotVideo && typeof dotVideo.setAttribute === 'function') { dotVideo.setAttribute('cx', d.x); dotVideo.setAttribute('cy', d.video.y); }
-  if (dotInApp && typeof dotInApp.setAttribute === 'function') { dotInApp.setAttribute('cx', d.x); dotInApp.setAttribute('cy', d.inapp.y); }
-  if (dotDisplay && typeof dotDisplay.setAttribute === 'function') { dotDisplay.setAttribute('cx', d.x); dotDisplay.setAttribute('cy', d.display.y); }
+    const highHtml = highItems.slice(0, 3).map(item => `
+      <div class="risk-item">
+        <div class="risk-name">${escapeHtmlSafe(item.title)}</div>
+        <div class="risk-det">${escapeHtmlSafe(item.source || 'AdTech')} · ${escapeHtmlSafe(item.category || 'General')} · ${impactScore(item)}/10</div>
+        <span class="risk-mit" style="background:#FFFBEB;color:#D97706;cursor:pointer" onclick="askRiaAbout('${escapeHtml('How does this affect publisher yield: ' + item.title)}')">Review Impact →</span>
+      </div>`).join('') || '<div class="risk-item"><div class="risk-name">No high-priority alerts right now</div></div>';
 
-  const tipQ = document.getElementById('tipQuarter');
-  const tipCTV = document.getElementById('tipValCTV');
-  const tipVid = document.getElementById('tipValVideo');
-  const tipInApp = document.getElementById('tipValInApp');
-  const tipDisp = document.getElementById('tipValDisplay');
+    const adsTxtLine = lastAdsTxtStats
+      ? `${lastAdsTxtStats.cleanPct}% Valid (${lastAdsTxtStats.valid}/${lastAdsTxtStats.scanned} lines · ${lastAdsTxtStats.err} err)`
+      : 'Not scanned yet — open Ads.txt Auditor';
+    const reqLine = lastReqStats
+      ? `${lastReqStats.score}/100 (${lastReqStats.reqType} · Privacy: ${lastReqStats.privLabel})`
+      : 'Not inspected yet — open Request Check';
+    const bidsN = (typeof prebidBidderStack !== 'undefined' && prebidBidderStack.length > 0) ? prebidBidderStack.length : 1;
+    const pbTimeout = document.getElementById('pbTimeout')?.value || '1200';
 
-  if (tipQ) tipQ.textContent = d.title;
-  if (tipCTV) tipCTV.textContent = d.ctv.val;
-  if (tipVid) tipVid.textContent = d.video.val;
-  if (tipInApp) tipInApp.textContent = d.inapp.val;
-  if (tipDisp) tipDisp.textContent = d.display.val;
-}
-
-function initChartScrubber() {
-  const overlay = document.getElementById('chartOverlay');
-  const tip = document.getElementById('floatingTip');
-  if (!overlay) return;
-
-  overlay.addEventListener('mousemove', (e) => {
-    const rect = overlay.getBoundingClientRect();
-    const relX = (e.clientX - rect.left) / rect.width * 590 + 55;
-    
-    let closest = 'q4';
-    if (relX < 172.5) closest = 'q1';
-    else if (relX < 347.5) closest = 'q2';
-    else if (relX < 522.5) closest = 'q3';
-    else closest = 'q4';
-
-    updateQuarterView(closest);
-    if (tip) tip.classList.add('show');
-  });
-
-  overlay.addEventListener('mouseleave', () => {
-    updateQuarterView('q4');
-  });
-}
-
-function filterChartFormat(fmt, btn) {
-  document.querySelectorAll('.chart-fpill').forEach(p => p.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  else {
-    const matchingBtn = Array.from(document.querySelectorAll('.chart-fpill')).find(b => b.textContent.toLowerCase().includes(fmt));
-    if (matchingBtn) matchingBtn.classList.add('active');
+    matrixEl.innerHTML = `
+      <div class="risk-card">
+        <div class="risk-hdr"><div class="risk-dot" style="background:#DC2626"></div><div class="risk-ttl">Critical Signals (${critItems.length})</div></div>
+        ${critHtml}
+      </div>
+      <div class="risk-card">
+        <div class="risk-hdr"><div class="risk-dot" style="background:#D97706"></div><div class="risk-ttl">High-Priority Signals (${highItems.length})</div></div>
+        ${highHtml}
+      </div>
+      <div class="risk-card">
+        <div class="risk-hdr"><div class="risk-dot" style="background:#16A34A"></div><div class="risk-ttl">Your Live Tool Diagnostics</div></div>
+        <div class="risk-item"><div class="risk-name">Ads.txt Integrity Check</div><div class="risk-det">${escapeHtmlSafe(adsTxtLine)}</div><span class="risk-mit" style="background:#EEF2FF;color:#4F46E5;cursor:pointer" onclick="openToolFromDash('adstxt')">Open Ads.txt Auditor →</span></div>
+        <div class="risk-item"><div class="risk-name">Ad Request &amp; Privacy Check</div><div class="risk-det">${escapeHtmlSafe(reqLine)}</div><span class="risk-mit" style="background:#EEF2FF;color:#4F46E5;cursor:pointer" onclick="openToolFromDash('reqcheck')">Open Request Check →</span></div>
+        <div class="risk-item"><div class="risk-name">Prebid Stack Config</div><div class="risk-det">${bidsN} SSP bidder${bidsN === 1 ? '' : 's'} · ${escapeHtmlSafe(pbTimeout)}ms timeout</div><span class="risk-mit" style="background:#EEF2FF;color:#4F46E5;cursor:pointer" onclick="openToolFromDash('prebid')">Edit Prebid Wrapper →</span></div>
+      </div>`;
   }
 
-  // Update format cards active/dimmed states
-  document.querySelectorAll('.cpm-fcard').forEach(c => {
-    if (fmt === 'all') {
-      c.classList.remove('dimmed');
-      c.classList.add('active');
-    } else {
-      if (c.id === 'fcard-' + fmt) {
-        c.classList.remove('dimmed');
-        c.classList.add('active');
-      } else {
-        c.classList.add('dimmed');
-        c.classList.remove('active');
-      }
-    }
-  });
+  if (tracksEl) {
+    const trackDefs = [
+      { name: 'Privacy & Identity Signals', rx: /privacy|cookie|sandbox|uid2|id5|gdpr|consent/i, tool: 'reqcheck', action: 'Audit GDPR/US Privacy/IDs in Request Check' },
+      { name: 'Header Bidding & Latency Signals', rx: /prebid|wrapper|timeout|latency|ssp|adapter/i, tool: 'prebid', action: 'Verify timeouts & adapters in Prebid Generator' },
+      { name: 'GAM, Floors & Ads.txt Integrity', rx: /gam|adx|floor|ads\.txt|sellers\.json|spo/i, tool: 'adstxt', action: 'Validate reseller lines in Ads.txt Auditor' },
+      { name: 'Video, VAST & CTV Shifts', rx: /video|vast|ctv|ott|podcast|audio/i, tool: 'vast', action: 'Check VAST codes & video params in VAST Resolver' }
+    ];
+    tracksEl.innerHTML = trackDefs.map(td => {
+      const m = news.filter(n => td.rx.test((n.title || '') + ' ' + (n.summary || '')));
+      const hi = m.filter(n => n.importance === 'critical' || n.importance === 'high').length;
+      const latest = m[0];
+      return `
+        <div class="impact-card">
+          <div class="impact-hdr"><div class="impact-ttl">${td.name}</div><span class="il ${hi > 0 ? 'il-h' : 'il-l'}">${m.length} Signal${m.length === 1 ? '' : 's'}</span></div>
+          <div class="impact-row"><span class="impact-k">Priority items</span><span class="impact-v">${hi} critical/high</span></div>
+          <div class="impact-row"><span class="impact-k">Latest article</span><span class="impact-v" style="max-width:62%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${latest ? escapeHtmlSafe(latest.title) : 'None in stream'}</span></div>
+          <div class="impact-act" style="cursor:pointer;color:#4F46E5;font-weight:600" onclick="openToolFromDash('${td.tool}')">${td.action} →</div>
+        </div>`;
+    }).join('');
+  }
 
-  // Filter SVG paths
-  const paths = {
-    ctv: { line: document.getElementById('pathCTV'), area: document.getElementById('areaPathCTV'), dot: document.getElementById('dotCTV') },
-    video: { line: document.getElementById('pathVideo'), area: document.getElementById('areaPathVideo'), dot: document.getElementById('dotVideo') },
-    inapp: { line: document.getElementById('pathInApp'), area: document.getElementById('areaPathInApp'), dot: document.getElementById('dotInApp') },
-    display: { line: document.getElementById('pathDisplay'), area: null, dot: document.getElementById('dotDisplay') }
-  };
-
-  Object.entries(paths).forEach(([key, els]) => {
-    if (fmt === 'all' || key === fmt) {
-      if (els.line) {
-        els.line.style.opacity = '1';
-        els.line.style.strokeWidth = (key === 'ctv' ? '3' : (key === 'video' ? '2.6' : '2.4'));
-      }
-      if (els.area) els.area.style.opacity = '1';
-      if (els.dot) els.dot.style.display = 'block';
-    } else {
-      if (els.line) {
-        els.line.style.opacity = '0.12';
-        els.line.style.strokeWidth = '1.5';
-      }
-      if (els.area) els.area.style.opacity = '0';
-      if (els.dot) els.dot.style.display = 'none';
-    }
-  });
+  if (actionEl) {
+    const topFeed = [...news].sort((a, b) => impactScore(b) - impactScore(a)).slice(0, 4);
+    actionEl.innerHTML = topFeed.length ? topFeed.map(item => {
+      const sc = impactScore(item);
+      const isCrit = item.importance === 'critical';
+      const bg = isCrit ? '#FEF2F2' : '#FFFBEB';
+      const border = isCrit ? '#FECACA' : '#FDE68A';
+      const clr = isCrit ? '#DC2626' : '#D97706';
+      return `
+        <div style="display:flex;gap:10px;padding:9px;background:${bg};border-radius:7px;border:1px solid ${border};cursor:pointer" onclick="askRiaAbout('${escapeHtml('Analyze this AdTech update for my stack: ' + item.title)}')">
+          <span>${isCrit ? '🚨' : '⚠️'}</span>
+          <div>
+            <div style="font-size:12px;font-weight:600;color:${clr};margin-bottom:2px">[Impact ${sc}/10] ${escapeHtmlSafe(item.title)}</div>
+            <div style="font-size:11px;color:#475569">${escapeHtmlSafe(item.source || 'AdTech')} · ${escapeHtmlSafe(item.category || 'General')} · Click to analyze with Ria</div>
+          </div>
+        </div>`;
+    }).join('') : '<div style="font-size:12px;color:#64748B">No live items to display yet.</div>';
+  }
 }
 
 function askRiaAbout(query) {
@@ -5197,10 +4755,10 @@ function generateOpsActions(news) {
     actions.push({
       priority: 'P0 · CRITICAL',
       priorityClass: 'critical',
-      opportunity: '+18% Projected Lift',
+      opportunity: 'Trigger: Privacy / Identity',
       icon: '🔒',
       title: 'Deploy UID2 & ID5 Identity Modules',
-      desc: 'With cookie sandbox testing underway, universal ID modules maintain programmatic buyer addressability and protect target CPMs.',
+      desc: 'Identity or cookie deprecation alerts detected. Universal ID modules help maintain programmatic buyer addressability.',
       actionLabel: '🚀 Identity Setup Guide',
       actionQuery: 'How do I configure UID2 and ID5 in Prebid.js to protect publisher CPMs?'
     });
@@ -5209,22 +4767,22 @@ function generateOpsActions(news) {
     actions.push({
       priority: 'P1 · PERFORMANCE',
       priorityClass: 'high',
-      opportunity: '-45ms Latency Savings',
+      opportunity: 'Trigger: Prebid Alert',
       icon: '⚙️',
       title: 'Upgrade Prebid Wrapper',
-      desc: 'Upgrade your Prebid.js package to the latest release to eliminate memory leaks, secure bidder adapters, and accelerate auction speed.',
+      desc: 'Recent Prebid.js updates detected in stream. Review wrapper adapters, bidder config, and version release notes.',
       actionLabel: '⚙️ Open Wrapper Generator',
-      actionOnClick: "switchTab('tools'); selectTool('prebid');"
+      actionOnClick: "openToolFromDash('prebid');"
     });
   }
   if (hasGam) {
     actions.push({
       priority: 'P1 · REVENUE',
       priorityClass: 'high',
-      opportunity: 'Fill Rate Protection',
+      opportunity: 'Trigger: GAM / Floors',
       icon: '📊',
-      title: 'Re-index Google AdX Price Floors',
-      desc: 'AdX auction dynamics shifting. Recalibrate dynamic floor rules in Google Ad Manager to prevent filler demand drop-off.',
+      title: 'Review Google AdX Price Floors',
+      desc: 'GAM or price floor updates surfaced in alerts. Audit dynamic floor rules against current fill and bidder win rates.',
       actionLabel: '💬 Floor Optimization Guide',
       actionQuery: 'How do I optimize dynamic price floors in Google Ad Manager?'
     });
@@ -5233,10 +4791,10 @@ function generateOpsActions(news) {
     actions.push({
       priority: 'P0 · RESILIENCE',
       priorityClass: 'critical',
-      opportunity: 'Zero Timeout Leakage',
+      opportunity: 'Trigger: SSP / Latency',
       icon: '⚡',
       title: 'Tune SSP Timeout Thresholds',
-      desc: 'Partner connection latency spikes detected. Check bidder timeouts in Prebid configuration to stop delayed bids from dropping.',
+      desc: 'Partner latency or SSP outage signals detected. Review bidder timeouts in Prebid config to limit dropped bids.',
       actionLabel: '💬 Fix Timeout Issues',
       actionQuery: 'What are optimal bidder timeout and fail-safe settings in Prebid?'
     });
@@ -5246,24 +4804,33 @@ function generateOpsActions(news) {
     actions.push({
       priority: 'P2 · AUDIT',
       priorityClass: 'medium',
-      opportunity: 'SPO Compliance',
+      opportunity: 'Routine Check',
       icon: '📋',
       title: 'Run Ads.txt Auditor',
-      desc: 'Perform a monthly scan of ads.txt records to ensure no reseller partners have been removed by exchange audits.',
+      desc: 'Perform a regular scan of your live ads.txt file to verify DIRECT/RESELLER syntax and remove duplicates.',
       actionLabel: 'Go to Auditor',
-      actionOnClick: "switchTab('tools'); selectTool('adstxt');"
+      actionOnClick: "openToolFromDash('adstxt');"
     });
     actions.push({
-      priority: 'P2 · STRATEGY',
+      priority: 'P2 · DIAGNOSTIC',
       priorityClass: 'medium',
-      opportunity: 'Yield Expansion',
-      icon: '🧮',
-      title: 'Review Yield Projections',
-      desc: 'Use the Yield Calculator to estimate the revenue impact of adding additional SSP partners.',
-      actionLabel: 'Go to Calculator',
-      actionOnClick: "switchTab('tools'); selectTool('yield');"
+      opportunity: 'Signal Verification',
+      icon: '📡',
+      title: 'Inspect Live Ad Requests',
+      desc: 'Paste a GAM, VAST, or OpenRTB request into the Signal Check tool to audit privacy, sizes, and floor values.',
+      actionLabel: 'Go to Request Check',
+      actionOnClick: "openToolFromDash('reqcheck');"
     });
   }
+
+  const critTotal = alerts.filter(a => a.importance === 'critical').length;
+  const highTotal = alerts.filter(a => a.importance === 'high').length;
+  const pillEl = document.getElementById('playbookStatusPill');
+  if (pillEl) pillEl.textContent = `${actions.length} Runbook${actions.length === 1 ? '' : 's'}`;
+  const countEl = document.getElementById('playbookActionCount');
+  if (countEl) countEl.textContent = actions.length;
+  const critEl = document.getElementById('playbookCritText');
+  if (critEl) critEl.textContent = `${critTotal} Critical · ${highTotal} High`;
   
   container.innerHTML = actions.map(act => {
     let clickAttr = '';
@@ -5277,12 +4844,12 @@ function generateOpsActions(news) {
       <div class="playbook-card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
           <span class="card-impact-pill ${act.priorityClass}" style="font-size:10px;padding:2px 6px">${act.priority}</span>
-          <span style="font-size:11px;font-weight:700;color:#10B981">${act.opportunity}</span>
+          <span style="font-size:10.5px;font-weight:700;color:#4F46E5">${act.opportunity}</span>
         </div>
         <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:8px">
           <div style="width:28px;height:28px;border-radius:6px;background:rgba(79,70,229,0.08);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">${act.icon}</div>
           <div>
-            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:700;color:#0F172A;line-height:1.3">${act.title}</div>
+            <div class="playbook-title" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:700;color:#0F172A;line-height:1.3">${act.title}</div>
             <div style="font-size:11px;color:#64748B;line-height:1.45;margin-top:2px">${act.desc}</div>
           </div>
         </div>
@@ -5506,6 +5073,20 @@ function runAdsTxtAudit() {
   document.getElementById('statValid').textContent = valid;
   document.getElementById('statWarn').textContent = warn;
   document.getElementById('statErr').textContent = err;
+
+  const cleanPct = scanned ? Math.round((valid / scanned) * 100) : 0;
+  lastAdsTxtStats = { cleanPct, scanned, valid, warn, err };
+  const isSampleAds = text.trim() === SAMPLE_ADSTXT.trim();
+  setDashKpi('kpiAdsTxt', {
+    value: `${cleanPct}% Valid`,
+    badge: isSampleAds ? 'Sample Audit' : (err === 0 ? (warn === 0 ? '100% Clean' : warn + ' Warn') : err + ' Errors'),
+    badgeCls: err > 0 ? 'down' : (warn > 0 ? 'info' : 'up'),
+    barPct: cleanPct,
+    barColor: err > 0 ? '#F59E0B' : '#10B981',
+    sub: `${valid}/${scanned} valid · ${warn} warn · ${err} err${isSampleAds ? ' (click to paste yours)' : ''}`,
+    warning: err > 0
+  });
+  if (typeof renderImpactRisk === 'function' && Array.isArray(allNews)) renderImpactRisk(allNews);
 }
 
 // --- 2. YIELD CALCULATOR ---
@@ -5547,10 +5128,28 @@ function updateYieldCalc() {
     advice = `⚠️ <strong>Yield Warning</strong>: Raising floors this aggressively shrinks fill too much, causing a projected net loss of <strong>$${Math.abs(netUplift).toLocaleString(undefined, {maximumFractionDigits:0})}</strong>. Keep floors steady or add more SSP bidders instead.`;
   }
   document.getElementById('calcAdvice').innerHTML = advice;
+  syncStackKpi();
+}
+
+function syncStackKpi() {
+  const bidsCount = (typeof prebidBidderStack !== 'undefined' && prebidBidderStack.length > 0) ? prebidBidderStack.length : 1;
+  const timeout = parseInt(document.getElementById('pbTimeout')?.value || '1200', 10);
+  const granularity = document.getElementById('pbGranularity')?.value || 'dense';
+  const sizeCount = document.querySelectorAll('.pbSize:checked').length || 1;
+  const tightOrSlow = timeout < 800 || timeout > 1800;
+  setDashKpi('kpiStack', {
+    value: `${bidsCount} Bidder${bidsCount === 1 ? '' : 's'}`,
+    badge: `${timeout}ms tmax`,
+    badgeCls: tightOrSlow ? 'down' : 'info',
+    barPct: Math.min(100, Math.round((bidsCount / 5) * 100)),
+    barColor: '#6366F1',
+    sub: `${sizeCount} ad sizes · ${granularity} buckets · Click to edit wrapper`,
+    warning: tightOrSlow
+  });
 }
 
 // --- 3. PREBID WRAPPER GENERATOR ---
-let prebidBidderStack = [];
+var prebidBidderStack = [];
 
 function updatePrebidParams() {
   const bidder = document.getElementById('pbBidder').value;
@@ -5716,6 +5315,7 @@ pbjs.que.push(function() {
   
   const outEl = document.getElementById('pbOutputCode');
   if (outEl) outEl.textContent = code;
+  if (typeof syncStackKpi === 'function') syncStackKpi();
 }
 
 function copyPrebidCode() {
@@ -6340,6 +5940,21 @@ function inspectAdRequest() {
   }
 
   lastRequestInspectionSummary = `Type: ${reqType}, Score: ${score}/100, Signals: ${rows.length}, Sizes: ${sizesList.join(', ') || 'none'}, Privacy: ${privacyOk ? 'OK' : 'Incomplete'}, Identity: ${hasIdentity ? 'Yes' : 'Missing'}. Flags: ${checks.filter(c => c.level !== 'pass').map(c => c.text.replace(/<[^>]+>/g, '')).join(' | ') || 'None'}`;
+
+  const isSampleReq = Object.values(REQ_SAMPLE_INPUTS || {}).some(s => s.trim() === raw);
+  const shortType = reqType.split(' ')[0];
+  const privLabel = !hasPrivacySignal ? 'Missing' : privacyOk ? 'Compliant' : 'Incomplete';
+  lastReqStats = { score, reqType, privLabel, signals: rows.length };
+  setDashKpi('kpiReq', {
+    value: `${score}/100`,
+    badge: isSampleReq ? `Sample · ${shortType}` : shortType,
+    badgeCls: score >= 85 ? 'up' : score >= 65 ? 'info' : 'down',
+    barPct: score,
+    barColor: scoreColor,
+    sub: `${rows.length} signals · Privacy: ${privLabel}${tmaxVal !== null ? ' · tmax ' + tmaxVal + 'ms' : ''}${isSampleReq ? ' (click to test yours)' : ''}`,
+    warning: score < 85
+  });
+  if (typeof renderImpactRisk === 'function' && Array.isArray(allNews)) renderImpactRisk(allNews);
 }
 
 function askRiaAboutRequest() {
