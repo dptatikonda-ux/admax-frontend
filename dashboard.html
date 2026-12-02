@@ -3793,7 +3793,7 @@ body.dark .modal-btn.link:hover {
     <div class="ria-messages" id="riaMessages"></div>
 
     <div class="ria-wake" id="riaWake">
-      ⏳ Ria is waking up — first response takes ~50 seconds. Please wait...
+      ⏳ Ria is analyzing your request (first response takes ~15-30s if server is waking up)...
     </div>
 
     <div class="img-preview" id="imgPreview">
@@ -3944,13 +3944,11 @@ let bookmarks = JSON.parse(localStorage.getItem('admax_bookmarks') || '[]');
 let riaHistory = [];
 const urlParams = new URLSearchParams(window.location.search);
 const isNewSession = urlParams.get('new') === 'true';
-let riaSession = localStorage.getItem('ria_active_session');
-if (isNewSession || !riaSession) {
-  riaSession = 'ria-' + Date.now();
-  localStorage.setItem('ria_active_session', riaSession);
-  if (isNewSession) {
-    history.replaceState({}, '', 'dashboard.html');
-  }
+const resumeSessionId = urlParams.get('session');
+let riaSession = resumeSessionId || ('ria-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
+localStorage.setItem('ria_active_session', riaSession);
+if (isNewSession || resumeSessionId) {
+  history.replaceState({}, '', 'dashboard.html');
 }
 let riaLoading = false;
 let riaGreeted = false;
@@ -4270,15 +4268,15 @@ async function riaSend() {
   riaAddTyping();
 
   const wakeTimer = setTimeout(() => {
-    document.getElementById('riaWake').classList.add('show');
-  }, 5000);
+    document.getElementById('riaWake')?.classList.add('show');
+  }, 7000);
 
   try {
     const res = await fetch(`${API}/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ message, session_id: riaSession, history: riaHistory, image: imageToSend || undefined }),
-      signal: AbortSignal.timeout(6000)
+      signal: AbortSignal.timeout(45000)
     });
 
     clearTimeout(wakeTimer);
@@ -4312,16 +4310,15 @@ async function riaSend() {
   input.focus();
 }
 
-// Restore session or greet on load
+// Restore session ONLY when explicitly resumed from History (?session=...), otherwise start fresh
 async function restoreRiaSession() {
-  const activeSession = localStorage.getItem('ria_active_session');
-  if (!activeSession) {
+  if (!resumeSessionId) {
     showGreeting();
     return;
   }
   
   try {
-    const res = await fetch(`${API}/history/session?session_id=${encodeURIComponent(activeSession)}`, { signal: AbortSignal.timeout(3000) });
+    const res = await fetch(`${API}/history/session?session_id=${encodeURIComponent(resumeSessionId)}`, { signal: AbortSignal.timeout(15000) });
     if (!res.ok) {
       showGreeting();
       return;
@@ -4331,6 +4328,8 @@ async function restoreRiaSession() {
     if (msgs.length > 0) {
       riaGreeted = true;
       document.getElementById('riaMessages').innerHTML = '';
+      const q = document.getElementById('riaQuick');
+      if (q) q.style.display = 'none';
       msgs.forEach(m => {
         riaAddMsg(m.role, m.content);
         riaHistory.push({ role: m.role, content: m.content });
@@ -4400,17 +4399,24 @@ function updateThemeButton(isDark) {
 
 // ===== API DETECTION =====
 async function detectAPI() {
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 1000);
-    const res = await fetch('http://localhost:8000/', { signal: controller.signal });
-    if (res.ok) {
-      API = 'http://localhost:8000/api';
-      console.log('Using local backend:', API);
-    }
-  } catch (e) {
-    console.log('Using hosted backend:', API);
+  const host = (window.location && window.location.hostname) || '';
+  const proto = (window.location && window.location.protocol) || '';
+  const isLocal = host === 'localhost' || host === '127.0.0.1' || proto === 'file:';
+  if (isLocal) {
+    try {
+      const controller = new AbortController();
+      setTimeout(() => controller.abort(), 1000);
+      const res = await fetch('http://localhost:8000/', { signal: controller.signal });
+      if (res.ok) {
+        API = 'http://localhost:8000/api';
+        console.log('Using local backend:', API);
+        return;
+      }
+    } catch (e) {}
   }
+  console.log('Using hosted backend:', API);
+  // Pre-warm hosted backend silently on page open so Ria replies fast
+  fetch(API.replace(/\/api$/, '/')).catch(() => {});
 }
 
 async function init() {

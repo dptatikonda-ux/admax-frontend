@@ -544,7 +544,10 @@ body {
   <div class="chat-view">
     <div class="chat-view-header">
       <h3 id="chatTitle">Select a conversation to view</h3>
-      <a href="dashboard.html?new=true" class="new-chat-btn">+ New Chat with Ria</a>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a href="#" id="resumeChatBtn" class="new-chat-btn" style="display:none;background:rgba(99,102,241,0.1);color:#4F46E5;border:1px solid rgba(99,102,241,0.25);box-shadow:none">Resume Chat ↗</a>
+        <a href="dashboard.html?new=true" class="new-chat-btn">+ New Chat with Ria</a>
+      </div>
     </div>
     <div class="messages" id="messages">
       <div class="empty-state">
@@ -587,17 +590,22 @@ function updateThemeButton(isDark) {
 let API = 'https://admax-adtech-agent.onrender.com/api';
 
 async function detectAPI() {
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 1000);
-    const res = await fetch('http://localhost:8000/', { signal: controller.signal });
-    if (res.ok) {
-      API = 'http://localhost:8000/api';
-      console.log('Using local backend:', API);
-    }
-  } catch (e) {
-    console.log('Using hosted backend:', API);
+  const host = (window.location && window.location.hostname) || '';
+  const proto = (window.location && window.location.protocol) || '';
+  const isLocal = host === 'localhost' || host === '127.0.0.1' || proto === 'file:';
+  if (isLocal) {
+    try {
+      const controller = new AbortController();
+      setTimeout(() => controller.abort(), 1000);
+      const res = await fetch('http://localhost:8000/', { signal: controller.signal });
+      if (res.ok) {
+        API = 'http://localhost:8000/api';
+        console.log('Using local backend:', API);
+        return;
+      }
+    } catch (e) {}
   }
+  console.log('Using hosted backend:', API);
 }
 
 let allSessions = [];
@@ -649,17 +657,20 @@ function renderSessions(sessions) {
 
 async function loadSession(rawId, el) {
   document.querySelectorAll('.session-item').forEach(i => i.classList.remove('active'));
-  el.classList.add('active');
+  if (el) el.classList.add('active');
   document.getElementById('messages').innerHTML = '<div class="loading">Loading conversation...</div>';
 
-  try {
-    // Double encode to handle special characters
-    const encoded = encodeURIComponent(rawId);
-    const url = `${API}/history/session?session_id=${encoded}`;
-    console.log('Fetching:', url);
+  const sessionId = decodeURIComponent(rawId);
+  const resumeBtn = document.getElementById('resumeChatBtn');
+  if (resumeBtn) {
+    resumeBtn.href = `dashboard.html?session=${encodeURIComponent(sessionId)}`;
+    resumeBtn.style.display = 'inline-block';
+  }
 
-    const res = await fetch(url);
-    console.log('Response status:', res.status);
+  try {
+    const encoded = encodeURIComponent(sessionId);
+    const url = `${API}/history/session?session_id=${encoded}`;
+    const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
 
     if (!res.ok) {
       const errorText = await res.text();
