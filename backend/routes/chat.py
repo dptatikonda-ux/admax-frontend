@@ -242,7 +242,7 @@ def call_ai(
                     if quota_hit:
                         retry_delay = parsed_delay or 49
                     record_ai_failure("gemini", err_code, err_str, {"model": g_model_name, "attempt": attempt + 1, "retry_delay": parsed_delay})
-                    if quota_hit and attempt + 1 < max_gemini_retries and g_model_name == gemini_models[-1]:
+                    if quota_hit and attempt + 1 < max_gemini_retries and g_model_name == gemini_models[-1] and (image_b64 or not groq_key):
                         backoff = min(parsed_delay or (2 ** (attempt + 1) * 5), 49)
                         print(f"[{datetime.now(timezone.utc).isoformat()}] Gemini busy ({err_code}); retrying in {backoff}s")
                         sleep_fn(backoff)
