@@ -48,23 +48,23 @@
       <div class="tools-layout">
         <nav class="tools-sidebar" aria-label="Tools Lab Menu">
           <button type="button" class="tool-menu-item active" data-tool="adstxt" onclick="selectTool('adstxt')">
-            <div class="tool-menu-top"><span>Ads.txt Website Checker</span><span class="audit-status valid">Working</span></div>
+            <div class="tool-menu-top"><span>Ads.txt Website Checker</span></div>
             <span class="tool-menu-sub">Check if lines exist on a live website</span>
           </button>
           <button type="button" class="tool-menu-item" data-tool="yield" onclick="selectTool('yield')">
-            <div class="tool-menu-top"><span>Yield Analyzer</span><span class="audit-status valid">Working</span></div>
+            <div class="tool-menu-top"><span>Yield Analyzer</span></div>
             <span class="tool-menu-sub">Break-even fill &amp; floor ROI</span>
           </button>
           <button type="button" class="tool-menu-item" data-tool="request" onclick="selectTool('request')">
-            <div class="tool-menu-top"><span>Request Analysis</span><span class="audit-status valid">Working</span></div>
+            <div class="tool-menu-top"><span>Request Analysis</span></div>
             <span class="tool-menu-sub">Inspect GAM, VAST &amp; OpenRTB</span>
           </button>
           <button type="button" class="tool-menu-item" data-tool="vast" onclick="selectTool('vast')">
-            <div class="tool-menu-top"><span>VAST Error Lookup</span><span class="audit-status valid">Working</span></div>
+            <div class="tool-menu-top"><span>VAST Error Lookup</span></div>
             <span class="tool-menu-sub">IAB video error codes 100–901</span>
           </button>
           <button type="button" class="tool-menu-item" data-tool="saved" onclick="selectTool('saved')">
-            <div class="tool-menu-top"><span>Saved Articles</span><span class="audit-status valid">Working</span></div>
+            <div class="tool-menu-top"><span>Saved Articles</span></div>
             <span class="tool-menu-sub">Bookmarked news from Tab 1</span>
           </button>
         </nav>
@@ -74,7 +74,6 @@
           <section class="tool-pane active" id="tool-adstxt" aria-label="Live Ads.txt Website Line Checker">
             <div class="tool-hdr-row">
               <h2 class="tool-title">Ads.txt Website Line Checker</h2>
-              <span class="status-badge status-success">Working</span>
             </div>
             <p class="sec-sub" style="margin-bottom:var(--space-3)">Enter a website domain (or <code>/ads.txt</code> URL) and the authorized seller lines you want to verify. We fetch the site's live <code>ads.txt</code> and check whether each line is present.</p>
 
@@ -131,7 +130,6 @@
           <section class="tool-pane" id="tool-yield" aria-label="Yield Analyzer">
             <div class="tool-hdr-row">
               <h2 class="tool-title">Yield Analyzer</h2>
-              <span class="status-badge status-success">Working</span>
             </div>
             <p class="sec-sub" style="margin-bottom:var(--space-2)">Test price floor changes before deploying in GAM or Prebid: calculates exact monthly/annual revenue lift and the <strong>break-even fill guardrail</strong> where raising floors starts losing money.</p>
             <div class="tool-btn-row" style="margin-bottom:var(--space-3)">
@@ -194,7 +192,6 @@
           <section class="tool-pane" id="tool-request" aria-label="Request Analysis">
             <div class="tool-hdr-row">
               <h2 class="tool-title">Request Analysis</h2>
-              <span class="status-badge status-success">Working</span>
             </div>
             <p class="sec-sub" style="margin-bottom:var(--space-3)">Paste a GAM ad request URL, VAST tag URL, or OpenRTB JSON payload to inspect privacy consent, ad slot, sizes, floor price, and identity signals.</p>
 
@@ -237,7 +234,6 @@
           <section class="tool-pane" id="tool-vast" aria-label="VAST Error Lookup">
             <div class="tool-hdr-row">
               <h2 class="tool-title">VAST Error Lookup</h2>
-              <span class="status-badge status-success">Working</span>
             </div>
             <p class="sec-sub" style="margin-bottom:var(--space-3)">Quick IAB VAST 100–901 video error code diagnosis and troubleshooting checklist.</p>
 
@@ -300,7 +296,6 @@
           <section class="tool-pane" id="tool-saved" aria-label="Saved news bookmarks">
             <div class="tool-hdr-row">
               <h2 class="tool-title">Saved Articles (<span id="savedToolCount">0</span>)</h2>
-              <span class="status-badge status-success">Working</span>
             </div>
             <p class="trend-card-meta">Bookmarked AdTech article IDs saved locally in browser <code>localStorage</code> from Latest AdTech News.</p>
             <div id="labSavedList" class="news-list"></div>
