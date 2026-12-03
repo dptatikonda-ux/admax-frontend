@@ -28,14 +28,16 @@ app.include_router(knowledge_router, prefix="/api")
 app.include_router(history_router, prefix="/api")
 
 def scheduled_news():
-    """Run news fetch daily at 8am"""
+    """Run daily 8am news feed fetch + benchmark Q4 check."""
     while True:
         try:
             now = time.localtime()
             # Run once per day at 8am
             if now.tm_hour == 8 and now.tm_min == 0:
                 from services.news_service import fetch_and_store_news
+                from services.benchmark_updater import run_daily_benchmark_check
                 fetch_and_store_news()
+                run_daily_benchmark_check()
                 time.sleep(61)  # avoid double-run
             time.sleep(30)
         except Exception as e:

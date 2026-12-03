@@ -11,10 +11,43 @@ from typing import Callable, List, Optional, Tuple
 router = APIRouter()
 
 GROQ_FALLBACK_MODELS = [
+    "llama-3.3-70b-versatile",
     "openai/gpt-oss-120b",
     "qwen/qwen3.8-27b",
     "openai/gpt-oss-20b",
 ]
+AI_FAILURE_LOG: List[dict] = []
+
+
+def record_ai_failure(provider: str, error_code: str, detail: str, extra: Optional[dict] = None) -> dict:
+    entry = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "provider": provider,
+        "error_code": str(error_code),
+        "detail": str(detail)[:800],
+    }
+    if extra:
+        entry.update(extra)
+    AI_FAILURE_LOG.append(entry)
+    if len(AI_FAILURE_LOG) > 50:
+        del AI_FAILURE_LOG[:-50]
+    print(f"[{entry['timestamp']}] AI_FAILURE provider={provider} code={error_code} detail={entry['detail']}")
+    return entry
+
+
+def resolve_active_groq_models(client) -> List[str]:
+    """Return Groq models in priority order that actually exist on the configured account."""
+    try:
+        listed = [m.id for m in client.models.list().data if getattr(m, "id", None)]
+        matched = [m for m in GROQ_FALLBACK_MODELS if m in listed]
+        if matched:
+            return matched
+        chat_candidates = [m for m in listed if not any(bad in m for bad in ("whisper", "guard", "orpheus"))]
+        if chat_candidates:
+            return chat_candidates[:3]
+    except Exception as e:
+        record_ai_failure("groq", "models_list_error", repr(e))
+    return ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]
 
 
 def load_verified_data_digest() -> str:
@@ -151,6 +184,10 @@ def needs_search(message: str) -> bool:
     return any(k in (message or "").lower() for k in keywords)
 
 
+GEMINI_TEXT_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
+GEMINI_VISION_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+
+
 def call_ai(
     system_prompt: str,
     messages: list,
@@ -158,49 +195,69 @@ def call_ai(
     sleep_fn: Callable[[float], None] = time.sleep,
 ) -> Tuple[str, str, str, Optional[int]]:
     """
-    Returns (reply_text, model_used, status, retry_after_seconds).
-    Never returns raw API error JSON in reply_text.
+    Fallback order: Gemini (with model & exponential backoff retry on 429) -> Groq (text-only) -> clear "AI unavailable" message.
+    Never returns empty text, fake image analysis, or raw API stack traces.
     """
     gemini_key = os.getenv("GEMINI_API_KEY")
     groq_key = os.getenv("GROQ_API_KEY")
     retry_delay: Optional[int] = None
+    max_gemini_retries = 2
+    gemini_models = GEMINI_VISION_MODELS if image_b64 else GEMINI_TEXT_MODELS
 
-    # 1. Try Gemini primary
+    # 1. Try Gemini primary with model fallback + exponential backoff reading retry delay from error response
     if gemini_key:
-        try:
-            import google.generativeai as genai
-            genai.configure(api_key=gemini_key)
-            model = genai.GenerativeModel(
-                model_name="gemini-2.5-flash",
-                system_instruction=system_prompt,
-            )
-            history = []
-            for msg in messages[:-1]:
-                role = "user" if msg.get("role") == "user" else "model"
-                history.append({"role": role, "parts": [str(msg.get("content") or "")]})
-            chat_sess = model.start_chat(history=history)
-            last_content = str(messages[-1].get("content") or "") if messages else ""
-            if image_b64:
-                import base64
-                import io
-                from PIL import Image
-                _, base64_data = image_b64.split(",", 1) if "," in image_b64 else ("", image_b64)
-                img = Image.open(io.BytesIO(base64.b64decode(base64_data)))
-                response = chat_sess.send_message([img, last_content])
-            else:
-                response = chat_sess.send_message(last_content)
-            text = (getattr(response, "text", None) or "").strip()
-            if text:
-                return text, "Gemini (gemini-2.5-flash)", "online", None
-            raise ValueError("Empty text response from Gemini")
-        except Exception as e:
-            err_str = repr(e)
-            print(f"[{datetime.now(timezone.utc).isoformat()}] /api/chat Gemini failure: {err_str}")
-            if is_quota_error(err_str):
-                retry_delay = parse_retry_delay_seconds(err_str) or 49
-                wait_secs = min(retry_delay, 70)
-                print(f"[{datetime.now(timezone.utc).isoformat()}] Gemini quota hit; waiting {wait_secs}s before Groq fallback")
-                sleep_fn(wait_secs)
+        import google.generativeai as genai
+        genai.configure(api_key=gemini_key)
+        for g_model_name in gemini_models:
+            for attempt in range(max_gemini_retries):
+                try:
+                    model = genai.GenerativeModel(
+                        model_name=g_model_name,
+                        system_instruction=system_prompt,
+                    )
+                    history = []
+                    for msg in messages[:-1]:
+                        role = "user" if msg.get("role") == "user" else "model"
+                        history.append({"role": role, "parts": [str(msg.get("content") or "")]})
+                    chat_sess = model.start_chat(history=history)
+                    last_content = str(messages[-1].get("content") or "") if messages else ""
+                    if image_b64:
+                        import base64
+                        import io
+                        from PIL import Image
+                        _, base64_data = image_b64.split(",", 1) if "," in image_b64 else ("", image_b64)
+                        img = Image.open(io.BytesIO(base64.b64decode(base64_data)))
+                        response = chat_sess.send_message([img, last_content])
+                    else:
+                        response = chat_sess.send_message(last_content)
+                    text = (getattr(response, "text", None) or "").strip()
+                    if text:
+                        return text, f"Gemini ({g_model_name})", "online", None
+                    raise ValueError("Empty text response from Gemini")
+                except Exception as e:
+                    err_str = repr(e)
+                    quota_hit = is_quota_error(err_str)
+                    err_code = "429_quota" if quota_hit else type(e).__name__
+                    parsed_delay = parse_retry_delay_seconds(err_str)
+                    if quota_hit:
+                        retry_delay = parsed_delay or 49
+                    record_ai_failure("gemini", err_code, err_str, {"model": g_model_name, "attempt": attempt + 1, "retry_delay": parsed_delay})
+                    if quota_hit and attempt + 1 < max_gemini_retries and g_model_name == gemini_models[-1]:
+                        backoff = min(parsed_delay or (2 ** (attempt + 1) * 5), 49)
+                        print(f"[{datetime.now(timezone.utc).isoformat()}] Gemini busy ({err_code}); retrying in {backoff}s")
+                        sleep_fn(backoff)
+                        continue
+                    break
+
+    # If user specifically sent an image/screenshot and all vision-capable Gemini models failed, do NOT let text-only Groq guess
+    if image_b64:
+        wait_hint = retry_delay or 49
+        return (
+            f"AI vision is temporarily unavailable to read your screenshot (Gemini quota/capacity limit). Retry after about {wait_hint} seconds, or paste tabular CSV/sheet values as text.",
+            "Unavailable (Vision)",
+            "unavailable",
+            wait_hint,
+        )
 
     # 2. Fallback to Groq using verified active models on this account
     if groq_key:
@@ -217,7 +274,14 @@ def call_ai(
                     ),
                 }
             full_messages = sanitize_groq_messages(system_prompt, mod_messages)
-            for model_id in GROQ_FALLBACK_MODELS:
+            candidate_models = resolve_active_groq_models(client)
+            for model_id in candidate_models:
+                req_summary = {
+                    "model": model_id,
+                    "message_count": len(full_messages),
+                    "roles": [m["role"] for m in full_messages],
+                    "max_completion_tokens": 1600,
+                }
                 try:
                     response = client.chat.completions.create(
                         model=model_id,
@@ -229,16 +293,24 @@ def call_ai(
                     if text:
                         status_lbl = "limited" if retry_delay else "online"
                         return text, f"Groq ({model_id})", status_lbl, retry_delay
+                    record_ai_failure("groq", "empty_response", f"Empty completion from {model_id}", {"request": req_summary})
                 except Exception as inner_e:
-                    print(f"[{datetime.now(timezone.utc).isoformat()}] /api/chat Groq model {model_id} error: {repr(inner_e)}")
+                    resp_body = getattr(getattr(inner_e, "response", None), "text", None) or repr(inner_e)
+                    status_code = getattr(getattr(inner_e, "response", None), "status_code", type(inner_e).__name__)
+                    record_ai_failure(
+                        "groq",
+                        str(status_code),
+                        repr(inner_e),
+                        {"request": req_summary, "response_body": str(resp_body)[:1000]},
+                    )
                     continue
         except Exception as e:
-            print(f"[{datetime.now(timezone.utc).isoformat()}] /api/chat Groq client error: {repr(e)}")
+            record_ai_failure("groq", type(e).__name__, repr(e))
 
-    # 3. Clean user-facing unavailable message (NEVER raw JSON/exceptions)
+    # 3. Clear unavailable fallback (never empty)
     wait_hint = retry_delay or 49
     return (
-        f"Ria is temporarily unavailable due to upstream AI capacity limits. Please try again in about {wait_hint} seconds.",
+        f"AI unavailable: Both Gemini and Groq failed to respond cleanly. Retry after about {wait_hint} seconds.",
         "Unavailable",
         "unavailable",
         wait_hint,
@@ -253,15 +325,56 @@ class ChatRequest(BaseModel):
 
 
 @router.get("/chat/health")
-async def chat_health():
-    gemini_ok = bool(os.getenv("GEMINI_API_KEY"))
-    groq_ok = bool(os.getenv("GROQ_API_KEY"))
+async def chat_health(live: bool = True):
+    """Run tiny live test prompts against Gemini and Groq and report pass/fail per provider."""
+    checked_at = datetime.now(timezone.utc).isoformat()
+    gemini_res = {"configured": bool(os.getenv("GEMINI_API_KEY")), "status": "fail", "model": "gemini-2.5-flash", "error": None}
+    groq_res = {"configured": bool(os.getenv("GROQ_API_KEY")), "status": "fail", "model": None, "error": None}
+
+    if live and gemini_res["configured"]:
+        try:
+            import google.generativeai as genai
+            genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+            out = genai.GenerativeModel("gemini-2.5-flash").generate_content("Reply OK").text
+            if (out or "").strip():
+                gemini_res["status"] = "pass"
+            else:
+                gemini_res["error"] = "Empty response from Gemini"
+        except Exception as e:
+            gemini_res["error"] = repr(e)[:400]
+            record_ai_failure("gemini", "health_check", repr(e))
+    elif not gemini_res["configured"]:
+        gemini_res["error"] = "GEMINI_API_KEY not configured"
+
+    if live and groq_res["configured"]:
+        try:
+            from groq import Groq
+            client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+            models = resolve_active_groq_models(client)
+            groq_res["model"] = models[0]
+            r = client.chat.completions.create(
+                model=models[0],
+                messages=[{"role": "user", "content": "Reply with OK"}],
+                max_completion_tokens=64,
+                temperature=0.0,
+            )
+            if (r.choices[0].message.content or "").strip():
+                groq_res["status"] = "pass"
+            else:
+                groq_res["error"] = f"Empty response from {models[0]}"
+        except Exception as e:
+            groq_res["error"] = repr(e)[:400]
+            record_ai_failure("groq", "health_check", repr(e))
+    elif not groq_res["configured"]:
+        groq_res["error"] = "GROQ_API_KEY not configured"
+
+    overall = "online" if (gemini_res["status"] == "pass" or groq_res["status"] == "pass") else "unavailable"
     return {
-        "status": "online" if (gemini_ok or groq_ok) else "unavailable",
-        "gemini_configured": gemini_ok,
-        "groq_configured": groq_ok,
-        "groq_fallback_model": GROQ_FALLBACK_MODELS[0],
-        "as_of": datetime.now(timezone.utc).isoformat(),
+        "status": overall,
+        "gemini": gemini_res,
+        "groq": groq_res,
+        "recent_failures": AI_FAILURE_LOG[-10:],
+        "as_of": checked_at,
     }
 
 
