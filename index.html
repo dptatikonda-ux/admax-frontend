@@ -330,8 +330,20 @@
       <button type="button" class="qbtn" onclick="riaQuick(this)">How should publishers protect Safari and Firefox yield?</button>
     </div>
 
+    <div class="ria-attach-preview" id="riaAttachPreview" aria-live="polite">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0">
+        <img id="riaAttachThumb" class="ria-attach-thumb" alt="Attached screenshot preview" style="display:none">
+        <span id="riaAttachName" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600"></span>
+      </div>
+      <button type="button" class="btn-quiet" onclick="riaClearAttachment()" aria-label="Remove attachment">Remove</button>
+    </div>
+
     <div class="ria-input-area">
-      <textarea id="riaInput" aria-label="Ask Ria about industry trends or yield tools" placeholder="Ask Ria about news, Q1-Q4 trends, conflicts, or yield..." rows="2" onkeydown="riaKey(event)" oninput="riaResize(this)"></textarea>
+      <input type="file" id="riaFileInput" accept="image/png,image/jpeg,image/webp,.csv,.tsv,.txt" hidden onchange="riaHandleFileSelect(this.files && this.files[0])">
+      <button type="button" class="ria-attach-btn" id="riaAttachBtn" onclick="document.getElementById('riaFileInput').click()" title="Attach Google Sheet screenshot or CSV" aria-label="Attach Google Sheet screenshot or CSV">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      </button>
+      <textarea id="riaInput" aria-label="Ask Ria or paste a Google Sheet screenshot" placeholder="Ask Ria anything, or attach / Ctrl+V a Google Sheet screenshot..." rows="2" onkeydown="riaKey(event)" oninput="riaResize(this)"></textarea>
       <button type="button" class="ria-send" id="riaSend" onclick="riaSend()" aria-label="Send message to Ria">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
       </button>
@@ -383,6 +395,9 @@ let riaSession = new URLSearchParams(window.location.search).get('session') || (
 let riaHistory = [];
 let riaLoading = false;
 let lastRiaPayload = null;
+let riaAttachedImage = null;
+let riaAttachedSheetText = '';
+let riaAttachedName = '';
 let backendWarm = false;
 
 const NEWS_STOPWORDS = new Set(['the','and','for','with','from','that','this','into','over','after','amid','more','than','will','have','has','about','how','why','what','are','you','your','new','adtech','ads']);
@@ -1952,7 +1967,11 @@ function riaAddMsg(role, content, meta) {
   av.textContent = role === 'user' ? 'You' : 'R';
   const bubble = document.createElement('div');
   bubble.className = 'ria-bubble';
-  let inner = riaFormat(content);
+  let inner = '';
+  if (meta && meta.imageUrl) {
+    inner += `<img class="ria-msg-img" src="${escapeHtmlSafe(meta.imageUrl)}" alt="Attached Google Sheet screenshot">`;
+  }
+  inner += riaFormat(content);
   if (role === 'assistant' && meta && meta.modelUsed) {
     inner += `<div class="ria-model-tag">Model: <strong>${escapeHtmlSafe(meta.modelUsed)}</strong></div>`;
   }
@@ -1961,6 +1980,78 @@ function riaAddMsg(role, content, meta) {
   div.appendChild(bubble);
   area.appendChild(div);
   area.scrollTop = area.scrollHeight;
+}
+
+function riaClearAttachment() {
+  riaAttachedImage = null;
+  riaAttachedSheetText = '';
+  riaAttachedName = '';
+  const inp = document.getElementById('riaFileInput');
+  if (inp) inp.value = '';
+  const prev = document.getElementById('riaAttachPreview');
+  if (prev) prev.classList.remove('show');
+  const thumb = document.getElementById('riaAttachThumb');
+  if (thumb) { thumb.style.display = 'none'; thumb.src = ''; }
+}
+
+function riaSetAttachmentUI(name, thumbUrl) {
+  riaAttachedName = name || 'Google Sheet attachment';
+  const prev = document.getElementById('riaAttachPreview');
+  const lbl = document.getElementById('riaAttachName');
+  const thumb = document.getElementById('riaAttachThumb');
+  if (lbl) lbl.textContent = riaAttachedName;
+  if (thumb) {
+    if (thumbUrl) { thumb.src = thumbUrl; thumb.style.display = 'block'; }
+    else { thumb.style.display = 'none'; thumb.src = ''; }
+  }
+  if (prev) prev.classList.add('show');
+}
+
+function riaHandleFileSelect(file) {
+  if (!file) return;
+  const fname = file.name || 'screenshot.png';
+  if ((file.type || '').startsWith('image/') || /\.(png|jpe?g|webp|gif)$/i.test(fname)) {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const rawDataUrl = ev.target?.result;
+      if (!rawDataUrl) return;
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 1600;
+        let w = img.width || 1200, h = img.height || 800;
+        if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx2d = canvas.getContext && canvas.getContext('2d');
+        if (ctx2d) {
+          ctx2d.drawImage(img, 0, 0, w, h);
+          riaAttachedImage = canvas.toDataURL('image/jpeg', 0.86);
+        } else {
+          riaAttachedImage = rawDataUrl;
+        }
+        riaAttachedSheetText = '';
+        riaSetAttachmentUI(fname, riaAttachedImage);
+      };
+      img.onerror = () => {
+        riaAttachedImage = rawDataUrl;
+        riaAttachedSheetText = '';
+        riaSetAttachmentUI(fname, rawDataUrl);
+      };
+      img.src = rawDataUrl;
+    };
+    reader.readAsDataURL(file);
+    return;
+  }
+  const txtReader = new FileReader();
+  txtReader.onload = (ev) => {
+    const text = String(ev.target?.result || '').trim();
+    if (!text) return;
+    riaAttachedImage = null;
+    riaAttachedSheetText = text.slice(0, 12000);
+    riaSetAttachmentUI(fname, '');
+  };
+  txtReader.readAsText(file);
 }
 
 function riaAddError(msg) {
@@ -1976,7 +2067,11 @@ function riaAddError(msg) {
 function riaRetryLast() {
   if (!lastRiaPayload) return;
   const inp = document.getElementById('riaInput');
-  if (inp) inp.value = lastRiaPayload.message;
+  if (inp) inp.value = lastRiaPayload.rawMessage || lastRiaPayload.message || '';
+  if (lastRiaPayload.image) {
+    riaAttachedImage = lastRiaPayload.image;
+    riaSetAttachmentUI(lastRiaPayload.attachName || 'screenshot.png', lastRiaPayload.image);
+  }
   riaSend();
 }
 
@@ -2011,15 +2106,28 @@ function formatConciseBackendError(rawText) {
 
 async function riaSend() {
   const inp = document.getElementById('riaInput');
-  const message = (inp?.value || '').trim();
-  if (!message || riaLoading) return;
+  const rawText = (inp?.value || '').trim();
+  const hasImg = Boolean(riaAttachedImage);
+  const hasSheetTxt = Boolean(riaAttachedSheetText);
+  if ((!rawText && !hasImg && !hasSheetTxt) || riaLoading) return;
+
   riaLoading = true;
-  lastRiaPayload = { message };
+  const imageToSend = riaAttachedImage;
+  const attachName = riaAttachedName;
+  let message = rawText || (hasImg
+    ? 'Please review and analyze this Google Sheet screenshot: summarize all visible columns, metrics, period changes, anomalies, and actionable recommendations.'
+    : `Please analyze this spreadsheet (${attachName}):`);
+  const displayMessage = rawText || (hasImg ? `[Attached Google Sheet screenshot: ${attachName}]` : `[Attached sheet: ${attachName}]`);
+  if (hasSheetTxt) {
+    message += `\n\n[User uploaded a spreadsheet: ${attachName}]\n${riaAttachedSheetText}`;
+  }
+
+  lastRiaPayload = { message, rawMessage: rawText, image: imageToSend, attachName };
   document.getElementById('riaSend').disabled = true;
   document.getElementById('riaQuick').style.display = 'none';
-  inp.value = '';
-  riaResize(inp);
-  riaAddMsg('user', message);
+  if (inp) { inp.value = ''; riaResize(inp); }
+  riaAddMsg('user', displayMessage, imageToSend ? { imageUrl: imageToSend } : null);
+  riaClearAttachment();
 
   const wakeEl = document.getElementById('riaWake');
   let wakeTimer = null;
@@ -2033,7 +2141,12 @@ async function riaSend() {
     const res = await fetch(`${API}/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, session_id: riaSession, history: riaHistory }),
+      body: JSON.stringify({
+        message,
+        session_id: riaSession,
+        history: riaHistory,
+        image: imageToSend || null
+      }),
       signal: controller.signal
     });
     clearTimeout(timer);
@@ -2049,7 +2162,7 @@ async function riaSend() {
     } else {
       setRiaStatus(data.status === 'limited' ? 'limited' : 'online', data.status === 'limited' ? 'Limited (quota)' : 'Online');
       riaAddMsg('assistant', data.reply, { modelUsed: data.model_used || 'Backend AI' });
-      riaHistory.push({ role: 'user', content: message }, { role: 'assistant', content: data.reply });
+      riaHistory.push({ role: 'user', content: displayMessage }, { role: 'assistant', content: data.reply });
       if (riaHistory.length > 20) riaHistory = riaHistory.slice(-20);
     }
   } catch (e) {
@@ -2066,10 +2179,40 @@ async function riaSend() {
 function startNewChat() {
   riaSession = 'ria-' + Date.now();
   riaHistory = [];
+  riaClearAttachment();
   document.getElementById('riaMessages').innerHTML = '';
   document.getElementById('riaQuick').style.display = 'flex';
-  riaAddMsg('assistant', 'Hello, I am Ria. Ask me about latest updates, Q1-Q4 2026 CPM benchmarks, June 2026 YoY conflicts, or revenue workflows.');
+  riaAddMsg('assistant', 'Hello, I am Ria. Ask any AdTech or benchmark question, or attach / Ctrl+V a Google Sheet screenshot for review and analysis.');
 }
+
+// Enable clipboard paste (Ctrl+V) and drag-and-drop for Google Sheet screenshots on Ria
+(function initRiaAttachmentHandlers() {
+  const inp = document.getElementById('riaInput');
+  const panel = document.getElementById('riaPanel');
+  if (inp && typeof inp.addEventListener === 'function') {
+    inp.addEventListener('paste', (ev) => {
+      const items = ev.clipboardData && ev.clipboardData.items ? Array.from(ev.clipboardData.items) : [];
+      const imgItem = items.find(it => it.type && it.type.startsWith('image/'));
+      if (imgItem) {
+        const file = imgItem.getAsFile();
+        if (file) {
+          ev.preventDefault();
+          riaHandleFileSelect(file);
+        }
+      }
+    });
+  }
+  if (panel && typeof panel.addEventListener === 'function') {
+    panel.addEventListener('dragover', (ev) => { ev.preventDefault(); panel.classList.add('drag-over'); });
+    panel.addEventListener('dragleave', () => panel.classList.remove('drag-over'));
+    panel.addEventListener('drop', (ev) => {
+      ev.preventDefault();
+      panel.classList.remove('drag-over');
+      const file = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+      if (file) riaHandleFileSelect(file);
+    });
+  }
+})();
 
 async function detectAPIAndHealth() {
   if (HOSTNAME === 'localhost' || HOSTNAME === '127.0.0.1' || PROTO === 'file:') {

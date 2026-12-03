@@ -2979,6 +2979,60 @@ body.dark {
   text-decoration: underline;
 }
 
+.ria-attach-preview {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 6px 12px;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-primary);
+}
+.ria-attach-preview.show {
+  display: flex;
+}
+.ria-attach-thumb {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+.ria-attach-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background .15s, color .15s;
+}
+.ria-attach-btn:hover {
+  background: var(--accent-bg);
+  color: var(--accent-text);
+}
+.ria-msg-img {
+  display: block;
+  max-width: 220px;
+  max-height: 180px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  border: 1px solid rgba(255,255,255,0.22);
+  object-fit: cover;
+}
+.ria-panel.drag-over {
+  outline: 2px dashed var(--accent-text);
+  outline-offset: -4px;
+}
+
 @media (max-width: 1180px) {
   .bench-summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
