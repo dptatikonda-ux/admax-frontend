@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<title>AdMax Intelligence — AdOps Tools</title>
+<title>AdMax Intelligence — Tools Lab</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
     </div>
     <div class="brand">
       <h1>AdMax Intelligence</h1>
-      <p>Practical AdOps verification tools</p>
+      <p>Practical verification &amp; yield tools</p>
     </div>
   </div>
 
@@ -38,7 +38,7 @@
   <div class="tab-buttons" role="tablist" aria-label="AdMax Intelligence tabs">
     <a href="index.html?tab=updates" class="tab">Latest AdTech News</a>
     <a href="index.html?tab=trends" class="tab">Industry Benchmarks</a>
-    <button type="button" class="tab active" role="tab" aria-selected="true" aria-current="page">AdOps Tools</button>
+    <button type="button" class="tab active" role="tab" aria-selected="true" aria-current="page">Tools Lab</button>
   </div>
 </nav>
 
@@ -46,7 +46,7 @@
   <div class="news-panel">
     <div class="news-body">
       <div class="tools-layout">
-        <nav class="tools-sidebar" aria-label="AdOps Tools Menu">
+        <nav class="tools-sidebar" aria-label="Tools Lab Menu">
           <button type="button" class="tool-menu-item active" data-tool="adstxt" onclick="selectTool('adstxt')">
             <div class="tool-menu-top"><span>Ads.txt Website Checker</span><span class="audit-status valid">Working</span></div>
             <span class="tool-menu-sub">Check if lines exist on a live website</span>
@@ -239,7 +239,7 @@
               <h2 class="tool-title">VAST Error Lookup</h2>
               <span class="status-badge status-success">Working</span>
             </div>
-            <p class="sec-sub" style="margin-bottom:var(--space-3)">Quick IAB VAST 100–901 video error code diagnosis and AdOps action checklist.</p>
+            <p class="sec-sub" style="margin-bottom:var(--space-3)">Quick IAB VAST 100–901 video error code diagnosis and troubleshooting checklist.</p>
 
             <div class="tool-chip-row" id="vastQuickChips">
               <button type="button" class="tool-chip active" onclick="selectVastCode('303')">303 · No Ad Returned</button>
@@ -292,7 +292,7 @@
               </div>
               <div class="vast-plain-box" id="vastErrPlain">No Ad Returned (empty VAST response).</div>
               <div class="trend-card-meta"><strong>Technical Root Cause:</strong> <span id="vastErrCause"></span></div>
-              <div class="trend-card-meta"><strong>AdOps Action Plan:</strong> <span id="vastErrFix"></span></div>
+              <div class="trend-card-meta"><strong>Recommended Action:</strong> <span id="vastErrFix"></span></div>
             </div>
           </section>
 
