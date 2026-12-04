@@ -3309,6 +3309,7 @@ body.light {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 16px;
+  align-items: stretch;
 }
 
 .exec-card {
@@ -3319,11 +3320,32 @@ body.light {
   box-shadow: var(--shadow-card);
 }
 
+.exec-charts-grid > .exec-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.exec-charts-grid > .exec-card > .exec-card-head {
+  min-height: 82px;
+  align-items: flex-start;
+  align-content: flex-start;
+}
+
 .exec-dark-shell .chart-svg-wrap {
   background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 8px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exec-dark-shell .chart-svg-wrap .chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .exec-card-head {
@@ -3484,6 +3506,7 @@ body.light {
 }
 @media (max-width: 1080px) {
   .exec-charts-grid, .sources-modal-list { grid-template-columns: minmax(0, 1fr); }
+  .exec-charts-grid > .exec-card > .exec-card-head { min-height: 0; }
 }
 @media (max-width: 640px) {
   .exec-dark-shell { padding: 12px; }
