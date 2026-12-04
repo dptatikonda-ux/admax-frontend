@@ -60,8 +60,8 @@
             <span class="tool-menu-sub">Inspect GAM, VAST &amp; OpenRTB</span>
           </button>
           <button type="button" class="tool-menu-item" data-tool="vast" onclick="selectTool('vast')">
-            <div class="tool-menu-top"><span>VAST Error Lookup</span></div>
-            <span class="tool-menu-sub">IAB video error codes 100–901</span>
+            <div class="tool-menu-top"><span>VAST Tag &amp; Error Lab</span></div>
+            <span class="tool-menu-sub">Edit video VAST tags &amp; 100–901 errors</span>
           </button>
           <button type="button" class="tool-menu-item" data-tool="saved" onclick="selectTool('saved')">
             <div class="tool-menu-top"><span>Saved Articles</span></div>
@@ -230,13 +230,85 @@
             </div>
           </section>
 
-          <!-- 3. VAST ERROR LOOKUP -->
-          <section class="tool-pane" id="tool-vast" aria-label="VAST Error Lookup">
+          <!-- 3. VIDEO VAST TAG EDITOR & ERROR LAB -->
+          <section class="tool-pane" id="tool-vast" aria-label="Video VAST Tag Editor and Error Lab">
             <div class="tool-hdr-row">
-              <h2 class="tool-title">VAST Error Lookup</h2>
+              <h2 class="tool-title">Video VAST Tag Editor &amp; Error Lab</h2>
             </div>
-            <p class="sec-sub" style="margin-bottom:var(--space-3)">Quick IAB VAST 100–901 video error code diagnosis and troubleshooting checklist.</p>
+            <p class="sec-sub" style="margin-bottom:var(--space-3)">Paste or edit any GAM/SSP VAST Tag URL or raw VAST 2.0–4.x XML for video &amp; CTV inventory. Tweak player parameters live, validate macros &amp; MediaFiles, auto-fix common drops, or look up IAB error codes 100–901.</p>
 
+            <div class="form-group">
+              <label for="vastTagInput">Editable Video VAST Tag URL or Raw VAST XML</label>
+              <textarea id="vastTagInput" class="form-control" rows="4" placeholder="Paste VAST URL (https://pubads.g.doubleclick.net/gampad/ads?...) or <VAST version=&quot;4.0&quot;> XML..." oninput="inspectVastTag()"></textarea>
+            </div>
+
+            <div class="tool-two-col" style="margin-bottom:var(--space-2)">
+              <div class="form-group" style="margin-bottom:0">
+                <label for="vastEditSz">Video Player Size (<code>sz</code>)</label>
+                <select id="vastEditSz" class="form-control" onchange="applyVastTagEdits()">
+                  <option value="640x480">640x480 (In-Stream SD / Desktop)</option>
+                  <option value="1920x1080">1920x1080 (CTV / OTT Full HD)</option>
+                  <option value="1280x720">1280x720 (HD Video)</option>
+                  <option value="400x300">400x300 (Mobile Web / Outstream)</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <label for="vastEditDur">Max Ad Duration (<code>max_ad_duration</code>)</label>
+                <select id="vastEditDur" class="form-control" onchange="applyVastTagEdits()">
+                  <option value="15000">15s (15000 ms)</option>
+                  <option value="30000" selected>30s (30000 ms)</option>
+                  <option value="60000">60s (60000 ms)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="tool-two-col" style="margin-bottom:var(--space-3)">
+              <div class="form-group" style="margin-bottom:0">
+                <label for="vastEditEnv">Video Environment &amp; Position</label>
+                <select id="vastEditEnv" class="form-control" onchange="applyVastTagEdits()">
+                  <option value="vp_preroll">Web / In-Stream Preroll (env=vp&amp;vpos=preroll)</option>
+                  <option value="vp_ctv">CTV / OTT App (env=vp&amp;vpos=preroll&amp;vpmute=0)</option>
+                  <option value="vp_midroll">Midroll Pod (env=vp&amp;vpos=midroll)</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <label for="vastEditPriv">Consent Strings (GDPR / US Privacy)</label>
+                <select id="vastEditPriv" class="form-control" onchange="applyVastTagEdits()">
+                  <option value="keep">Keep existing consent params</option>
+                  <option value="us">Set US Privacy (us_privacy=1YNN&amp;gdpr=0)</option>
+                  <option value="gdpr">Flag GDPR Applies (gdpr=1&amp;gdpr_consent=REPLACE_TCF)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="tool-btn-row">
+              <button type="button" class="tool-btn" onclick="inspectVastTag()">Validate &amp; Inspect VAST</button>
+              <button type="button" class="tool-btn-sec" onclick="autoFixVastTag()">Auto-Fix Tag URL</button>
+              <button type="button" class="tool-btn-sec" onclick="copyVastTag()" id="vastCopyBtn">Copy Edited Tag</button>
+              <button type="button" class="tool-btn-sec" onclick="loadVastSample('gam')">Sample GAM Video</button>
+              <button type="button" class="tool-btn-sec" onclick="loadVastSample('xml')">Sample VAST 4.0 XML</button>
+            </div>
+
+            <div id="vastInspectResults" class="audit-results" style="display:flex;flex-direction:column;margin-bottom:var(--space-4)">
+              <div class="req-kpi-grid">
+                <div class="req-kpi-card"><div class="req-kpi-lbl">Video Readiness</div><div class="req-kpi-val" id="vastScoreVal">100/100</div><div class="req-kpi-sub" id="vastModeSub">GAM VAST Tag</div></div>
+                <div class="req-kpi-card"><div class="req-kpi-lbl">Inventory / Spec</div><div class="req-kpi-val" id="vastSpecVal">640x480</div><div class="req-kpi-sub" id="vastSpecSub">Linear Preroll · 30s</div></div>
+                <div class="req-kpi-card"><div class="req-kpi-lbl">Media / Macros</div><div class="req-kpi-val" id="vastMacroVal">Ready</div><div class="req-kpi-sub" id="vastMacroSub">Cachebuster &amp; HTTPS</div></div>
+                <div class="req-kpi-card"><div class="req-kpi-lbl">VAST Risk Check</div><div class="req-kpi-val" id="vastRiskVal">Low Risk</div><div class="req-kpi-sub" id="vastRiskSub">0 blocking alerts</div></div>
+              </div>
+              <div class="audit-table-wrap">
+                <table class="audit-table" id="vastDiagTable">
+                  <thead><tr><th>Video Check</th><th>Signal / Value</th><th>Status</th><th>Actionable Fix</th></tr></thead>
+                  <tbody id="vastDiagBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <hr style="border:none;border-top:1px solid var(--border-subtle);margin:var(--space-4) 0">
+
+            <div class="tool-hdr-row" style="margin-bottom:var(--space-2)">
+              <h3 class="sec-lbl">IAB VAST 100–901 Error Code Lookup</h3>
+            </div>
             <div class="tool-chip-row" id="vastQuickChips">
               <button type="button" class="tool-chip active" onclick="selectVastCode('303')">303 · No Ad Returned</button>
               <button type="button" class="tool-chip" onclick="selectVastCode('301')">301 · Redirect Timeout</button>
@@ -708,8 +780,235 @@ const VAST_CODES = {
   '900': { sev: 'Medium', cls: 'warning', impact: 'Undefined Error', plain: 'Unmapped video player runtime error.', cause: 'Player SDK or script interference.', fix: 'Inspect DevTools console logs during ad break.' },
   '901': { sev: 'High', cls: 'error', impact: 'VPAID Crash', plain: 'General VPAID interactive script error.', cause: 'VPAID JS wrapper timed out or crashed.', fix: 'Transition from VPAID to IAB SIMID/OMID.' }
 };
-function selectVastCode(code) { document.getElementById('vastErrorCode').value = code; document.getElementById('vastCodeSearch').value = code; resolveVastError(); }
-function searchVastCode(v) { const c = (v || '').trim(); if (VAST_CODES[c]) { document.getElementById('vastErrorCode').value = c; resolveVastError(); } }
+const VAST_SAMPLES = {
+  gam: 'https://pubads.g.doubleclick.net/gampad/ads?iu=/21849154/ctv_preroll&description_url=https%3A%2F%2Fpublisher.example%2Fwatch&tfcd=0&npa=0&sz=640x480&gdfp_req=1&output=vast&unviewed_position_start=1&env=vp&impl=s&vpos=preroll&max_ad_duration=30000&us_privacy=1YNN&gdpr=0&correlator=[CACHEBUSTER]',
+  xml: `<VAST version="4.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Ad id="video-ctv-101">
+    <InLine>
+      <AdSystem>AdMax Partner</AdSystem>
+      <AdTitle>CTV 30s Pre-Roll Spot</AdTitle>
+      <Impression><![CDATA[https://track.partner.example/imp?cb=[CACHEBUSTER]]]></Impression>
+      <Creatives>
+        <Creative>
+          <Linear>
+            <Duration>00:00:30</Duration>
+            <MediaFiles>
+              <MediaFile delivery="progressive" type="video/mp4" width="1920" height="1080" bitrate="2200"><![CDATA[https://cdn.partner.example/ads/spot_1080p.mp4]]></MediaFile>
+            </MediaFiles>
+          </Linear>
+        </Creative>
+      </Creatives>
+    </InLine>
+  </Ad>` + '\n</VAST>'
+};
+
+function loadVastSample(kind) {
+  const inp = document.getElementById('vastTagInput');
+  if (!inp) return;
+  inp.value = VAST_SAMPLES[kind] || VAST_SAMPLES.gam;
+  inspectVastTag();
+}
+
+function analyzeVastTagContent(rawText) {
+  const raw = String(rawText || '').trim();
+  const checks = [];
+  let score = 100;
+  let mode = 'VAST URL';
+  let specVal = 'Custom';
+  let specSub = 'Linear Video';
+  let macroVal = 'Ready';
+  let macroSub = 'HTTPS & Params OK';
+  let alerts = 0;
+
+  if (!raw) {
+    return { score: 0, mode: 'Empty', specVal: '—', specSub: 'Paste URL or XML', macroVal: '—', macroSub: 'No tag loaded', alerts: 0, checks: [] };
+  }
+
+  if (raw.startsWith('<')) {
+    mode = 'Raw VAST XML';
+    const verMatch = raw.match(/<VAST[^>]*version=["']([^"']+)["']/i);
+    const ver = verMatch ? verMatch[1] : 'Unknown';
+    const isWrapper = /<Wrapper[\s>]/i.test(raw);
+    const isInline = /<InLine[\s>]/i.test(raw);
+    const hasMp4 = /video\/mp4/i.test(raw) || /\.mp4/i.test(raw);
+    const hasHls = /mpegurl|\.m3u8/i.test(raw);
+    const hasVpaid = /vpaid|application\/javascript|apiFramework=["']VPAID["']/i.test(raw);
+    const hasHttpsMedia = /<MediaFile[\s\S]*?https:\/\//i.test(raw);
+    const hasHttpOnly = /http:\/\//i.test(raw) && !/xmlns/i.test(raw.slice(0, 120));
+    const durMatch = raw.match(/<Duration>\s*([^<\s]+)\s*<\/Duration>/i);
+    const dimMatch = raw.match(/<MediaFile[^>]*width=["'](\d+)["'][^>]*height=["'](\d+)["']/i);
+    const openParens = (raw.match(/\[(?:CACHEBUSTER|TIMESTAMP|RANDOM|CORRELATOR)\]/gi) || []).length;
+    const brokenAmp = /&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);)/i.test(raw.replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, ''));
+
+    specVal = `VAST ${ver}`;
+    specSub = `${isWrapper ? 'Wrapper Tag' : (isInline ? 'InLine Creative' : 'XML Structure')}${durMatch ? ' · ' + durMatch[1] : ''}${dimMatch ? ' · ' + dimMatch[1] + 'x' + dimMatch[2] : ''}`;
+    macroVal = brokenAmp ? 'XML Amp Risk' : (openParens ? `${openParens} Macro Token` : 'Valid XML');
+    macroSub = hasMp4 ? 'MP4 H.264 Found' : (hasHls ? 'HLS Stream' : 'Check MediaFile');
+
+    checks.push({ check: 'XML Structure & Version', val: `VAST ${ver} (${isWrapper ? 'Wrapper' : (isInline ? 'InLine' : 'Unclassified')})`, cls: ver ? 'valid' : 'error', code: ver ? '' : '101', fix: ver ? 'Valid root <VAST> node.' : 'Add <VAST version="4.0"> wrapper/inline nodes.' });
+    if (!ver) { score -= 25; alerts++; }
+
+    checks.push({ check: 'Unescaped Ampersands (&)', val: brokenAmp ? 'Unescaped & outside CDATA (Risk: VAST 100)' : 'Clean / CDATA protected', cls: brokenAmp ? 'error' : 'valid', code: brokenAmp ? '100' : '', fix: brokenAmp ? 'Wrap URLs in <![CDATA[...]]> or replace & with &amp;.' : 'Safe XML parsing.' });
+    if (brokenAmp) { score -= 25; alerts++; }
+
+    checks.push({ check: 'MediaFile Codec & MIME', val: hasMp4 ? 'video/mp4 available' : (hasHls ? 'HLS .m3u8' : 'Missing MP4 (Risk: VAST 403)'), cls: (hasMp4 || hasHls) ? 'valid' : (isWrapper ? 'warning' : 'error'), code: (hasMp4 || hasHls || isWrapper) ? '' : '403', fix: (hasMp4 || hasHls) ? 'Cross-browser & CTV playback supported.' : 'Include progressive H.264 video/mp4 MediaFile node.' });
+    if (!hasMp4 && !hasHls && !isWrapper) { score -= 25; alerts++; }
+
+    checks.push({ check: 'VPAID vs OMID Compatibility', val: hasVpaid ? 'VPAID JS detected (Risk: VAST 901 / CTV Fail)' : 'Clean (No blocking VPAID)', cls: hasVpaid ? 'error' : 'valid', code: hasVpaid ? '901' : '', fix: hasVpaid ? 'Remove VPAID for CTV/OTT; use IAB OMID/SIMID.' : 'CTV & mobile player ready.' });
+    if (hasVpaid) { score -= 20; alerts++; }
+
+    checks.push({ check: 'HTTPS Media Transport', val: hasHttpsMedia || !hasHttpOnly ? 'HTTPS enforced' : 'Insecure http:// detected (Risk: VAST 300)', cls: (hasHttpOnly && !hasHttpsMedia) ? 'warning' : 'valid', code: (hasHttpOnly && !hasHttpsMedia) ? '300' : '', fix: 'Serve all MediaFiles & tracking pixels over HTTPS.' });
+  } else {
+    mode = 'VAST Tag URL';
+    const isHttps = /^https:\/\//i.test(raw);
+    const qPart = raw.includes('?') ? raw.split('?')[1] : raw;
+    const params = new URLSearchParams(qPart);
+    const sz = params.get('sz') || 'Not set';
+    const dur = params.get('max_ad_duration');
+    const outFmt = params.get('output') || '';
+    const vpos = params.get('vpos') || 'preroll';
+    const env = params.get('env') || '';
+    const unviewed = params.get('unviewed_position_start');
+    const corr = params.get('correlator') || '';
+    const unreplacedMacros = raw.match(/(\[[A-Z0-9_]+\]|%%[A-Z0-9_]+%%|\{[a-z0-9_]+\})/gi) || [];
+    const hasPriv = Boolean(params.get('us_privacy') || params.get('gdpr') || params.get('gpp'));
+
+    specVal = sz;
+    specSub = `${env === 'vp' ? 'Video Player (vp)' : 'Standard Tag'} · ${vpos}${dur ? ' · ' + Math.round(Number(dur) / 1000) + 's max' : ''}`;
+    macroVal = unreplacedMacros.length ? `${unreplacedMacros.length} Macro(s)` : 'Macros Resolved';
+    macroSub = isHttps ? 'HTTPS Safe' : 'HTTP Mixed Content';
+
+    checks.push({ check: 'HTTPS Protocol Security', val: isHttps ? 'https:// verified' : 'Insecure http:// (Drops on HTTPS/CTV -> VAST 300)', cls: isHttps ? 'valid' : 'error', code: isHttps ? '' : '300', fix: isHttps ? 'Secure SSL transport.' : 'Click Auto-Fix Tag URL to upgrade to https://.' });
+    if (!isHttps) { score -= 25; alerts++; }
+
+    const isGam = /doubleclick\.net|googlesyndication/i.test(raw);
+    const hasOutputVast = /vast/i.test(outFmt);
+    checks.push({ check: 'VAST Output & Player Mode', val: `output=${outFmt || 'missing'} · env=${env || 'missing'}`, cls: (!isGam || (hasOutputVast && env === 'vp')) ? 'valid' : 'warning', code: (!isGam || (hasOutputVast && env === 'vp')) ? '' : '200', fix: (hasOutputVast && env === 'vp') ? 'Proper GAM video tag flags set.' : 'Set output=vast&env=vp&unviewed_position_start=1 (Auto-Fix adds this).' });
+    if (isGam && (!hasOutputVast || env !== 'vp')) { score -= 15; alerts++; }
+
+    checks.push({ check: 'Video Player Dimensions (sz)', val: sz, cls: sz !== 'Not set' ? 'valid' : 'warning', code: sz !== 'Not set' ? '' : '203', fix: sz !== 'Not set' ? 'Matches player dimensions.' : 'Set sz=640x480 or 1920x1080 to avoid VAST 203 rejection.' });
+    if (sz === 'Not set') { score -= 15; alerts++; }
+
+    checks.push({ check: 'Max Ad Duration Guardrail', val: dur ? `${dur} ms (${Math.round(Number(dur) / 1000)}s)` : 'Not set (Risk: VAST 202 timeout/mismatch)', cls: dur ? 'valid' : 'warning', code: dur ? '' : '202', fix: dur ? 'Duration limit enforced.' : 'Set max_ad_duration=30000 for CTV/In-Stream pods.' });
+    if (!dur) score -= 10;
+
+    checks.push({ check: 'Cachebuster / Dynamic Macros', val: unreplacedMacros.length ? `Template macros present: ${unreplacedMacros.slice(0, 3).join(', ')}` : (corr ? `correlator=${corr}` : 'No correlator cachebuster'), cls: unreplacedMacros.length ? 'warning' : (corr ? 'valid' : 'warning'), code: (!corr && !unreplacedMacros.length) ? '303' : '', fix: unreplacedMacros.length ? 'Video player/SSAI must replace [CACHEBUSTER] at runtime before firing.' : (corr ? 'Cachebusting active.' : 'Add unique correlator timestamp per video request.') });
+    if (!corr && !unreplacedMacros.length) score -= 10;
+
+    checks.push({ check: 'Video Privacy Signals', val: hasPriv ? `Set (${params.get('us_privacy') || ('gdpr=' + params.get('gdpr')) || 'gpp'})` : 'Missing GDPR / US Privacy (Lowers DSP bid rate -> VAST 303)', cls: hasPriv ? 'valid' : 'warning', code: hasPriv ? '' : '303', fix: hasPriv ? 'Consent parameters forwarded to DSPs.' : 'Pass us_privacy / gdpr / gdpr_consent cleanly.' });
+    if (isGam && unviewed !== '1') {
+      checks.push({ check: 'GAM Delayed Impression Flag', val: `unviewed_position_start=${unviewed || 'missing'}`, cls: 'warning', code: '200', fix: 'Add unviewed_position_start=1 for accurate video billing.' });
+      score -= 5;
+    }
+  }
+
+  return { score: Math.max(0, score), mode, specVal, specSub, macroVal, macroSub, alerts, checks };
+}
+
+function inspectVastTag() {
+  const inp = document.getElementById('vastTagInput');
+  const wrap = document.getElementById('vastInspectResults');
+  if (!inp || !wrap) return;
+  const res = analyzeVastTagContent(inp.value);
+  if (!inp.value.trim()) { wrap.style.display = 'none'; return; }
+  wrap.style.display = 'flex';
+
+  document.getElementById('vastScoreVal').textContent = `${res.score}/100`;
+  document.getElementById('vastModeSub').textContent = res.mode;
+  document.getElementById('vastSpecVal').textContent = res.specVal;
+  document.getElementById('vastSpecSub').textContent = res.specSub;
+  document.getElementById('vastMacroVal').textContent = res.macroVal;
+  document.getElementById('vastMacroSub').textContent = res.macroSub;
+  document.getElementById('vastRiskVal').textContent = res.alerts === 0 ? 'Low Risk' : `${res.alerts} Alert${res.alerts > 1 ? 's' : ''}`;
+  document.getElementById('vastRiskSub').textContent = res.alerts === 0 ? 'Ready for Video / CTV Player' : 'Inspect table & click Error Code';
+
+  const tbody = document.getElementById('vastDiagBody');
+  if (tbody) {
+    tbody.innerHTML = res.checks.map(c => `
+      <tr>
+        <td><strong>${escapeHtmlSafe(c.check)}</strong></td>
+        <td><code>${escapeHtmlSafe(c.val)}</code></td>
+        <td><span class="audit-status ${c.cls}">${c.cls.toUpperCase()}</span>${c.code ? ` <button type="button" class="tool-chip" style="padding:2px 6px;margin-left:4px" onclick="selectVastCode('${c.code}')">VAST ${c.code}</button>` : ''}</td>
+        <td>${escapeHtmlSafe(c.fix)}</td>
+      </tr>`).join('');
+  }
+}
+
+function applyVastTagEdits() {
+  const inp = document.getElementById('vastTagInput');
+  if (!inp) return;
+  const raw = inp.value.trim();
+  if (!raw || raw.startsWith('<')) return;
+  try {
+    const u = new URL(raw.startsWith('http') ? raw : `https://${raw}`);
+    const sz = document.getElementById('vastEditSz')?.value;
+    const dur = document.getElementById('vastEditDur')?.value;
+    const envMode = document.getElementById('vastEditEnv')?.value;
+    const privMode = document.getElementById('vastEditPriv')?.value;
+
+    if (sz) u.searchParams.set('sz', sz);
+    if (dur) u.searchParams.set('max_ad_duration', dur);
+    if (envMode === 'vp_preroll') { u.searchParams.set('env', 'vp'); u.searchParams.set('vpos', 'preroll'); u.searchParams.delete('vpmute'); }
+    else if (envMode === 'vp_ctv') { u.searchParams.set('env', 'vp'); u.searchParams.set('vpos', 'preroll'); u.searchParams.set('vpmute', '0'); }
+    else if (envMode === 'vp_midroll') { u.searchParams.set('env', 'vp'); u.searchParams.set('vpos', 'midroll'); }
+
+    if (privMode === 'us') { u.searchParams.set('us_privacy', '1YNN'); u.searchParams.set('gdpr', '0'); u.searchParams.delete('gdpr_consent'); }
+    else if (privMode === 'gdpr') { u.searchParams.set('gdpr', '1'); if (!u.searchParams.get('gdpr_consent')) u.searchParams.set('gdpr_consent', 'REPLACE_TCF'); }
+
+    inp.value = u.toString();
+    inspectVastTag();
+  } catch (e) {}
+}
+
+function autoFixVastTag() {
+  const inp = document.getElementById('vastTagInput');
+  if (!inp) return;
+  const raw = inp.value.trim();
+  if (!raw) { loadVastSample('gam'); return; }
+  if (raw.startsWith('<')) { inspectVastTag(); return; }
+  try {
+    const fixedProto = raw.replace(/^http:\/\//i, 'https://');
+    const u = new URL(fixedProto.startsWith('http') ? fixedProto : `https://${fixedProto}`);
+    if (!u.searchParams.get('output')) u.searchParams.set('output', 'vast');
+    if (!u.searchParams.get('env')) u.searchParams.set('env', 'vp');
+    if (!u.searchParams.get('gdfp_req')) u.searchParams.set('gdfp_req', '1');
+    if (!u.searchParams.get('unviewed_position_start')) u.searchParams.set('unviewed_position_start', '1');
+    if (!u.searchParams.get('sz')) u.searchParams.set('sz', document.getElementById('vastEditSz')?.value || '640x480');
+    if (!u.searchParams.get('max_ad_duration')) u.searchParams.set('max_ad_duration', document.getElementById('vastEditDur')?.value || '30000');
+    if (!u.searchParams.get('correlator') || /\[CACHEBUSTER\]|\[TIMESTAMP\]/i.test(u.searchParams.get('correlator') || '')) {
+      u.searchParams.set('correlator', String(Date.now()));
+    }
+    inp.value = u.toString();
+    inspectVastTag();
+  } catch (e) {
+    inspectVastTag();
+  }
+}
+
+function copyVastTag() {
+  const inp = document.getElementById('vastTagInput');
+  const btn = document.getElementById('vastCopyBtn');
+  if (!inp || !inp.value.trim()) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(inp.value.trim()).catch(() => {});
+  }
+  if (btn) {
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = 'Copy Edited Tag'; }, 1800);
+  }
+}
+
+function selectVastCode(code) {
+  const sel = document.getElementById('vastErrorCode');
+  const srch = document.getElementById('vastCodeSearch');
+  if (sel) sel.value = code;
+  if (srch) srch.value = code;
+  document.querySelectorAll('#vastQuickChips .tool-chip').forEach(btn => {
+    btn.classList.toggle('active', (btn.textContent || '').trim().startsWith(String(code)));
+  });
+  resolveVastError();
+}
+function searchVastCode(v) { const c = (v || '').trim(); if (VAST_CODES[c]) { selectVastCode(c); } }
 function resolveVastError() {
   const code = document.getElementById('vastErrorCode').value;
   const info = VAST_CODES[code];
@@ -833,6 +1132,7 @@ async function initLab() {
   } catch (e) {}
   updateYieldCalc();
   resolveVastError();
+  loadVastSample('gam');
   loadSampleRequest('gam');
   renderSavedBookmarks();
   const qpTool = new URLSearchParams(window.location.search).get('tool');
