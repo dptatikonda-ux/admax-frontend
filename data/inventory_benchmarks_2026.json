@@ -1,5 +1,5 @@
 {
-  "schema_version": "3.0.0",
+  "schema_version": "3.1.0",
   "data_as_of": "2026-12-04",
   "kpis": [
     {
@@ -39,31 +39,173 @@
       "source": "Pixalate Q2 2026"
     }
   ],
+  "cpm_rates_table": [
+    {
+      "id": "blended_programmatic",
+      "inv_key": "overall",
+      "inventory": "Blended Programmatic (All Formats)",
+      "q1": { "val": "$4.42", "tip": "ANA Q1 2026" },
+      "q2": { "val": "$4.42–$5.50", "tip": "Q2 2026 Range" },
+      "q3": { "val": "~$5.50–$6.30", "tip": "Q3 2026 Range" },
+      "q4": { "val": "~$5.40–$6.80", "tip": "Q4 2026 Forecast", "forecast": true }
+    },
+    {
+      "id": "ctv_programmatic",
+      "inv_key": "ctv",
+      "inventory": "CTV (Programmatic)",
+      "q1": { "val": "$4.42–$5.00", "tip": "Q1 2026 Range" },
+      "q2": { "val": "$4.68–$5.74", "tip": "DataBeat Q2 2026" },
+      "q3": { "val": "~$5.74–$6.50", "tip": "Q3 2026 Range" },
+      "q4": { "val": "~$6.90–$7.50", "tip": "Q4 2026 Forecast", "forecast": true }
+    },
+    {
+      "id": "ctv_premium_upfront",
+      "inv_key": "ctv",
+      "inventory": "CTV (Premium / Upfront)",
+      "q1": { "val": "$25.00–$35.00", "tip": "Q1 2026 Range" },
+      "q2": { "val": "$25.90", "tip": "Media Dynamics" },
+      "q3": { "val": "$26.00", "tip": "eMarketer Q3 2026" },
+      "q4": { "val": "~$43.00", "tip": "Battleground Q4 Forecast", "forecast": true }
+    },
+    {
+      "id": "mobile_in_app",
+      "inv_key": "mobile_in_app",
+      "inventory": "Mobile In-App",
+      "q1": { "val": "$1.70–$2.50", "tip": "Q1 2026 Range" },
+      "q2": { "val": "$1.70", "tip": "DataBeat Q2 2026" },
+      "q3": { "val": "~$2.22", "tip": "DataBeat +29.1% YoY implied" },
+      "q4": { "val": "~$2.65–$2.90", "tip": "Q4 2026 Forecast", "forecast": true }
+    },
+    {
+      "id": "mobile_web",
+      "inv_key": "mobile_web",
+      "inventory": "Mobile Web",
+      "q1": { "val": "$1.24–$1.95", "tip": "Q1 2026 Range" },
+      "q2": { "val": "$1.42", "tip": "DataBeat Q2 2026" },
+      "q3": { "val": "~$1.83", "tip": "DataBeat +29.1% YoY implied" },
+      "q4": { "val": "~$1.70–$2.00", "tip": "Q4 2026 Forecast", "forecast": true }
+    },
+    {
+      "id": "desktop_display",
+      "inv_key": "desktop_display",
+      "inventory": "Desktop Display",
+      "q1": { "val": "$4.20 / $4.85", "tip": "$4.20 Median / $4.85 PMP" },
+      "q2": { "val": "$1.77 / $2.50–$4.50", "tip": "$1.77 DataBeat / $2.50–$4.50 range" },
+      "q3": { "val": "~$2.24", "tip": "DataBeat +26.7% YoY implied" },
+      "q4": { "val": "~$2.00–$2.50", "tip": "Q4 2026 Forecast", "forecast": true }
+    },
+    {
+      "id": "online_social_video",
+      "inv_key": "online_social_video",
+      "inventory": "Online & Social Video",
+      "q1": { "val": "$10.00–$25.00", "tip": "Publift Q1 2026" },
+      "q2": { "val": "$7.26", "tip": "Meta Median" },
+      "q3": { "val": "$7.26–$15.00", "tip": "Q3 2026 Range" },
+      "q4": { "val": "$12.00–$25.00", "tip": "Holiday Q4 2026 Forecast", "forecast": true }
+    },
+    {
+      "id": "tablet",
+      "inv_key": "tablet",
+      "inventory": "Tablet",
+      "q1": { "val": "$1.37–$1.50", "tip": "Q1 2026 Range" },
+      "q2": { "val": "$1.37", "tip": "DataBeat Q2 2026" },
+      "q3": { "val": "~$1.48", "tip": "Q3 2026 Estimate" },
+      "q4": { "val": "~$1.50–$1.75", "tip": "Q4 2026 Forecast", "forecast": true }
+    }
+  ],
+  "cpm_growth_table": [
+    {
+      "id": "growth_overall",
+      "inv_key": "overall",
+      "segment": "Overall Market",
+      "q2": [
+        { "k": "Apr", "v": "+33.9% YoY / +25.9% MoM", "t": "up" },
+        { "k": "Jun", "v": "+51.0% YoY", "t": "up" }
+      ],
+      "q3": [
+        { "k": "Aug", "v": "+43.0% YoY / +19.3% MoM", "t": "up" },
+        { "k": "Sept", "v": "+24.8% YoY / +1.7% MoM", "t": "up" }
+      ],
+      "q4": [
+        { "k": "Oct YoY", "v": "+24.5% YoY", "t": "up" },
+        { "k": "Oct MoM", "v": "-1.7% MoM", "t": "down" }
+      ]
+    },
+    {
+      "id": "growth_display",
+      "inv_key": "desktop_display",
+      "segment": "Display (Desktop & Web)",
+      "q2": [
+        { "k": "Apr/Jun", "v": "Rising YoY", "t": "up" }
+      ],
+      "q3": [
+        { "k": "Aug", "v": "+12.9% YoY / +14.9% MoM", "t": "up" },
+        { "k": "Sept", "v": "+8.2% YoY / +0.8% MoM", "t": "up" }
+      ],
+      "q4": [
+        { "k": "Oct", "v": "-9.2% YoY / -10.6% MoM", "t": "down" }
+      ]
+    },
+    {
+      "id": "growth_video_ctv",
+      "inv_key": "ctv",
+      "segment": "Video & CTV",
+      "q2": [
+        { "k": "Apr/Jun", "v": "CTV -YoY / Video +YoY", "t": "warn" }
+      ],
+      "q3": [
+        { "k": "Aug", "v": "+14.3% YoY / -3.4% MoM", "t": "warn" },
+        { "k": "Sept", "v": "-20.1% YoY / +4.2% MoM", "t": "down" }
+      ],
+      "q4": [
+        { "k": "Oct", "v": "+20.7% YoY / +30.4% MoM", "t": "up" }
+      ]
+    },
+    {
+      "id": "growth_mobile",
+      "inv_key": "mobile_in_app",
+      "segment": "Mobile (In-App & Web)",
+      "q2": [],
+      "q3": [
+        { "k": "Sept", "v": "+29.1% YoY", "t": "up" }
+      ],
+      "q4": [
+        { "k": "Nov", "v": "Early iOS 27 Safari dip", "t": "down" }
+      ]
+    },
+    {
+      "id": "growth_desktop",
+      "inv_key": "desktop_display",
+      "segment": "Desktop",
+      "q2": [],
+      "q3": [
+        { "k": "Sept", "v": "+26.7% YoY", "t": "up" }
+      ],
+      "q4": []
+    },
+    {
+      "id": "growth_social_video",
+      "inv_key": "online_social_video",
+      "segment": "Social Video (Meta / Holiday)",
+      "q2": [],
+      "q3": [
+        { "k": "Q3 Meta", "v": "+14.0% YoY Price/Ad", "t": "up" }
+      ],
+      "q4": [
+        { "k": "Gupta Media", "v": "Up to +66.0% Holiday", "t": "forecast" }
+      ]
+    }
+  ],
   "inventories": [
     {
       "id": "overall",
-      "name": "Overall Market",
+      "name": "Blended Programmatic / Overall",
       "short": "Overall Market",
-      "tag": "DataBeat Benchmark",
-      "q1": [
-        { "m": "CPM Reset (Jan)", "v": "-32.5% MoM", "t": "down" },
-        { "m": "US Supply (Mar)", "v": "+38.6% YoY", "t": "up" }
-      ],
-      "q2": [
-        { "m": "Agentic AI Buying", "v": "Emerging (Jun)", "t": "neutral" },
-        { "m": "US Supply (Jun*)", "v": "+51.0% YoY", "t": "up" }
-      ],
-      "q3": [
-        { "m": "App vs AMP (Jul)", "v": "App Growth / AMP -", "t": "neutral" },
-        { "m": "CPM (Aug)", "v": "+43.0% YoY / +19.3% MoM", "t": "up" },
-        { "m": "CPM (Sept)", "v": "+24.8% YoY / +1.7% MoM", "t": "up" },
-        { "m": "Fill Rate", "v": "+3.3% MoM / +0.8% YoY", "t": "up" }
-      ],
-      "q4": [
-        { "m": "CPM (Oct)", "v": "+24.5% YoY / -1.7% MoM", "t": "up" },
-        { "m": "Fill Rate", "v": "+29.7% YoY", "t": "up" },
-        { "m": "Magnite SSP (Nov)", "v": "+1,882 net lines", "t": "up" }
-      ],
+      "tag": "DataBeat & ANA Benchmark",
+      "q1": [{ "m": "Blended CPM", "v": "$4.42", "t": "neutral" }],
+      "q2": [{ "m": "CPM Growth (Jun)", "v": "+51.0% YoY", "t": "up" }],
+      "q3": [{ "m": "CPM Growth (Aug)", "v": "+43.0% YoY", "t": "up" }],
+      "q4": [{ "m": "CPM (Oct)", "v": "+24.5% YoY / -1.7% MoM", "t": "up" }],
       "direction": "up",
       "dir_label": "▲ Uplift",
       "headline_metric": "+24.5% YoY CPM · +29.7% YoY Fill"
@@ -72,57 +214,24 @@
       "id": "ctv",
       "name": "CTV",
       "short": "CTV",
-      "tag": "94.7% Viewability · 25% US IVT",
-      "q1": [
-        { "m": "Open Prog. Spend", "v": "$6.2B", "t": "up" },
-        { "m": "Transactions", "v": "19B", "t": "neutral" },
-        { "m": "Fraud Schemes", "v": "+140% YoY", "t": "down" },
-        { "m": "Blended Prog. CPM", "v": "$4.42", "t": "neutral" }
-      ],
-      "q2": [
-        { "m": "US Open IVT", "v": "25.0%", "t": "down" },
-        { "m": "Direct Access (Viant)", "v": ">80%", "t": "up" },
-        { "m": "Upfront CPM", "v": "$25.90 (-4.9% YoY)", "t": "warn" }
-      ],
-      "q3": [
-        { "m": "Magnite CTV", "v": "$105.4M (+39% YoY)", "t": "up" },
-        { "m": "Nexxen CTV", "v": "$34.1M (+39% YoY)", "t": "up" },
-        { "m": "DV CTV Txns", "v": "+22% YoY", "t": "up" },
-        { "m": "Fake CTV (Open Exch.)", "v": "25.21%", "t": "down" },
-        { "m": "Viewability", "v": "94.7%", "t": "up" }
-      ],
-      "q4": [
-        { "m": "Battleground CPM", "v": "~$43", "t": "forecast" },
-        { "m": "Video/CTV CPM (Oct/Nov)", "v": "+30.4% MoM / +20.7% YoY", "t": "up" },
-        { "m": "FY26 US Spend", "v": "$29.3B (+11% YoY)", "t": "up" }
-      ],
+      "tag": "94.7% Viewability · 25.0% US IVT",
+      "q1": [{ "m": "Prog. / Prem.", "v": "$4.42–$5.00 / $25–$35", "t": "neutral" }],
+      "q2": [{ "m": "Prog. / Upfront", "v": "$4.68–$5.74 / $25.90", "t": "up" }],
+      "q3": [{ "m": "Viewability", "v": "94.7%", "t": "up" }],
+      "q4": [{ "m": "Oct Video/CTV", "v": "+20.7% YoY / +30.4% MoM", "t": "up" }],
       "direction": "up",
       "dir_label": "▲ Strong Growth",
-      "headline_metric": "Viewability 94.7% · +20.7% YoY CPM"
+      "headline_metric": "Viewability 94.7% · +20.7% YoY Oct"
     },
     {
       "id": "mobile_in_app",
       "name": "Mobile In-App",
       "short": "Mobile In-App",
       "tag": "39.0% US IVT Alert",
-      "q1": [
-        { "m": "Non-Gaming SDK", "v": "36%", "t": "neutral" },
-        { "m": "Play Store MFA Apps", "v": "1,630", "t": "warn" },
-        { "m": "App Store MFA Apps", "v": "346", "t": "warn" }
-      ],
-      "q2": [
-        { "m": "US Open IVT", "v": "39.0%", "t": "down" },
-        { "m": "FY26 Global Spend", "v": "$400B-$468B", "t": "up" }
-      ],
-      "q3": [
-        { "m": "YoY Rev Trend", "v": "Only Growth Format", "t": "up" },
-        { "m": "Mobile CPM (Sept)", "v": "+29.1% YoY", "t": "up" },
-        { "m": "Google Network (AdMob)", "v": "$7.46B (+$101M YoY)", "t": "up" }
-      ],
-      "q4": [
-        { "m": "Ads.txt / App-ads.txt (Nov)", "v": "+291.7k net lines", "t": "up" },
-        { "m": "Market CAGR (2025->2030)", "v": "13.2% ($332B->$617B)", "t": "forecast" }
-      ],
+      "q1": [{ "m": "CPM Range", "v": "$1.70–$2.50", "t": "neutral" }],
+      "q2": [{ "m": "US Open IVT", "v": "39.0%", "t": "down" }],
+      "q3": [{ "m": "Sept CPM", "v": "~$2.22 (+29.1% YoY)", "t": "up" }],
+      "q4": [{ "m": "Q4 Forecast", "v": "~$2.65–$2.90", "t": "forecast" }],
       "direction": "up",
       "dir_label": "▲ Growth / IVT Risk",
       "headline_metric": "+29.1% YoY CPM · 39.0% US IVT"
@@ -131,118 +240,65 @@
       "id": "mobile_web",
       "name": "Mobile Web",
       "short": "Mobile Web",
-      "tag": "64.5% Viewability · 25% IVT",
-      "q1": [
-        { "m": "Viewability", "v": "64.5%", "t": "warn" },
-        { "m": "Media Waste (WFA)", "v": "34.2%", "t": "down" }
-      ],
-      "q2": [
-        { "m": "US Open IVT", "v": "25.0%", "t": "down" },
-        { "m": "Total MFA Impr. Share", "v": "71.9%", "t": "down" },
-        { "m": "Brand Suit. Violations", "v": "54.9%", "t": "down" }
-      ],
-      "q3": [
-        { "m": "Share Trend", "v": "Web Lost Share", "t": "down" },
-        { "m": "US Web Traffic (Sept)", "v": "49.0% (vs 48.6% Desk)", "t": "neutral" },
-        { "m": "Mobile CPM", "v": "+29.1% YoY", "t": "up" }
-      ],
-      "q4": [
-        { "m": "iOS 27 Safari (Nov)", "v": "Early CPM Declines", "t": "down" },
-        { "m": "MFA Rate vs Desktop", "v": "4x", "t": "down" },
-        { "m": "Open-Web CPM", "v": "Compression Trend", "t": "down" }
-      ],
+      "tag": "64.5% Viewability · 25.0% US IVT",
+      "q1": [{ "m": "CPM Range", "v": "$1.24–$1.95", "t": "neutral" }],
+      "q2": [{ "m": "DataBeat CPM", "v": "$1.42", "t": "neutral" }],
+      "q3": [{ "m": "Sept CPM", "v": "~$1.83 (+29.1% YoY)", "t": "up" }],
+      "q4": [{ "m": "iOS 27 Safari", "v": "Early dip (Nov)", "t": "down" }],
       "direction": "down",
-      "dir_label": "▼ Waste / Compression",
-      "headline_metric": "64.5% Viewability · 71.9% MFA Share"
+      "dir_label": "▼ iOS 27 Compression",
+      "headline_metric": "64.5% Viewability · 25.0% US IVT"
     },
     {
       "id": "desktop_display",
       "name": "Desktop Display",
       "short": "Desktop Display",
-      "tag": "71.6% Viewability · 25% IVT",
-      "q1": [
-        { "m": "Blended Prog. CPM", "v": "$4.42 (vs $5.55 Q4'25)", "t": "warn" },
-        { "m": "Clean-Spend Share", "v": "43.3%", "t": "neutral" },
-        { "m": "TrueCPM", "v": "$7.46 vs $19.04", "t": "neutral" },
-        { "m": "Viewability", "v": "71.6%", "t": "up" }
-      ],
-      "q2": [
-        { "m": "US Open IVT", "v": "25.0%", "t": "down" },
-        { "m": "Clean-Spend Share", "v": "45.1%", "t": "up" }
-      ],
-      "q3": [
-        { "m": "Desktop CPM (Sept)", "v": "+26.7% YoY", "t": "up" },
-        { "m": "Display CPM (Aug)", "v": "+8.2% YoY / +14.9% MoM", "t": "up" },
-        { "m": "Google Net. Impr.", "v": "-14% YoY (+14% cost/impr)", "t": "warn" },
-        { "m": "Nexxen Desktop Rev", "v": "-29% YoY", "t": "down" }
-      ],
-      "q4": [
-        { "m": "Display CPM (Oct)", "v": "-10.6% MoM / -9.2% YoY", "t": "down" },
-        { "m": "Fill Rate", "v": "+29.7% YoY", "t": "up" },
-        { "m": "Magnite DV+ Guide", "v": "$103M-$106M (Q3 $95.3M, +5%)", "t": "forecast" }
-      ],
+      "tag": "71.6% Viewability · 25.0% US IVT",
+      "q1": [{ "m": "Median / PMP", "v": "$4.20 / $4.85", "t": "neutral" }],
+      "q2": [{ "m": "DataBeat CPM", "v": "$1.77", "t": "neutral" }],
+      "q3": [{ "m": "Sept CPM", "v": "~$2.24 (+26.7% YoY)", "t": "up" }],
+      "q4": [{ "m": "Display (Oct)", "v": "-9.2% YoY / -10.6% MoM", "t": "down" }],
       "direction": "down",
       "dir_label": "▼ Q4 Softening",
-      "headline_metric": "Oct CPM -9.2% YoY · Fill +29.7% YoY"
+      "headline_metric": "Oct -9.2% YoY · 71.6% Viewability"
     },
     {
       "id": "online_social_video",
       "name": "Online & Social Video",
       "short": "Online & Social Video",
       "tag": "79.7% Viewability",
-      "q1": [
-        { "m": "US Digital Video FY26", "v": "+11% ($80B+ Total)", "t": "up" },
-        { "m": "Social / OLV Split", "v": "Social +13% / OLV +10%", "t": "up" }
-      ],
-      "q2": [
-        { "m": "Video Viewability", "v": "79.7% (+11.8 pts vs Disp.)", "t": "up" }
-      ],
-      "q3": [
-        { "m": "Video CPM (Aug->Sept)", "v": "+14.3% YoY -> -20.1% YoY", "t": "warn" },
-        { "m": "Meta Price / Impr.", "v": "+14% YoY / +10% YoY", "t": "up" },
-        { "m": "Median FB CPM (Nov)", "v": "$7.26", "t": "neutral" }
-      ],
-      "q4": [
-        { "m": "Video CPM (Oct)", "v": "+30.4% MoM / +20.7% YoY", "t": "up" },
-        { "m": "Holiday Social CPM", "v": "Up to +66%", "t": "forecast" },
-        { "m": "Amazon Q4 Ad Growth", "v": "High-teens", "t": "forecast" }
-      ],
+      "q1": [{ "m": "Publift CPM", "v": "$10.00–$25.00", "t": "neutral" }],
+      "q2": [{ "m": "Meta Median", "v": "$7.26", "t": "neutral" }],
+      "q3": [{ "m": "Meta Price/Ad", "v": "+14.0% YoY", "t": "up" }],
+      "q4": [{ "m": "Holiday Spike", "v": "Up to +66.0%", "t": "forecast" }],
       "direction": "up",
       "dir_label": "▲ Q4 Surge",
-      "headline_metric": "79.7% Viewability · +20.7% YoY Oct CPM"
+      "headline_metric": "79.7% Viewability · Up to +66.0%"
     },
     {
-      "id": "pdooh_audio",
-      "name": "pDOOH & Audio",
-      "short": "pDOOH & Audio",
-      "tag": "$1.23B FY26 Forecast",
-      "q1": [
-        { "m": "US pDOOH FY26", "v": "$1.23B", "t": "forecast" }
-      ],
-      "q2": [
-        { "m": "Viant Channel Mix", "v": ">60% CTV+Audio+DOOH", "t": "up" }
-      ],
-      "q3": [
-        { "m": "Stroer pDOOH Growth", "v": "+26.4% YTD / +21.1% Q3", "t": "up" }
-      ],
-      "q4": [
-        { "m": "Q4 Channel Outlook", "v": "Double-Digit Growth", "t": "forecast" }
-      ],
+      "id": "tablet",
+      "name": "Tablet",
+      "short": "Tablet",
+      "tag": "DataBeat Benchmark",
+      "q1": [{ "m": "CPM Range", "v": "$1.37–$1.50", "t": "neutral" }],
+      "q2": [{ "m": "DataBeat CPM", "v": "$1.37", "t": "neutral" }],
+      "q3": [{ "m": "Q3 Estimate", "v": "~$1.48", "t": "neutral" }],
+      "q4": [{ "m": "Q4 Forecast", "v": "~$1.50–$1.75", "t": "forecast" }],
       "direction": "up",
-      "dir_label": "▲ Double-Digit",
-      "headline_metric": "+26.4% YTD pDOOH · Double-Digit Q4"
+      "dir_label": "▲ Stable",
+      "headline_metric": "$1.37 Q2 -> ~$1.50–$1.75 Q4"
     }
   ],
   "quality_chart": {
     "viewability": [
-      { "format": "CTV", "value": 94.7, "source": "DoubleVerify / IAS 2026", "note": "Highest verified viewability" },
-      { "format": "Online Video", "value": 79.7, "source": "DoubleVerify / IAS 2026", "note": "+11.8 pts vs Display" },
-      { "format": "Desktop Display", "value": 71.6, "source": "DoubleVerify / IAS 2026", "note": "71.6% desktop benchmark" },
-      { "format": "Mobile Web", "value": 64.5, "source": "DoubleVerify / IAS 2026", "note": "34.2% WFA media waste" }
+      { "format": "CTV", "value": 94.7, "source": "DoubleVerify / IAS 2026", "note": "94.7% highest verified viewability" },
+      { "format": "Online Video", "value": 79.7, "source": "DoubleVerify / IAS 2026", "note": "79.7% video viewability" },
+      { "format": "Desktop Display", "value": 71.6, "source": "DoubleVerify / IAS 2026", "note": "71.6% desktop viewability" },
+      { "format": "Mobile Web", "value": 64.5, "source": "DoubleVerify / IAS 2026", "note": "64.5% mobile web viewability" }
     ],
     "ivt": [
       { "format": "Mobile In-App", "value": 39.0, "source": "Pixalate Q2 2026", "note": "US Open Prog. IVT: 39.0%" },
-      { "format": "CTV", "value": 25.0, "source": "Pixalate Q2 2026 & DoubleVerify 2026", "note": "Global CTV IVT: 26.0%; Protected <1% vs Unprotected ~9%" },
+      { "format": "CTV", "value": 25.0, "source": "Pixalate Q2 2026 & DoubleVerify 2026", "note": "US Open Prog. IVT: 25.0% (Global CTV IVT: 26.0%; Protected <1% vs Unprotected ~9%)" },
       { "format": "Desktop", "value": 25.0, "source": "Pixalate Q2 2026", "note": "US Open Prog. IVT: 25.0%" },
       { "format": "Mobile Web", "value": 25.0, "source": "Pixalate Q2 2026", "note": "US Open Prog. IVT: 25.0%" }
     ]
@@ -267,6 +323,10 @@
     { "title": "DataBeat US Programmatic Trends — November 2026", "url": "https://databeat.io/blog/us-programmatic-trends-november-2026/" },
     { "title": "DataBeat US Programmatic Trends — October 2026", "url": "https://databeat.io/blog/us-programmatic-trends-october-2026/" },
     { "title": "DataBeat US Programmatic Trends — September 2026", "url": "https://databeat.io/blog/us-programmatic-trends-september-2026/" },
-    { "title": "DataBeat Sellers Report — November 2026", "url": "https://databeat.io/blog/sellers-report-november-2026/" }
+    { "title": "DataBeat Sellers Report — November 2026", "url": "https://databeat.io/blog/sellers-report-november-2026/" },
+    { "title": "Programmatic Advertising Costs Explained: CPM Rates 2026 (NAMEX / DataBeat)", "url": "https://www.namediaexperts.com/blog-posts/programmatic-advertising-costs-cpm-cpc-cpv-2026" },
+    { "title": "Programmatic Display CPM by Industry 2026 (NAMEX)", "url": "https://www.namediaexperts.com/blog-posts/programmatic-display-cpm-by-industry-2026-benchmarks" },
+    { "title": "2026 Web Display, Native & Video CPM Ranges (Publift)", "url": "https://www.publift.com/calculator/cpm-calculator" },
+    { "title": "Average CTV CPM Q2 2026 Pricing Data (Adwave)", "url": "https://adwave.com/resources/average-ctv-cpm-q2-2026" }
   ]
 }

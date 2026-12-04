@@ -74,7 +74,13 @@ def load_persisted_snapshot() -> Optional[Dict[str, Any]]:
         rows = res.data or []
         if rows and rows[0].get("content"):
             parsed = json.loads(rows[0]["content"])
-            if isinstance(parsed, dict) and parsed.get("inventories"):
+            baseline = load_baseline_benchmarks()
+            if (
+                isinstance(parsed, dict)
+                and parsed.get("schema_version") == baseline.get("schema_version")
+                and parsed.get("cpm_rates_table")
+                and parsed.get("cpm_growth_table")
+            ):
                 return parsed
     except Exception as e:
         print(f"[benchmark_updater] Supabase load skipped: {e}")
