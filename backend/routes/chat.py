@@ -61,8 +61,22 @@ def load_verified_data_digest() -> str:
             lines.append(f"Benchmark As Of: {live_bench.get('data_as_of', '2026-12-04')} | Auto-Rollover Active Year: {live_bench.get('auto_sync', {}).get('active_year', 2026)} ({live_bench.get('auto_sync', {}).get('active_quarter', 'Q4')})")
             for k in live_bench.get("kpis", []):
                 lines.append(f"- [KPI:{k.get('id')}] {k.get('label')}: {k.get('value')} ({k.get('unit')}) | {k.get('sub')} | Source: {k.get('source')}")
-            for inv in live_bench.get("inventories", []):
-                lines.append(f"- [Inventory:{inv.get('id')}] {inv.get('name')}: {inv.get('headline_metric')} | Tag: {inv.get('tag')}")
+            for r in live_bench.get("cpm_rates_table", []):
+                lines.append(
+                    f"- [USD_CPM:{r.get('id')}] {r.get('inventory')}: "
+                    f"Q1={r.get('q1',{}).get('val')} | Q2={r.get('q2',{}).get('val')} | "
+                    f"Q3={r.get('q3',{}).get('val')} | Q4 Forecast={r.get('q4',{}).get('val')}"
+                )
+            for g in live_bench.get("cpm_growth_table", []):
+                q2s = ", ".join(f"{c.get('k')}: {c.get('v')}" for c in g.get("q2", [])) or "—"
+                q3s = ", ".join(f"{c.get('k')}: {c.get('v')}" for c in g.get("q3", [])) or "—"
+                q4s = ", ".join(f"{c.get('k')}: {c.get('v')}" for c in g.get("q4", [])) or "—"
+                lines.append(f"- [Growth:{g.get('id')}] {g.get('segment')}: Q2({q2s}) | Q3({q3s}) | Q4({q4s})")
+            qc = live_bench.get("quality_chart", {})
+            for v in qc.get("viewability", []):
+                lines.append(f"- [Viewability] {v.get('format')}: {v.get('value')}% ({v.get('source')})")
+            for iv in qc.get("ivt", []):
+                lines.append(f"- [US_IVT] {iv.get('format')}: {iv.get('value')}% — {iv.get('note')} ({iv.get('source')})")
     except Exception as e:
         print(f"[chat] Failed loading live benchmark snapshot: {e}")
 
