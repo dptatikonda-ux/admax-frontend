@@ -140,155 +140,121 @@
         </details>
       </section>
 
-      <!-- TAB 2: INDUSTRY BENCHMARKS (QUARTERLY MATRIX & FORECAST VIEW) -->
+      <!-- TAB 2: 2026 INVENTORY BENCHMARKS (EXECUTIVE DARK-SLATE VIEW) -->
       <section class="tab-pane" id="pane-trends" role="tabpanel" aria-labelledby="tabTrendsBtn">
-        <!-- 1. QUARTER ROLLOVER HEADER & FILTERS (NO EMBEDDED LINKS) -->
-        <div class="bench-top-bar">
-          <div>
-            <h2 class="sec-lbl" id="benchTopTitle">Quarterly Industry CPM Benchmarks (2026)</h2>
-            <p class="sec-sub" id="benchRolloverNote">Q1–Q3 verified CPMs &amp; variations · Q4 seasonal forecast · Auto-updates after each quarter closes. All source links appear at the bottom of the page.</p>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center">
-            <div class="bench-quarter-pills" id="benchQuarterNav" role="group" aria-label="Filter by quarter">
-              <button type="button" class="f-btn active" data-q="ALL" onclick="setBenchQuarter('ALL', this)">All Quarters</button>
-              <button type="button" class="f-btn" data-q="Q1" onclick="setBenchQuarter('Q1', this)">Q1</button>
-              <button type="button" class="f-btn" data-q="Q2" onclick="setBenchQuarter('Q2', this)">Q2</button>
-              <button type="button" class="f-btn" data-q="Q3" onclick="setBenchQuarter('Q3', this)">Q3</button>
-              <button type="button" class="f-btn" data-q="Q4" onclick="setBenchQuarter('Q4', this)">Q4 Forecast</button>
-            </div>
-            <div class="bench-quarter-pills" id="benchDirNav" role="group" aria-label="Filter by price direction">
-              <button type="button" class="f-btn active" data-dir="ALL" onclick="setBenchDirection('ALL', this)">All</button>
-              <button type="button" class="f-btn" data-dir="up" onclick="setBenchDirection('up', this)">&#9650; Uplifts</button>
-              <button type="button" class="f-btn" data-dir="down" onclick="setBenchDirection('down', this)">&#9660; Declines</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. FOUR AT-A-GLANCE KPI CARDS (NO SOURCE LINKS HERE) -->
-        <section aria-label="Quarterly CPM summary highlights">
-          <div class="bench-summary-grid" id="benchSummaryGrid">
-            <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
-            <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
-            <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
-            <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
-          </div>
-        </section>
-
-        <!-- 3. TWO SIDE-BY-SIDE VISUAL CHARTS (NO SOURCE LINKS IN CHARTS) -->
-        <section class="bench-charts-pair" id="benchChartsPair" aria-label="Quarterly CPM trajectory and uplift versus decline charts">
-          <article class="chart-card" id="benchPriceChartCard">
-            <div class="chart-card-head">
-              <h3 class="sec-lbl" id="benchPriceCardTitle">Verified Dollar CPMs (Q1 &ndash; Q3)</h3>
-              <span class="sec-sub" id="benchPriceCardSub">Buyer spend (solid) vs publisher exchange (dashed)</span>
-            </div>
-            <p class="chart-meaning" id="benchPriceCardMeaning"><strong>What this shows:</strong> Verified dollar CPMs where Q1&ndash;Q3 price levels are published. Hover any point for exact period details.</p>
-            <div class="chart-svg-wrap" id="benchPriceChartWrap"></div>
-          </article>
-
-          <article class="chart-card" id="benchVariationChartCard">
-            <div class="chart-card-head">
-              <h3 class="sec-lbl" id="benchVarCardTitle">Uplifts vs Declines &amp; Q4 Outlook (%)</h3>
-              <span class="sec-sub" id="benchVarCardSub">Green = uplift &middot; Red = decline &middot; Amber = forecast</span>
-            </div>
-            <p class="chart-meaning" id="benchVarCardMeaning"><strong>What this shows:</strong> Which ad channels rose vs dropped across Q1&ndash;Q3, alongside the seasonal Q4 forecast estimate.</p>
-            <div class="chart-svg-wrap" id="benchVariationChartWrap"></div>
-          </article>
-        </section>
-
-        <!-- 4. UNIFIED QUARTERLY BENCHMARK MATRIX (ZERO EMBEDDED URLS) -->
-        <section class="bench-matrix-card" aria-label="Quarterly CPM variation matrix">
-          <div class="section-hdr" style="margin-bottom:var(--space-2)">
+        <div class="exec-dark-shell">
+          <!-- 1. SECTION HEADER + CLEAN SOURCES (20) BUTTON -->
+          <div class="exec-header-bar">
             <div>
-              <h3 class="sec-lbl" id="benchMatrixHeading">Channel-by-Channel Quarterly Comparison (Q1 &ndash; Q4)</h3>
-              <p class="sec-sub" id="benchMatrixSub">Compare your own quarterly CPM trend against verified market benchmarks below. Exact source attribution is listed in the Sources section at the bottom.</p>
+              <h2 class="exec-title" id="benchTopTitle">2026 Industry Trends &amp; Quarterly Comparison</h2>
+              <p class="exec-sub-metrics" id="benchRolloverNote">Numbers-only executive metrics &middot; Q1&ndash;Q3 actuals &middot; Q4 forecast</p>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-              <span class="status-badge status-neutral" id="benchQuarterStatusBadge">Q1&ndash;Q3 Verified &middot; Q4 Forecast</span>
-              <span class="status-badge status-info" id="benchLastAutoRun">Auto-check: Scheduled 8:00 AM daily</span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="exec-badge neutral" id="benchLastAutoRun">Audit: 2026-12-04</span>
+              <button type="button" class="exec-sources-btn" id="sourcesModalBtn" onclick="openSourcesModal()" aria-haspopup="dialog" aria-controls="sourcesModal">
+                <span>Sources (<span id="sourcesCountLbl">20</span>)</span><span>&#8599;</span>
+              </button>
             </div>
           </div>
-          <div class="audit-table-wrap">
-            <table class="bench-matrix-table" id="benchMatrixTable">
-              <thead id="benchMatrixHead">
-                <tr>
-                  <th>Channel / Segment</th>
-                  <th data-col-q="Q1">Q1</th>
-                  <th data-col-q="Q2">Q2</th>
-                  <th data-col-q="Q3">Q3</th>
-                  <th>Variation (QoQ / YoY)</th>
-                  <th>Direction</th>
-                  <th data-col-q="Q4">Q4 Forecast</th>
-                </tr>
-              </thead>
-              <tbody id="benchMatrixBody">
-                <tr><td colspan="7" class="missing-cell">Loading verified benchmark matrix...</td></tr>
-              </tbody>
-            </table>
+
+          <!-- 2. INVENTORY + QUARTER FILTER BARS -->
+          <div class="exec-filter-bars">
+            <div class="exec-pill-row" id="execInvNav" role="group" aria-label="Filter by inventory format">
+              <span class="exec-pill-label">Inventory</span>
+              <button type="button" class="exec-pill active" data-inv="ALL" onclick="setBenchInventory('ALL', this)">All</button>
+              <button type="button" class="exec-pill" data-inv="ctv" onclick="setBenchInventory('ctv', this)">CTV</button>
+              <button type="button" class="exec-pill" data-inv="mobile_in_app" onclick="setBenchInventory('mobile_in_app', this)">Mobile In-App</button>
+              <button type="button" class="exec-pill" data-inv="mobile_web" onclick="setBenchInventory('mobile_web', this)">Mobile Web</button>
+              <button type="button" class="exec-pill" data-inv="desktop_display" onclick="setBenchInventory('desktop_display', this)">Desktop Display</button>
+              <button type="button" class="exec-pill" data-inv="online_social_video" onclick="setBenchInventory('online_social_video', this)">Online &amp; Social Video</button>
+              <button type="button" class="exec-pill" data-inv="pdooh_audio" onclick="setBenchInventory('pdooh_audio', this)">pDOOH &amp; Audio</button>
+            </div>
+            <div class="exec-pill-row" id="benchQuarterNav" role="group" aria-label="Filter by quarter">
+              <span class="exec-pill-label">Quarter</span>
+              <button type="button" class="exec-pill active" data-q="ALL" onclick="setBenchQuarter('ALL', this)">All Quarters</button>
+              <button type="button" class="exec-pill" data-q="Q1" onclick="setBenchQuarter('Q1', this)">Q1</button>
+              <button type="button" class="exec-pill" data-q="Q2" onclick="setBenchQuarter('Q2', this)">Q2</button>
+              <button type="button" class="exec-pill" data-q="Q3" onclick="setBenchQuarter('Q3', this)">Q3</button>
+              <button type="button" class="exec-pill" data-q="Q4" onclick="setBenchQuarter('Q4', this)">Q4 Forecast</button>
+            </div>
           </div>
-        </section>
 
-        <!-- 5. ALL SOURCE LINKS, Q4 OUTLOOK METHODOLOGY, GAPS & DOWNLOADS (BOTTOM OF PAGE ONLY) -->
-        <section id="bottomSourcesSection" class="bottom-sources-section" aria-label="Sources, Q4 forecast methodology, disagreements, and exports">
-          <h2 class="sec-lbl" style="margin-bottom:var(--space-2)">Sources, Q4 Forecast Notes &amp; Methodology</h2>
-          <p class="sec-sub" style="margin-bottom:var(--space-3)">Every verified figure above traces directly to the published sources below. Source links live exclusively in this bottom section so benchmark charts and tables remain clean for presentations.</p>
+          <!-- 3. TOP 4 EXECUTIVE KPI CARDS (NUMBERS ONLY) -->
+          <section aria-label="Executive KPI highlights">
+            <div class="exec-kpi-grid" id="benchSummaryGrid">
+              <div class="exec-kpi-card"><span class="exec-kpi-lbl">Loading...</span></div>
+              <div class="exec-kpi-card"><span class="exec-kpi-lbl">Loading...</span></div>
+              <div class="exec-kpi-card"><span class="exec-kpi-lbl">Loading...</span></div>
+              <div class="exec-kpi-card"><span class="exec-kpi-lbl">Loading...</span></div>
+            </div>
+          </section>
 
-          <!-- Q4 Seasonal Outlook Detail -->
-          <div id="q4OutlookSection" style="margin-bottom:var(--space-4)">
-            <div class="section-hdr" style="margin-bottom:var(--space-2)">
-              <div>
-                <h3 class="sec-lbl" id="q4Headline">Q4 is still in progress. No October or November figures are verified yet.</h3>
-                <p class="sec-sub" id="forecastMethodText">Q4 estimate = Q3 value &times; seasonal lift from last year's November.</p>
+          <!-- 4. INTERACTIVE MEDIA QUALITY CHART (VIEWABILITY / IVT) + MOMENTUM CHART -->
+          <section class="exec-charts-grid" id="benchChartsPair" aria-label="Media quality and momentum charts">
+            <article class="exec-card" id="qualityChartCard">
+              <div class="exec-card-head">
+                <div>
+                  <h3 class="exec-card-title" id="benchQualityCardTitle">2026 Media Quality by Inventory</h3>
+                  <span class="exec-sub-metrics" id="benchQualityCardSub">Viewability (%) &middot; US IVT Rate (%)</span>
+                </div>
+                <div class="exec-pill-row" id="qualityToggleNav" role="group" aria-label="Toggle quality metric">
+                  <button type="button" class="exec-pill active" data-qmetric="grouped" onclick="setQualityMetric('grouped', this)">Grouped</button>
+                  <button type="button" class="exec-pill" data-qmetric="viewability" onclick="setQualityMetric('viewability', this)">Viewability (%)</button>
+                  <button type="button" class="exec-pill" data-qmetric="ivt" onclick="setQualityMetric('ivt', this)">US IVT Rate (%)</button>
+                </div>
               </div>
-              <span class="status-badge status-warning" id="forecastDisclaimerBadge">Forecast, not a published figure.</span>
+              <div class="chart-svg-wrap" id="benchQualityChartWrap"></div>
+            </article>
+
+            <article class="exec-card" id="momentumChartCard">
+              <div class="exec-card-head">
+                <div>
+                  <h3 class="exec-card-title" id="benchMomentumCardTitle">2026 CPM &amp; Fill Velocity (%)</h3>
+                  <span class="exec-sub-metrics" id="benchMomentumCardSub">YoY % &amp; MoM % Shifts (Emerald = Uplift &middot; Coral = Risk/Decline)</span>
+                </div>
+                <span class="exec-badge neutral" id="benchQuarterStatusBadge">All Quarters</span>
+              </div>
+              <div class="chart-svg-wrap" id="benchMomentumChartWrap"></div>
+            </article>
+          </section>
+
+          <!-- 5. NUMBERS-ONLY QUARTERLY MATRIX -->
+          <section class="exec-card" aria-label="Quarterly inventory comparison matrix">
+            <div class="exec-card-head">
+              <div>
+                <h3 class="exec-card-title" id="benchMatrixHeading">2026 Inventory Comparison (Q1 &ndash; Q4 Forecast)</h3>
+                <span class="exec-sub-metrics" id="benchMatrixSub">Crisp figures only &middot; Hover charts or click Sources (20) above for report citations</span>
+              </div>
             </div>
-            <p class="sec-sub" id="q4ForecastDetailNote"></p>
-          </div>
-
-          <!-- Disagreements & Missing -->
-          <div id="disagreementsSection" class="disagree-box" aria-label="Where sources disagree">
-            <h3 class="sec-lbl" style="margin-bottom:var(--space-2)">Where Sources Disagree &amp; Market Context</h3>
-            <div id="disagreementsBody"></div>
-          </div>
-
-          <div id="missingDataSection" class="missing-box" aria-label="What is still missing">
-            <h3 class="sec-lbl" style="margin-bottom:var(--space-1)">Unverified Quarter Gaps (Never Invented)</h3>
-            <p class="sec-sub">Missing periods are marked "Not published" above and will populate here once reports release:</p>
-            <ul class="missing-list" id="missingList"></ul>
-          </div>
-
-          <!-- Complete Sources Attribution Table -->
-          <div style="margin-bottom:var(--space-4)">
-            <h3 class="sec-lbl" style="margin-bottom:var(--space-2)">Sources Used For These Benchmarks</h3>
-            <div class="audit-table-wrap">
-              <table class="audit-table">
-                <thead>
-                  <tr><th>Channel / Item</th><th>Source</th><th>Date</th><th>Scope</th></tr>
+            <div class="exec-matrix-wrap">
+              <table class="exec-matrix-table" id="benchMatrixTable">
+                <thead id="benchMatrixHead">
+                  <tr>
+                    <th>Inventory</th>
+                    <th>Q1 2026</th>
+                    <th>Q2 2026</th>
+                    <th>Q3 2026</th>
+                    <th>Q4 2026 Forecast</th>
+                    <th>Signal</th>
+                  </tr>
                 </thead>
-                <tbody id="bottomSourcesTableBody"></tbody>
+                <tbody id="benchMatrixBody">
+                  <tr><td colspan="6" style="color:#94a3b8;padding:16px">Loading 2026 inventory benchmarks...</td></tr>
+                </tbody>
               </table>
             </div>
-          </div>
+          </section>
 
-          <!-- Operational Notes (Live Prebid + Safari/Firefox Cookies + Floor Advice) -->
-          <div style="margin-bottom:var(--space-3);font-size:var(--text-sm);color:var(--text-secondary)">
-            <p id="cookieFactText" style="margin-bottom:4px"></p>
-            <p id="floorPolicyText" style="margin-bottom:4px"></p>
-            <p>Prebid.js latest official release (live GitHub API): <strong id="prebidLatestLbl">Checking...</strong></p>
-          </div>
-
-          <!-- Get the Data -->
-          <div id="getDataSection" class="get-data-row" style="margin-bottom:0" aria-label="Get the chart data">
-            <div class="get-data-actions">
+          <!-- 6. COMPACT EXPORT STRIP (NO LONG FOOTER URL DUMP) -->
+          <div class="exec-footer-strip" id="getDataSection">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
               <button type="button" class="btn-primary" onclick="downloadExport('all','csv')">Download CSV</button>
               <button type="button" class="btn-secondary" onclick="downloadExport('all','json')">Download JSON</button>
-              <a href="data/industry_trends.json" target="_blank" rel="noopener">data/industry_trends.json</a>
-              <a href="data/validation_report.csv" target="_blank" rel="noopener">Validation Report (CSV)</a>
-              <a href="docs/ADMAX_INTELLIGENCE_OVERVIEW.md" target="_blank" rel="noopener">System Guide &amp; Accuracy Doc</a>
-              <a href="data/README.md" target="_blank" rel="noopener">Data dictionary (data/README.md)</a>
+              <button type="button" class="exec-sources-btn" style="padding:5px 10px;font-size:12px" onclick="openSourcesModal()">View All Sources (20)</button>
             </div>
-            <span class="sec-sub" id="dataLastUpdatedNote">Last updated 2026-12-03.</span>
+            <span id="dataLastUpdatedNote">Data as of 2026-12-04 &middot; Daily 8:00 AM UTC Auto-Check</span>
           </div>
-        </section>
+        </div>
       </section>
 
       <footer class="site-footer" aria-label="Site footer links">
@@ -370,12 +336,26 @@
   </div>
 </div>
 
+<div id="sourcesModal" class="news-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sourcesModalTitle" onclick="if (event.target === this) closeSourcesModal()">
+  <div class="news-modal-card" style="max-width:780px">
+    <div class="section-hdr" style="margin-bottom:0">
+      <div>
+        <h2 id="sourcesModalTitle" style="font-family:var(--font-display);font-size:20px;line-height:1.3">2026 Industry Benchmarks — Verified Sources (<span id="sourcesModalCount">20</span>)</h2>
+        <p class="sec-sub">Click any report title below to open the primary publication in a new tab.</p>
+      </div>
+      <button type="button" class="btn-secondary" onclick="closeSourcesModal()" aria-label="Close sources modal">Close</button>
+    </div>
+    <ol class="sources-modal-list" id="sourcesModalList"></ol>
+  </div>
+</div>
+
 <script>
 const HOSTNAME = (window.location && window.location.hostname) || '';
 const PROTO = (window.location && window.location.protocol) || '';
 let API = 'https://admax-adtech-agent.onrender.com/api';
 
 let TRENDS_DATA = { data_as_of: '2026-12-03', records: [] };
+let INVENTORY_BENCH_DATA = { data_as_of: '2026-12-04', kpis: [], inventories: [], quality_chart: { viewability: [], ivt: [] }, sources: [] };
 let SEASONALITY_DATA = { channels: [], method: '', disclaimer: '' };
 let SOURCES_DATA = { sources: [] };
 let METRICS_DATA = null;
@@ -387,6 +367,8 @@ let lastHealthSourceNote = '';
 
 let activeMainTab = 'updates';
 let activeBenchQuarter = 'ALL';
+let activeBenchInventory = 'ALL';
+let activeQualityMetric = 'grouped';
 let activeBenchDir = 'ALL';
 let showSavedOnly = false;
 let didAutoDailyRefresh = false;
@@ -623,46 +605,53 @@ function formatTrendCitation(rec) {
 }
 
 function buildExportDataset(mode) {
-  const trendList = TRENDS_DATA.records || [];
   const rows = [];
-
-  trendList.forEach(r => {
-    rows.push({
-      id: r.id,
-      section: r.id === 'ttd_quarterly_revenue' ? 'the_trade_desk_revenue' : 'industry_trends',
-      channel: r.channel,
-      metric: r.metric,
-      value: r.display_value,
-      unit: r.unit,
-      period: (r.quarters || []).join('/'),
-      change: r.change,
-      change_basis: r.change_basis,
-      type: r.type,
-      source: r.source,
-      source_url: r.source_url || '',
-      source_date: r.source_date,
-      scope: r.scope
+  const invList = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.inventories)) ? INVENTORY_BENCH_DATA.inventories : [];
+  invList.forEach(inv => {
+    ['q1', 'q2', 'q3', 'q4'].forEach(qk => {
+      const items = inv[qk] || [];
+      items.forEach((chip, idx) => {
+        rows.push({
+          id: `${inv.id}_${qk}_${idx + 1}`,
+          section: 'inventory_benchmarks_2026',
+          channel: inv.name,
+          metric: chip.m,
+          value: chip.v,
+          unit: qk.toUpperCase(),
+          period: qk === 'q4' ? 'Q4 2026 Forecast' : `${qk.toUpperCase()} 2026`,
+          change: inv.headline_metric || '',
+          change_basis: inv.tag || '',
+          type: chip.t === 'forecast' ? 'forecast' : (chip.t || 'actual'),
+          source: 'AdMax 2026 Inventory Benchmarks (20 Sources)',
+          source_url: '',
+          source_date: INVENTORY_BENCH_DATA.data_as_of || '2026-12-04',
+          scope: inv.dir_label || ''
+        });
+      });
     });
   });
 
-  FORECAST_ROWS.forEach(fr => {
-    rows.push({
-      id: fr.id,
-      section: 'q4_2026_outlook',
-      channel: fr.channel,
-      metric: fr.metric,
-      value: fr.display_value,
-      unit: fr.unit,
-      period: fr.period,
-      change: fr.base_pct !== null && fr.base_pct !== undefined ? `Forecast +${fr.base_pct}% base` : fr.base_label,
-      change_basis: 'Q4 estimate vs Q3 base (Assumption)',
-      type: fr.type === 'forecast' ? 'forecast' : fr.type,
-      source: fr.source,
-      source_url: fr.source_url,
-      source_date: fr.source_date,
-      scope: fr.scope
+  if (mode === 'all') {
+    const trendList = TRENDS_DATA.records || [];
+    trendList.forEach(r => {
+      rows.push({
+        id: r.id,
+        section: r.id === 'ttd_quarterly_revenue' ? 'the_trade_desk_revenue' : 'industry_trends',
+        channel: r.channel,
+        metric: r.metric,
+        value: r.display_value,
+        unit: r.unit,
+        period: (r.quarters || []).join('/'),
+        change: r.change,
+        change_basis: r.change_basis,
+        type: r.type,
+        source: r.source,
+        source_url: r.source_url || '',
+        source_date: r.source_date,
+        scope: r.scope
+      });
     });
-  });
+  }
   return rows;
 }
 
@@ -742,7 +731,7 @@ function getQuarterContext(now) {
   const y = d.getFullYear();
   const m = d.getMonth();
   const currentQ = Math.floor(m / 3) + 1;
-  const refDateStr = (TRENDS_DATA && TRENDS_DATA.data_as_of) ? TRENDS_DATA.data_as_of : '2026-12-03';
+  const refDateStr = (INVENTORY_BENCH_DATA && INVENTORY_BENCH_DATA.data_as_of) || (TRENDS_DATA && TRENDS_DATA.data_as_of) || '2026-12-04';
   const refYear = parseInt(refDateStr.slice(0, 4), 10) || 2026;
   const rolledPastYear = y > refYear;
   return {
@@ -750,689 +739,363 @@ function getQuarterContext(now) {
     refYear,
     currentQ,
     rolledPastYear,
-    q4StateLabel: rolledPastYear ? `Q4 ${refYear} Closed (Awaiting Final Release)` : `Q4 ${refYear} In Progress (Forecast)`,
-    badgeLabel: rolledPastYear
-      ? `Auto-rolled to Q${currentQ} ${y} · Historical Q1–Q3 Verified`
-      : `Q1–Q3 ${refYear} Verified · Q4 Forecast`,
-    rolloverSummary: rolledPastYear
-      ? `Quarter window auto-rolled into Q${currentQ} ${y} after Q4 ${refYear} ended. Q1–Q3 ${refYear} verified variations stay locked until new annual releases arrive. Source links live at the bottom.`
-      : `Q1–Q3 ${refYear} verified CPMs & variations · Q4 ${refYear} seasonal forecast · Auto-updates after Q4 closes. All source links live at the bottom of the page.`
+    badgeLabel: rolledPastYear ? `Q${currentQ} ${y} Rollover · 2026 Archive` : `2026 Q1–Q4 Forecast`,
+    q4StateLabel: rolledPastYear ? `Q4 ${refYear} Closed` : `Q4 ${refYear} Forecast`
   };
+}
+
+function setBenchInventory(inv, btn) {
+  activeBenchInventory = inv || 'ALL';
+  document.querySelectorAll('#execInvNav .exec-pill').forEach(b => {
+    const isMatch = btn ? (b === btn) : (b.getAttribute('data-inv') === activeBenchInventory);
+    b.classList.toggle('active', isMatch);
+  });
+  renderIndustryBenchmarks();
 }
 
 function setBenchQuarter(q, btn) {
   activeBenchQuarter = q || 'ALL';
-  document.querySelectorAll('#benchQuarterNav .f-btn').forEach(b => b.classList.toggle('active', b === btn));
-  renderIndustryBenchmarks();
-}
-
-function setBenchDirection(dir, btn) {
-  activeBenchDir = dir || 'ALL';
-  document.querySelectorAll('#benchDirNav .f-btn').forEach(b => b.classList.toggle('active', b === btn));
-  renderIndustryBenchmarks();
-}
-
-function buildBenchmarkMatrixData() {
-  const recs = {};
-  (TRENDS_DATA.records || []).forEach(r => { recs[r.id] = r; });
-
-  const ctvB = recs.ana_ctv_cpm;
-  const ctvT = recs.ana_ctv_truecpm;
-  const ctvP = recs.ctv_publisher_cpm;
-  const upf = recs.upfront_ctv;
-  const appQ3 = recs.singular_app_q3;
-  const appQ2 = recs.singular_app_q2;
-  const mobDesk = recs.databeat_mobile_desktop_jun2026;
-  const inApp = recs.databeat_in_app_growth;
-  const disp = recs.adroll_display_prospecting;
-  const overallYoy = recs.databeat_overall_yoy;
-  const anaQ1 = recs.ana_q4_2025_to_q1_2026;
-  const dispForecast = FORECAST_ROWS.find(f => f.channel_key === 'display_prospecting' && f.type === 'forecast');
-
-  const rows = [];
-
-  if (ctvB) {
-    const q2 = ctvB.series_usd?.Q2 ?? 19.97;
-    const q3 = ctvB.series_usd?.Q3 ?? 20.37;
-    const diff = q3 - q2;
-    const pct = ((diff / q2) * 100);
-    rows.push({
-      id: 'ctv_std',
-      channel: 'CTV (Buyer Side — Standard)',
-      q1: { text: 'Not published', missing: true },
-      q2: { text: `$${q2.toFixed(2)}`, missing: false },
-      q3: { text: `$${q3.toFixed(2)}`, missing: false },
-      variation: `+$${diff.toFixed(2)} (+${pct.toFixed(1)}% Q2→Q3)`,
-      pct,
-      dir: 'up',
-      dirLabel: '▲ Uplift',
-      q4: { text: 'Awaiting Q4 release', isForecast: false, missing: true },
-      quartersWithData: ['Q2', 'Q3']
-    });
-  }
-
-  if (ctvT) {
-    const q2 = ctvT.series_usd?.Q2 ?? 26.97;
-    const q3 = ctvT.series_usd?.Q3 ?? 32.26;
-    const diff = q3 - q2;
-    const pct = ((diff / q2) * 100);
-    rows.push({
-      id: 'ctv_true',
-      channel: 'CTV (Buyer — Quality TrueCPM)',
-      q1: { text: 'Not published', missing: true },
-      q2: { text: `$${q2.toFixed(2)}`, missing: false },
-      q3: { text: `$${q3.toFixed(2)}`, missing: false },
-      variation: `+$${diff.toFixed(2)} (+${pct.toFixed(1)}% Q2→Q3)`,
-      pct,
-      dir: 'up',
-      dirLabel: '▲ Uplift',
-      q4: { text: 'Awaiting Q4 release', isForecast: false, missing: true },
-      quartersWithData: ['Q2', 'Q3']
-    });
-  }
-
-  if (ctvP) {
-    const apr = ctvP.periods?.['Apr 2026'] ?? 4.68;
-    const jun = ctvP.periods?.['Jun 2026'] ?? 5.74;
-    const diff = jun - apr;
-    const pct = ((diff / apr) * 100);
-    rows.push({
-      id: 'ctv_pub',
-      channel: 'CTV (Publisher Exchange Floor)',
-      q1: { text: 'Not published', missing: true },
-      q2: { text: `$${apr.toFixed(2)} (Apr) → $${jun.toFixed(2)} (Jun)`, missing: false },
-      q3: { text: 'Not published', missing: true },
-      variation: `+$${diff.toFixed(2)} (+${pct.toFixed(1)}% Apr→Jun)`,
-      pct,
-      dir: 'up',
-      dirLabel: '▲ Uplift',
-      q4: { text: 'Awaiting Q4 release', isForecast: false, missing: true },
-      quartersWithData: ['Q2']
-    });
-  }
-
-  if (appQ3) {
-    const q3 = appQ3.series_usd?.Q3 ?? 2.86;
-    const q3qoq = appQ3.periods?.['Q3 vs Q2 Global'] ?? 13.00;
-    const iosQ2 = appQ2?.periods?.['Q2 vs Q1 iOS'];
-    const andQ2 = appQ2?.periods?.['Q2 vs Q1 Android'];
-    rows.push({
-      id: 'mobile_app',
-      channel: 'Mobile App (Buyer Blend)',
-      q1: { text: 'Not published ($)', missing: true },
-      q2: { text: (iosQ2 !== undefined && andQ2 !== undefined) ? `iOS ${iosQ2}% / And. +${andQ2}% QoQ` : 'Not published ($)', missing: iosQ2 === undefined },
-      q3: { text: `$${q3.toFixed(2)}`, missing: false },
-      variation: `+${q3qoq.toFixed(1)}% Q2→Q3 (iOS +${appQ3.periods?.['Q3 vs Q2 iOS'] ?? 21.36}% / And. +${appQ3.periods?.['Q3 vs Q2 Android'] ?? 7.84}%)`,
-      pct: q3qoq,
-      dir: 'up',
-      dirLabel: '▲ Uplift',
-      q4: { text: 'Awaiting Q4 release', isForecast: false, missing: true },
-      quartersWithData: ['Q2', 'Q3']
-    });
-  }
-
-  if (inApp) {
-    const g = inApp.periods?.['Jun 2026 YoY'] ?? 50.4;
-    rows.push({
-      id: 'in_app',
-      channel: 'In-App Programmatic (US Index)',
-      q1: { text: 'Not published ($)', missing: true },
-      q2: { text: `+${g}% YoY (Jun)`, missing: false },
-      q3: { text: 'Not published ($)', missing: true },
-      variation: `+${g}% YoY (growth rate only)`,
-      pct: g,
-      dir: 'up',
-      dirLabel: '▲ Uplift',
-      q4: { text: 'Awaiting Q4 release', isForecast: false, missing: true },
-      quartersWithData: ['Q2']
-    });
-  }
-
-  if (overallYoy) {
-    const jan = overallYoy.periods?.['Jan 2026 YoY'] ?? 23.6;
-    const mar = overallYoy.periods?.['Mar 2026 YoY'] ?? 38.6;
-    const apr = overallYoy.periods?.['Apr 2026 YoY'] ?? 33.9;
-    const jun = overallYoy.periods?.['Jun 2026 YoY (PPC Land / Playwire)'] ?? 51.0;
-    const conflictVal = overallYoy.periods?.['Jun 2026 YoY (MediaPost conflict)'] ?? 24.2;
-    rows.push({
-      id: 'overall_yoy',
-      channel: 'Overall US Programmatic (Supply YoY)',
-      q1: { text: `+${jan}% Jan / +${mar}% Mar YoY`, missing: false },
-      q2: { text: `+${apr}% Apr / +${jun}% Jun YoY*`, missing: false },
-      q3: { text: 'Not published', missing: true },
-      variation: `+${jun}% YoY Jun (Alt source: +${conflictVal}%)`,
-      pct: jun,
-      dir: 'up',
-      dirLabel: '▲ Uplift',
-      q4: { text: 'Awaiting Q4 release', isForecast: false, missing: true },
-      quartersWithData: ['Q1', 'Q2']
-    });
-  }
-
-  if (mobDesk) {
-    const mob = mobDesk.periods?.['Mobile (Jun 2026)'] ?? 1.72;
-    const desk = mobDesk.periods?.['Desktop (Jun 2026)'] ?? 1.77;
-    const spread = mob - desk;
-    const spreadPct = ((spread / desk) * 100);
-    rows.push({
-      id: 'mob_desk',
-      channel: 'Mobile vs Desktop Web (Publisher)',
-      q1: { text: 'Not published', missing: true },
-      q2: { text: `$${mob.toFixed(2)} Mob / $${desk.toFixed(2)} Desk`, missing: false },
-      q3: { text: 'Not published', missing: true },
-      variation: `-$${Math.abs(spread).toFixed(2)} spread (${spreadPct.toFixed(1)}% Mob vs Desk)`,
-      pct: Number(spreadPct.toFixed(1)),
-      dir: 'flat',
-      dirLabel: '→ Parity',
-      q4: { text: 'Awaiting Q4 release', isForecast: false, missing: true },
-      quartersWithData: ['Q2']
-    });
-  }
-
-  if (upf) {
-    const p = upf.periods?.['2026-27 Primetime CPM'] ?? 25.90;
-    const y = upf.periods?.YoY ?? -4.9;
-    rows.push({
-      id: 'upfront_ctv',
-      channel: 'Upfront CTV (Annual Contract)',
-      q1: { text: 'Annual season lock', missing: false },
-      q2: { text: 'Annual season lock', missing: false },
-      q3: { text: `$${p.toFixed(2)}`, missing: false },
-      variation: `${y}% YoY vs prior broadcast season`,
-      pct: y,
-      dir: 'down',
-      dirLabel: '▼ Down',
-      q4: { text: `$${p.toFixed(2)} Locked Annual Rate`, isForecast: false, missing: false },
-      quartersWithData: ['Q1', 'Q2', 'Q3', 'Q4']
-    });
-  }
-
-  if (anaQ1) {
-    const q4p = anaQ1.periods?.['Q4 2025'] ?? 5.55;
-    const q1c = anaQ1.periods?.['Q1 2026'] ?? 4.42;
-    const diff = q1c - q4p;
-    const pct = ((diff / q4p) * 100);
-    rows.push({
-      id: 'prog_q1',
-      channel: 'Programmatic Blend (Q4\'25→Q1 Reset)',
-      q1: { text: `$${q1c.toFixed(2)} (from $${q4p.toFixed(2)} Q4\'25)`, missing: false },
-      q2: { text: 'Not published', missing: true },
-      q3: { text: 'Not published', missing: true },
-      variation: `-$${Math.abs(diff).toFixed(2)} (${pct.toFixed(1)}% Q4\'25→Q1)`,
-      pct: Number(pct.toFixed(1)),
-      dir: 'down',
-      dirLabel: '▼ Down',
-      q4: { text: 'No base figure', isForecast: false, missing: true },
-      quartersWithData: ['Q1']
-    });
-  }
-
-  if (disp) {
-    const janFeb = disp.periods?.['Jan-Feb 2026 YoY'] ?? -11.0;
-    const aprMay = disp.periods?.['Apr-May 2026 YoY'] ?? -48.0;
-    const julSep = disp.periods?.['Jul 1 - Sep 8 2026 YoY'] ?? -45.0;
-    const qoqComp = disp.periods?.['vs Q2 comparable period'] ?? -25.5;
-    const idx = disp.periods?.['Implied Q3 partial index (Q2 = 100)'] ?? 74.5;
-    const fLow = dispForecast ? dispForecast.low_val : 74.5;
-    const fMid = dispForecast ? dispForecast.base_val : 79.0;
-    const fHigh = dispForecast ? dispForecast.high_val : 83.4;
-    const fPct = dispForecast ? dispForecast.base_pct : 6;
-    rows.push({
-      id: 'display_prospecting',
-      channel: 'Display Prospecting (Buyer Index)',
-      q1: { text: `${janFeb}% YoY (Jan–Feb)`, missing: false },
-      q2: { text: `${aprMay}% YoY (Apr–May)`, missing: false },
-      q3: { text: `Idx ${idx} (Q2=100) · ${julSep}% YoY`, missing: false },
-      variation: `${qoqComp}% Q2→Q3 · ${julSep}% YoY`,
-      pct: qoqComp,
-      dir: 'down',
-      dirLabel: '▼ Down',
-      q4: { text: `Idx ${fMid} (+${fPct}%, band ${fLow}–${fHigh}) · Forecast`, isForecast: true, missing: false },
-      quartersWithData: ['Q1', 'Q2', 'Q3', 'Q4']
-    });
-  }
-
-  rows.push({
-    id: 'video_open',
-    channel: 'Video (Open Programmatic Web)',
-    q1: { text: 'Not published ($)', missing: true },
-    q2: { text: 'Not published ($)', missing: true },
-    q3: { text: 'Not published ($)', missing: true },
-    variation: 'No verified Q1–Q3 dollar series',
-    pct: null,
-    dir: 'flat',
-    dirLabel: 'No data',
-    q4: { text: 'No base figure', isForecast: false, missing: true },
-    quartersWithData: []
+  document.querySelectorAll('#benchQuarterNav .exec-pill').forEach(b => {
+    const isMatch = btn ? (b === btn) : (b.getAttribute('data-q') === activeBenchQuarter);
+    b.classList.toggle('active', isMatch);
   });
-
-  return rows;
+  renderIndustryBenchmarks();
 }
 
-function renderBenchTopAndSummary(qCtx, rows) {
-  const titleEl = document.getElementById('benchTopTitle');
-  const noteEl = document.getElementById('benchRolloverNote');
-  const badgeEl = document.getElementById('benchQuarterStatusBadge');
-  const runEl = document.getElementById('benchLastAutoRun');
-  const qScopeTxt = activeBenchQuarter === 'ALL'
-    ? `All Quarters (${qCtx.refYear})`
-    : activeBenchQuarter === 'Q4'
-      ? `Q4 ${qCtx.refYear} Outlook Only`
-      : `${activeBenchQuarter} ${qCtx.refYear} Only`;
+function setQualityMetric(metric, btn) {
+  activeQualityMetric = metric || 'grouped';
+  document.querySelectorAll('#qualityToggleNav .exec-pill').forEach(b => {
+    const isMatch = btn ? (b === btn) : (b.getAttribute('data-qmetric') === activeQualityMetric);
+    b.classList.toggle('active', isMatch);
+  });
+  renderQualityChart();
+}
 
-  if (titleEl) titleEl.textContent = `Quarterly Industry CPM Benchmarks (${qCtx.refYear}) · ${qScopeTxt}`;
-  if (noteEl) {
-    noteEl.textContent = activeBenchQuarter === 'ALL'
-      ? qCtx.rolloverSummary
-      : `Viewing ${qScopeTxt} exclusively across cards, charts, and table. Click "All Quarters" for full Q1–Q4 comparison. All source links live at the bottom.`;
+function openSourcesModal() {
+  const modal = document.getElementById('sourcesModal');
+  const listEl = document.getElementById('sourcesModalList');
+  const countEl = document.getElementById('sourcesModalCount');
+  const btnCountEl = document.getElementById('sourcesCountLbl');
+  const sources = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.sources)) ? INVENTORY_BENCH_DATA.sources : [];
+  if (countEl) countEl.textContent = String(sources.length);
+  if (btnCountEl) btnCountEl.textContent = String(sources.length);
+  if (listEl) {
+    listEl.innerHTML = sources.map(s =>
+      `<li><a href="${escapeHtmlSafe(s.url)}" target="_blank" rel="noopener">${escapeHtmlSafe(s.title)} &#8599;</a></li>`
+    ).join('');
   }
-  if (badgeEl) badgeEl.textContent = activeBenchQuarter === 'ALL' ? qCtx.badgeLabel : `${qScopeTxt} Active`;
-  if (runEl) {
-    const latestLog = Array.isArray(FORECAST_LOG) && FORECAST_LOG.length ? FORECAST_LOG[FORECAST_LOG.length - 1] : null;
-    runEl.textContent = latestLog && latestLog.logged_at
-      ? `Last auto-check: ${latestLog.logged_at} (Daily 8:00 AM)`
-      : `Auto-check: Scheduled 8:00 AM daily (${qCtx.refYear})`;
-  }
+  if (modal) modal.classList.add('open');
+}
 
+function closeSourcesModal() {
+  const modal = document.getElementById('sourcesModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function toneToBadge(tone) {
+  if (tone === 'up') return { cls: 'up', txt: '▲ Positive' };
+  if (tone === 'down') return { cls: 'down', txt: '▼ Alert' };
+  if (tone === 'warn') return { cls: 'warn', txt: '◆ Watch' };
+  if (tone === 'forecast') return { cls: 'forecast', txt: '◇ Forecast' };
+  return { cls: 'neutral', txt: '• Metric' };
+}
+
+function renderExecKpis(inventories) {
   const grid = document.getElementById('benchSummaryGrid');
   if (!grid) return;
 
-  const rInApp = rows.find(r => r.id === 'in_app');
-  const rCtvStd = rows.find(r => r.id === 'ctv_std');
-  const rCtvTrue = rows.find(r => r.id === 'ctv_true');
-  const rDisp = rows.find(r => r.id === 'display_prospecting');
-
+  const baseKpis = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.kpis)) ? INVENTORY_BENCH_DATA.kpis : [];
   let cards = [];
-  if (activeBenchQuarter === 'Q1') {
-    cards = [
-      { cls: 'is-down', kicker: 'Q1 Programmatic Blend', val: '$4.42', label: 'Dropped -$1.13 (-20.4%) from Q4 2025 ($5.55) seasonal peak', badge: '▼ Q1 Reset' },
-      { cls: 'is-up', kicker: 'Q1 Supply Index Growth', val: '+38.6% YoY', label: 'March 2026 YoY gain (following +23.6% YoY in January 2026)', badge: '▲ Q1 Uplift' },
-      { cls: 'is-down', kicker: 'Q1 Display Prospecting', val: '-11.0% YoY', label: 'Jan–Feb 2026 web display prospecting vs prior year', badge: '▼ Going Down' },
-      { cls: 'is-down', kicker: 'Jan Seasonal MoM Drop', val: '-32.5% MoM', label: 'Display dipped -36.6% and Video -27.4% in January reset', badge: '▼ Jan Reset' }
-    ];
-  } else if (activeBenchQuarter === 'Q2') {
-    cards = [
-      { cls: 'is-up', kicker: 'Q2 In-App Programmatic', val: '+50.4% YoY', label: 'Strongest June Q2 uplift · Overall US supply +51.0% YoY*', badge: '▲ Q2 Uplift' },
-      { cls: 'is-up', kicker: 'Q2 CTV Standard & TrueCPM', val: '$19.97 · $26.97', label: 'Buyer panel Q2 rates · Publisher CTV Apr $4.68 → Jun $5.74 (+22.7%)', badge: '▲ Q2 Prices' },
-      { cls: 'is-flat', kicker: 'Q2 Mobile vs Desktop (Jun)', val: '$1.72 vs $1.77', label: 'Publisher web parity in June (-$0.05 spread / -2.8%)', badge: '→ Parity' },
-      { cls: 'is-down', kicker: 'Q2 Display Prospecting', val: '-48.0% YoY', label: 'Apr–May 2026 steepest display prospecting drop vs 2025', badge: '▼ Going Down' }
-    ];
-  } else if (activeBenchQuarter === 'Q3') {
-    cards = [
-      { cls: 'is-up', kicker: 'Q3 CTV TrueCPM (Buyer)', val: '$32.26', label: 'Rose +$5.29 (+19.6% QoQ) · Standard CTV reached $20.37 (+2.0%)', badge: '▲ Q3 Uplift' },
-      { cls: 'is-up', kicker: 'Q3 Mobile App (Buyer)', val: '$2.86', label: 'Up +13.0% Q2→Q3 globally (iOS +21.4% · Android +7.8%)', badge: '▲ Q3 Uplift' },
-      { cls: 'is-down', kicker: 'Q3 Upfront CTV Contracts', val: '$25.90', label: '2026–27 Primetime annual rate down -4.9% YoY', badge: '▼ -4.9% YoY' },
-      { cls: 'is-down', kicker: 'Q3 Display Prospecting', val: 'Idx 74.5 (-45% YoY)', label: 'Down -25.5% vs Q2 comparable and -45.0% YoY (Jul 1–Sep 8)', badge: '▼ Going Down' }
-    ];
-  } else if (activeBenchQuarter === 'Q4') {
-    cards = [
-      { cls: 'is-forecast', kicker: qCtx.q4StateLabel, val: 'Not published', label: 'No October or November 2026 actual CPMs are published yet', badge: 'Awaiting Data' },
-      { cls: 'is-forecast', kicker: 'Display Q4 Base Forecast', val: 'Index 79.0 (+6%)', label: 'Derived from Q3 partial base 74.5 × DataBeat Nov seasonal lift', badge: 'Forecast Only' },
-      { cls: 'is-forecast', kicker: 'Display Q4 Scenario Range', val: '74.5 – 83.4', label: 'Low: 74.5 (0%) · Base: 79.0 (+6%) · High: 83.4 (+12%)', badge: 'Seasonal Band' },
-      { cls: 'is-flat', kicker: 'Q4 Locked Annual Upfront', val: '$25.90', label: 'Annual 2026–27 Upfront CTV contracts stay locked at $25.90', badge: 'Annual Rate' }
-    ];
+
+  if (activeBenchInventory === 'ALL' && activeBenchQuarter === 'ALL' && baseKpis.length) {
+    cards = baseKpis.slice(0, 4).map(k => ({
+      tone: k.tone || 'up',
+      label: `${k.label} (${k.unit || ''})`.replace(/\(\)$/, '').trim(),
+      value: k.value,
+      sub: k.sub || k.source || '',
+      badge: k.tone === 'down' ? '▼ IVT Alert' : '▲ Verified'
+    }));
   } else {
-    cards = [
-      {
-        cls: 'is-up',
-        kicker: 'Strongest Uplift',
-        val: rInApp ? `+${rInApp.pct.toFixed(1)}% YoY` : '+50.4% YoY',
-        label: 'In-App Programmatic (Jun) · Mobile App +13.0% to $2.86 (Q3)',
-        badge: '▲ Market Uplift'
-      },
-      {
-        cls: 'is-up',
-        kicker: 'CTV Price Uplift (Q2 → Q3)',
-        val: rCtvStd ? `${rCtvStd.q2.text} → ${rCtvStd.q3.text}` : '$19.97 → $20.37',
-        label: rCtvTrue ? `Standard +2.0% QoQ · Quality TrueCPM +19.6% to ${rCtvTrue.q3.text}` : 'Verified ANA buyer panel (102 marketers)',
-        badge: '▲ Steady Climb'
-      },
-      {
-        cls: 'is-down',
-        kicker: 'Sharpest Decline',
-        val: rDisp ? `${rDisp.pct.toFixed(1)}% vs Q2` : '-25.5% vs Q2',
-        label: 'Display Prospecting fell -45.0% YoY in Jul–Sep; Upfront CTV dipped -4.9% YoY',
-        badge: '▼ Going Down'
-      },
-      {
-        cls: 'is-forecast',
-        kicker: qCtx.q4StateLabel,
-        val: '+6.0% Base Lift',
-        label: 'Display Q4 estimate: Index 79.0 (range 74.5–83.4) from DataBeat Nov seasonal lift',
-        badge: 'Forecast, not published'
-      }
-    ];
-  }
+    const qKey = activeBenchQuarter === 'ALL' ? 'q4' : activeBenchQuarter.toLowerCase();
+    const qBadgeTxt = activeBenchQuarter === 'ALL' ? 'Q4 / Headline' : (activeBenchQuarter === 'Q4' ? 'Q4 Forecast' : `${activeBenchQuarter} Actual`);
+    const filteredInvs = activeBenchInventory === 'ALL'
+      ? inventories
+      : inventories.filter(i => i.id === activeBenchInventory);
 
-  grid.innerHTML = cards.map(c => `
-    <article class="bench-kpi-card ${c.cls}">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-        <span class="sec-sub" style="font-weight:700">${escapeHtmlSafe(c.kicker)}</span>
-        <span class="dir-pill ${c.cls === 'is-up' ? 'up' : c.cls === 'is-down' ? 'down' : c.cls === 'is-flat' ? 'flat' : 'forecast'}">${escapeHtmlSafe(c.badge)}</span>
-      </div>
-      <div class="headline-num">${escapeHtmlSafe(c.val)}</div>
-      <p class="headline-sentence">${escapeHtmlSafe(c.label)}</p>
-    </article>`).join('');
-}
-
-function buildDivBarSvg(barItems, ariaLabel, refYear) {
-  const W = 560, rowH = 24, padT = 18, padB = 26, padL = 178, padR = 54;
-  const H = padT + barItems.length * rowH + padB;
-  const minP = -62, maxP = 68;
-  const xOf = (v) => padL + ((v - minP) / (maxP - minP)) * (W - padL - padR);
-  const xZero = xOf(0);
-
-  let svg = `<line x1="${xZero.toFixed(1)}" y1="${padT - 4}" x2="${xZero.toFixed(1)}" y2="${H - padB}" stroke="var(--text-primary)" stroke-width="1.4"/>`;
-  [-40, -20, 0, 20, 40].forEach(tick => {
-    const xx = xOf(tick).toFixed(1);
-    if (tick !== 0) svg += `<line x1="${xx}" y1="${padT - 4}" x2="${xx}" y2="${H - padB}" stroke="var(--border-subtle)" stroke-width="1"/>`;
-    svg += `<text x="${xx}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--text-secondary)">${tick > 0 ? '+' : ''}${tick}%</text>`;
-  });
-
-  barItems.forEach((b, i) => {
-    const cy = padT + i * rowH + rowH / 2;
-    const barH = 14;
-    const xVal = xOf(b.pct);
-    const bx = b.pct >= 0 ? xZero : xVal;
-    const bw = Math.max(3, Math.abs(xVal - xZero));
-    const fill = b.kind === 'up' ? 'var(--success-text)' : b.kind === 'down' ? 'var(--danger-text)' : b.kind === 'flat' ? 'var(--neutral-text)' : 'var(--warning-text)';
-    const dash = b.kind === 'forecast' ? 'stroke="var(--warning-text)" stroke-dasharray="3 2" fill-opacity="0.72"' : '';
-    svg += `<text x="${padL - 8}" y="${cy + 3.5}" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--text-primary)">${escapeHtmlSafe(b.label)}</text>`;
-    svg += `<rect x="${bx.toFixed(1)}" y="${(cy - barH / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${barH}" rx="3" fill="${fill}" ${dash} class="chart-point-hit" tabindex="0" role="button" aria-label="${escapeHtmlSafe(b.label + ': ' + (b.pct > 0 ? '+' : '') + b.pct + '%')}" data-val="${b.pct > 0 ? '+' : ''}${b.pct}%" data-period="${escapeHtmlSafe(b.period)}" data-source="See bottom Sources table" data-date="${refYear}"/>`;
-    const lblX = b.pct >= 0 ? xVal + 5 : xVal - 5;
-    const anchor = b.pct >= 0 ? 'start' : 'end';
-    svg += `<text x="${lblX.toFixed(1)}" y="${cy + 3.5}" text-anchor="${anchor}" font-size="10" font-weight="700" fill="${fill}">${b.pct > 0 ? '+' : ''}${b.pct}%</text>`;
-  });
-  return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtmlSafe(ariaLabel)}">${svg}</svg>`;
-}
-
-function buildDollarBarsSvg(items, maxY, ticks, ariaLabel, refYear) {
-  const W = 520, rowH = 34, padT = 18, padB = 28, padL = 178, padR = 54;
-  const H = Math.max(150, padT + items.length * rowH + padB);
-  const plotW = W - padL - padR;
-  const xOf = (v) => padL + (v / maxY) * plotW;
-
-  let svg = '';
-  ticks.forEach(t => {
-    const xx = xOf(t).toFixed(1);
-    svg += `<line x1="${xx}" y1="${padT - 4}" x2="${xx}" y2="${H - padB}" stroke="var(--border-subtle)" stroke-width="1"/>`;
-    svg += `<text x="${xx}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--text-secondary)">$${t}</text>`;
-  });
-
-  items.forEach((b, i) => {
-    const cy = padT + i * rowH + rowH / 2;
-    const barH = 16;
-    const w = Math.max(4, xOf(b.val) - padL);
-    svg += `<text x="${padL - 8}" y="${cy + 4}" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--text-primary)">${escapeHtmlSafe(b.label)}</text>`;
-    svg += `<rect x="${padL}" y="${(cy - barH / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${barH}" rx="4" fill="${b.color}" class="chart-point-hit" tabindex="0" role="button" aria-label="${escapeHtmlSafe(b.label + ': $' + b.val.toFixed(2))}" data-val="$${b.val.toFixed(2)}" data-period="${escapeHtmlSafe(b.period)}" data-source="See bottom Sources table" data-date="${refYear}"/>`;
-    svg += `<text x="${(padL + w + 6).toFixed(1)}" y="${cy + 4}" text-anchor="start" font-size="11" font-weight="700" fill="${b.color}">$${b.val.toFixed(2)}</text>`;
-  });
-  return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtmlSafe(ariaLabel)}">${svg}</svg>`;
-}
-
-function renderBenchChartsPair(rows, qCtx) {
-  const priceWrap = document.getElementById('benchPriceChartWrap');
-  const varWrap = document.getElementById('benchVariationChartWrap');
-  const pTitle = document.getElementById('benchPriceCardTitle');
-  const pSub = document.getElementById('benchPriceCardSub');
-  const pMean = document.getElementById('benchPriceCardMeaning');
-  const vTitle = document.getElementById('benchVarCardTitle');
-  const vSub = document.getElementById('benchVarCardSub');
-  const vMean = document.getElementById('benchVarCardMeaning');
-
-  const recs = {};
-  (TRENDS_DATA.records || []).forEach(r => { recs[r.id] = r; });
-
-  if (activeBenchQuarter === 'Q1') {
-    if (pTitle) pTitle.textContent = 'Q1 Verified Dollar CPM ($4.42 Blend)';
-    if (pSub) pSub.textContent = 'Compared strictly against Q4 2025 ($5.55) baseline';
-    if (pMean) pMean.innerHTML = '<strong>Q1 only:</strong> Buyer programmatic blend reset -20.4% in Q1 2026 ($4.42 vs $5.55 Q4 2025). Other channels have no verified Q1 dollar rate.';
-    if (priceWrap) {
-      priceWrap.innerHTML = buildDollarBarsSvg([
-        { label: 'Q4 2025 Baseline', val: 5.55, color: '#64748b', period: 'Q4 2025 Baseline' },
-        { label: 'Q1 2026 Blend (ANA)', val: 4.42, color: '#2563eb', period: 'Q1 2026 Verified' }
-      ], 7, [0, 2, 4, 6], 'Q1 Programmatic Blend $4.42 vs Q4 2025 $5.55', qCtx.refYear);
-      bindChartTooltips(priceWrap);
-    }
-
-    if (vTitle) vTitle.textContent = 'Q1 Price Variations Only (%)';
-    if (vSub) vSub.textContent = 'Jan–Mar 2026 verified YoY & MoM moves';
-    if (vMean) vMean.innerHTML = '<strong>Q1 only:</strong> US Supply YoY grew in Jan (+23.6%) and Mar (+38.6%), while January MoM and Q1 Display Prospecting dropped.';
-    if (varWrap) {
-      varWrap.innerHTML = buildDivBarSvg([
-        { label: 'Supply Index (Mar YoY)', pct: 38.6, kind: 'up', period: 'Mar 2026 YoY' },
-        { label: 'Supply Index (Jan YoY)', pct: 23.6, kind: 'up', period: 'Jan 2026 YoY' },
-        { label: 'Display (Jan–Feb YoY)', pct: -11.0, kind: 'down', period: 'Jan–Feb 2026 YoY' },
-        { label: 'Prog. Blend (Q4\'25→Q1)', pct: -20.4, kind: 'down', period: 'Q4 2025 to Q1 2026' },
-        { label: 'Video (Jan MoM Reset)', pct: -27.4, kind: 'down', period: 'Jan 2026 MoM' },
-        { label: 'Overall (Jan MoM Reset)', pct: -32.5, kind: 'down', period: 'Jan 2026 MoM' },
-        { label: 'Display (Jan MoM Reset)', pct: -36.6, kind: 'down', period: 'Jan 2026 MoM' }
-      ], 'Q1 2026 percentage variations across verified channels', qCtx.refYear);
-      bindChartTooltips(varWrap);
-    }
-    return;
-  }
-
-  if (activeBenchQuarter === 'Q2') {
-    if (pTitle) pTitle.textContent = 'Q2 Verified Dollar CPMs ($)';
-    if (pSub) pSub.textContent = 'Buyer CTV vs publisher exchange & mobile/desktop web';
-    if (pMean) pMean.innerHTML = '<strong>Q2 only:</strong> CTV Buyer rates sat at $19.97–$26.97 while publisher CTV rose Apr $4.68 → Jun $5.74 and web sat at $1.72–$1.77.';
-    if (priceWrap) {
-      priceWrap.innerHTML = buildDollarBarsSvg([
-        { label: 'CTV TrueCPM (Q2 Buyer)', val: 26.97, color: '#2563eb', period: 'Q2 2026 TrueCPM' },
-        { label: 'CTV Standard (Q2 Buyer)', val: 19.97, color: '#0f766e', period: 'Q2 2026 Standard CTV' },
-        { label: 'CTV Pub Exchange (Jun)', val: 5.74, color: '#d97706', period: 'June 2026 Publisher CTV' },
-        { label: 'CTV Pub Exchange (Apr)', val: 4.68, color: '#f59e0b', period: 'April 2026 Publisher CTV' },
-        { label: 'Desktop Web (Jun Pub)', val: 1.77, color: '#7c3aed', period: 'June 2026 Desktop' },
-        { label: 'Mobile Web (Jun Pub)', val: 1.72, color: '#6366f1', period: 'June 2026 Mobile' }
-      ], 30, [0, 10, 20, 30], 'Q2 2026 verified dollar CPMs', qCtx.refYear);
-      bindChartTooltips(priceWrap);
-    }
-
-    if (vTitle) vTitle.textContent = 'Q2 Variations Only (%)';
-    if (vSub) vSub.textContent = 'Apr–Jun 2026 uplifts vs declines';
-    if (vMean) vMean.innerHTML = '<strong>Q2 only:</strong> In-App (+50.4% YoY) and Publisher CTV (+22.7% Apr→Jun) surged, while Display Prospecting fell -48.0% YoY.';
-    if (varWrap) {
-      varWrap.innerHTML = buildDivBarSvg([
-        { label: 'Overall Prog. (Jun YoY*)', pct: 51.0, kind: 'up', period: 'Jun 2026 YoY (Conflict +24.2%)' },
-        { label: 'In-App (Jun YoY)', pct: 50.4, kind: 'up', period: 'Jun 2026 YoY' },
-        { label: 'Supply Index (Apr YoY)', pct: 33.9, kind: 'up', period: 'Apr 2026 YoY' },
-        { label: 'CTV Pub (Apr→Jun)', pct: 22.7, kind: 'up', period: 'Apr to Jun 2026' },
-        { label: 'Mob App Android (Q2 QoQ)', pct: 7.3, kind: 'up', period: 'Q2 vs Q1 Android' },
-        { label: 'Mob vs Desk Spread (Jun)', pct: -2.8, kind: 'flat', period: 'Jun $1.72 vs $1.77' },
-        { label: 'Mob App iOS (Q2 QoQ)', pct: -10.5, kind: 'down', period: 'Q2 vs Q1 iOS' },
-        { label: 'Display (Apr–May YoY)', pct: -48.0, kind: 'down', period: 'Apr–May 2026 YoY' }
-      ], 'Q2 2026 percentage variations', qCtx.refYear);
-      bindChartTooltips(varWrap);
-    }
-    return;
-  }
-
-  if (activeBenchQuarter === 'Q3') {
-    if (pTitle) pTitle.textContent = 'Q3 Verified Dollar CPMs ($)';
-    if (pSub) pSub.textContent = 'Buyer CTV, Upfront CTV & Mobile App campaigns';
-    if (pMean) pMean.innerHTML = '<strong>Q3 only:</strong> TrueCPM climbed to $32.26, Upfront CTV stood at $25.90, Standard CTV held $20.37, and Mobile App reached $2.86.';
-    if (priceWrap) {
-      priceWrap.innerHTML = buildDollarBarsSvg([
-        { label: 'CTV TrueCPM (Q3 Buyer)', val: 32.26, color: '#2563eb', period: 'Q3 2026 TrueCPM' },
-        { label: 'Upfront CTV (2026–27)', val: 25.90, color: '#64748b', period: '2026-27 Broadcast Season' },
-        { label: 'CTV Standard (Q3 Buyer)', val: 20.37, color: '#0f766e', period: 'Q3 2026 Standard CTV' },
-        { label: 'Mobile App (Q3 Buyer)', val: 2.86, color: '#7c3aed', period: 'Q3 2026 Mobile App' }
-      ], 36, [0, 10, 20, 30], 'Q3 2026 verified dollar CPMs', qCtx.refYear);
-      bindChartTooltips(priceWrap);
-    }
-
-    if (vTitle) vTitle.textContent = 'Q3 Variations Only (%)';
-    if (vSub) vSub.textContent = 'Q2→Q3 QoQ & Q3 YoY movements';
-    if (vMean) vMean.innerHTML = '<strong>Q3 only:</strong> CTV TrueCPM (+19.6%) and Mobile App (+13.0%) led Q3 growth while Display Prospecting fell -45.0% YoY.';
-    if (varWrap) {
-      varWrap.innerHTML = buildDivBarSvg([
-        { label: 'Mobile App iOS (Q2→Q3)', pct: 21.4, kind: 'up', period: 'Q2 to Q3 2026' },
-        { label: 'CTV TrueCPM (Q2→Q3)', pct: 19.6, kind: 'up', period: 'Q2 to Q3 2026' },
-        { label: 'Mobile App Global (Q2→Q3)', pct: 13.0, kind: 'up', period: 'Q2 to Q3 2026' },
-        { label: 'Mobile App Android (Q2→Q3)', pct: 7.8, kind: 'up', period: 'Q2 to Q3 2026' },
-        { label: 'CTV Standard (Q2→Q3)', pct: 2.0, kind: 'up', period: 'Q2 to Q3 2026' },
-        { label: 'Upfront CTV (YoY)', pct: -4.9, kind: 'down', period: '2026-27 Season YoY' },
-        { label: 'Display Prosp. (vs Q2)', pct: -25.5, kind: 'down', period: 'Jul–Sep vs Q2 comparable' },
-        { label: 'Display Prosp. (Jul–Sep YoY)', pct: -45.0, kind: 'down', period: 'Jul 1–Sep 8 YoY' }
-      ], 'Q3 2026 percentage variations', qCtx.refYear);
-      bindChartTooltips(varWrap);
-    }
-    return;
-  }
-
-  if (activeBenchQuarter === 'Q4') {
-    if (pTitle) pTitle.textContent = 'Q4 Verified Status & Upfront Rate';
-    if (pSub) pSub.textContent = 'October & November open-market actuals pending';
-    if (pMean) pMean.innerHTML = '<strong>Q4 only:</strong> Annual Upfront CTV ($25.90) is contractually locked. Open-auction Q4 CPMs remain "Not published" until official releases.';
-    if (priceWrap) {
-      priceWrap.innerHTML = buildDollarBarsSvg([
-        { label: 'Upfront CTV Locked Rate', val: 25.90, color: '#64748b', period: 'Locked Annual Upfront Rate' }
-      ], 32, [0, 10, 20, 30], 'Q4 Upfront CTV locked annual rate $25.90; open auction pending', qCtx.refYear);
-      bindChartTooltips(priceWrap);
-    }
-
-    const dispF = FORECAST_ROWS.find(f => f.channel_key === 'display_prospecting' && f.type === 'forecast') || { base_value: 74.5, low_val: 74.5, base_val: 79.0, high_val: 83.4, low_pct: 0, base_pct: 6, high_pct: 12 };
-    if (vTitle) vTitle.textContent = 'Q4 Display Prospecting Seasonal Forecast';
-    if (vSub) vSub.textContent = 'Forecast, not a published figure (Q2=100 index)';
-    if (vMean) vMean.innerHTML = `<strong>Q4 outlook:</strong> Estimated from verified Q3 partial index (${dispF.base_value}) using DataBeat Nov 2025 seasonal lift: Low ${dispF.low_val} (+0%), Base ${dispF.base_val} (+6%), High ${dispF.high_val} (+12%).`;
-    if (varWrap) {
-      varWrap.innerHTML = buildDivBarSvg([
-        { label: 'Display High Scenario', pct: dispF.high_pct, kind: 'forecast', period: `Q4 Index ${dispF.high_val} (Forecast)` },
-        { label: 'Display Base Scenario', pct: dispF.base_pct, kind: 'forecast', period: `Q4 Index ${dispF.base_val} (Forecast)` },
-        { label: 'Display Low Scenario', pct: dispF.low_pct, kind: 'flat', period: `Q4 Index ${dispF.low_val} (Flat baseline)` }
-      ], 'Q4 Display Prospecting seasonal forecast band', qCtx.refYear);
-      bindChartTooltips(varWrap);
-    }
-    return;
-  }
-
-  // DEFAULT ('ALL'): Full Q1 -> Q4 Comparison Charts
-  if (pTitle) pTitle.textContent = 'Verified Dollar CPMs (Q1 – Q3)';
-  if (pSub) pSub.textContent = 'Buyer spend (solid) vs publisher exchange (dashed)';
-  if (pMean) pMean.innerHTML = '<strong>What this shows:</strong> Full Q1–Q3 trajectory where dollar levels are published, alongside the Q4 forecast window.';
-
-  if (priceWrap) {
-    const W = 540, H = 268, padL = 46, padR = 48, padT = 22, padB = 56;
-    const plotW = W - padL - padR, plotH = H - padT - padB;
-    const maxY = 36;
-    const xPos = (i) => padL + (i / 3) * plotW;
-    const yPos = (v) => padT + plotH - (v / maxY) * plotH;
-
-    let svg = '';
-    [0, 8, 16, 24, 32].forEach(tick => {
-      const yy = yPos(tick).toFixed(1);
-      svg += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="var(--border-subtle)" stroke-width="1"/>`;
-      svg += `<text x="${padL - 8}" y="${Number(yy) + 4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">$${tick}</text>`;
-    });
-
-    ['Q1', 'Q2', 'Q3', 'Q4'].forEach((q, idx) => {
-      const xx = xPos(idx).toFixed(1);
-      svg += `<text x="${xx}" y="${H - 34}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-primary)">${q} ${qCtx.refYear}</text>`;
-      if (idx === 3) {
-        svg += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${padT + plotH}" stroke="var(--warning-text)" stroke-width="1.4" stroke-dasharray="4 4"/>`;
-        svg += `<text x="${xx}" y="${H - 20}" text-anchor="middle" font-size="9.5" fill="var(--warning-text)">(Forecast)</text>`;
-      }
-    });
-
-    const ctvT = recs.ana_ctv_truecpm;
-    const ctvB = recs.ana_ctv_cpm;
-    const ctvP = recs.ctv_publisher_cpm;
-    const appQ3 = recs.singular_app_q3;
-    const mobDesk = recs.databeat_mobile_desktop_jun2026;
-    const anaQ1 = recs.ana_q4_2025_to_q1_2026;
-
-    const lines = [
-      {
-        name: 'CTV TrueCPM (Buyer)',
-        color: '#2563eb',
-        dashed: false,
-        source: ctvT?.source || 'ANA / Digiday',
-        date: ctvT?.source_date || '2026-12-01',
-        pts: [
-          { qIdx: 1, val: ctvT?.series_usd?.Q2 ?? 26.97, lbl: 'Q2 TrueCPM', yOff: -9 },
-          { qIdx: 2, val: ctvT?.series_usd?.Q3 ?? 32.26, lbl: 'Q3 TrueCPM', yOff: -9 }
-        ]
-      },
-      {
-        name: 'CTV Standard (Buyer)',
-        color: '#0f766e',
-        dashed: false,
-        source: ctvB?.source || 'ANA Panel',
-        date: ctvB?.source_date || '2026-12-01',
-        pts: [
-          { qIdx: 1, val: ctvB?.series_usd?.Q2 ?? 19.97, lbl: 'Q2 CTV Std', yOff: -9 },
-          { qIdx: 2, val: ctvB?.series_usd?.Q3 ?? 20.37, lbl: 'Q3 CTV Std', yOff: -9 }
-        ]
-      },
-      {
-        name: 'CTV Publisher (Exchange)',
-        color: '#d97706',
-        dashed: true,
-        source: ctvP?.source || 'Webtonic',
-        date: ctvP?.source_date || '2026-07',
-        pts: [
-          { qIdx: 1, xOff: -0.14, val: ctvP?.periods?.['Apr 2026'] ?? 4.68, lbl: 'Apr Publisher CTV', yOff: -10 },
-          { qIdx: 1, xOff: 0.16, val: ctvP?.periods?.['Jun 2026'] ?? 5.74, lbl: 'Jun Publisher CTV', yOff: -10 }
-        ]
-      },
-      {
-        name: 'Programmatic Q1 / Mobile App Q3',
-        color: '#7c3aed',
-        dashed: false,
-        connect: false,
-        source: 'ANA Q1 / Singular Q3',
-        date: '2026-Q3',
-        pts: [
-          { qIdx: 0, xOff: 0.04, val: anaQ1?.periods?.['Q1 2026'] ?? 4.42, lbl: 'Q1 Programmatic Blend (ANA)', yOff: -9, anchor: 'start', dx: 4 },
-          { qIdx: 1, xOff: 0.0, val: mobDesk?.periods?.['Desktop (Jun 2026)'] ?? 1.77, lbl: 'Jun Desktop Publisher', yOff: 15 },
-          { qIdx: 2, val: appQ3?.series_usd?.Q3 ?? 2.86, lbl: 'Q3 Mobile App Buyer (+13% QoQ)', yOff: -9 }
-        ]
-      }
-    ];
-
-    lines.forEach(s => {
-      const coords = s.pts.map(p => ({ ...p, cx: xPos(p.qIdx + (p.xOff || 0)), cy: yPos(p.val) }));
-      if (coords.length >= 2 && s.connect !== false) {
-        for (let i = 0; i < coords.length - 1; i++) {
-          svg += `<line x1="${coords[i].cx.toFixed(1)}" y1="${coords[i].cy.toFixed(1)}" x2="${coords[i + 1].cx.toFixed(1)}" y2="${coords[i + 1].cy.toFixed(1)}" stroke="${s.color}" stroke-width="2.6" ${s.dashed ? 'stroke-dasharray="5 3"' : ''} stroke-linecap="round"/>`;
-        }
-      }
-      coords.forEach(p => {
-        const yOff = p.yOff !== undefined ? p.yOff : -9;
-        const anchor = p.anchor || 'middle';
-        const tx = p.cx + (p.dx || 0);
-        svg += `<circle cx="${p.cx.toFixed(1)}" cy="${p.cy.toFixed(1)}" r="5" fill="${s.color}" stroke="var(--bg-surface)" stroke-width="1.8" class="chart-point-hit" tabindex="0" role="button" aria-label="${escapeHtmlSafe(p.lbl + ': $' + p.val.toFixed(2))}" data-val="$${p.val.toFixed(2)}" data-period="${escapeHtmlSafe(p.lbl)}" data-source="${escapeHtmlSafe(s.source)}" data-date="${escapeHtmlSafe(s.date)}"/>`;
-        svg += `<text x="${tx.toFixed(1)}" y="${(p.cy + yOff).toFixed(1)}" text-anchor="${anchor}" font-size="10.5" font-weight="700" fill="${s.color}">$${p.val.toFixed(2)}</text>`;
+    filteredInvs.forEach(inv => {
+      const chips = inv[qKey] || [];
+      chips.forEach(c => {
+        if (cards.length >= 4) return;
+        const b = toneToBadge(c.t);
+        cards.push({
+          tone: c.t === 'down' ? 'down' : c.t === 'warn' ? 'warn' : 'up',
+          label: `${inv.short} · ${c.m}`,
+          value: c.v,
+          sub: `${qBadgeTxt} · ${inv.tag || '2026 Benchmark'}`,
+          badge: b.txt
+        });
       });
     });
 
-    priceWrap.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Verified Q1 to Q3 dollar CPMs across CTV, Mobile App, Desktop Web, and Programmatic Blend.">${svg}</svg>`;
-    bindChartTooltips(priceWrap);
+    for (let i = 0; i < baseKpis.length && cards.length < 4; i++) {
+      const k = baseKpis[i];
+      cards.push({
+        tone: k.tone || 'up',
+        label: `${k.label} (${k.unit || ''})`.replace(/\(\)$/, '').trim(),
+        value: k.value,
+        sub: k.sub || k.source || '',
+        badge: k.tone === 'down' ? '▼ IVT Alert' : '▲ Verified'
+      });
+    }
   }
 
-  if (vTitle) vTitle.textContent = 'Uplifts vs Declines & Q4 Outlook (%)';
-  if (vSub) vSub.textContent = 'Green = uplift · Red = decline · Amber = forecast';
-  if (vMean) vMean.innerHTML = '<strong>What this shows:</strong> Which ad channels rose vs dropped across Q1–Q3, alongside the seasonal Q4 forecast estimate.';
-  if (varWrap) {
-    varWrap.innerHTML = buildDivBarSvg([
-      { label: 'Overall Prog. (Jun YoY*)', pct: 51.0, kind: 'up', period: 'Jun 2026 YoY (Conflict +24.2%)' },
-      { label: 'In-App (Jun YoY)', pct: 50.4, kind: 'up', period: 'Jun 2026 YoY' },
-      { label: 'CTV Pub (Apr→Jun)', pct: 22.7, kind: 'up', period: 'Q2 Apr to Jun 2026' },
-      { label: 'CTV TrueCPM (Q2→Q3)', pct: 19.6, kind: 'up', period: 'Q2 to Q3 2026' },
-      { label: 'Mobile App (Q2→Q3)', pct: 13.0, kind: 'up', period: 'Q2 to Q3 2026' },
-      { label: 'Display Q4 Forecast*', pct: 6.0, kind: 'forecast', period: 'Q4 2026 Forecast (+0% to +12% band)' },
-      { label: 'CTV Standard (Q2→Q3)', pct: 2.0, kind: 'up', period: 'Q2 to Q3 2026' },
-      { label: 'Upfront CTV (YoY)', pct: -4.9, kind: 'down', period: '2026-27 Season YoY' },
-      { label: 'Prog. Blend (Q4\'25→Q1)', pct: -20.4, kind: 'down', period: 'Q4 2025 to Q1 2026' },
-      { label: 'Display Prosp. (Q2→Q3)', pct: -25.5, kind: 'down', period: 'Jul–Sep vs Q2 comparable' },
-      { label: 'Display Prosp. (Q3 YoY)', pct: -45.0, kind: 'down', period: 'Jul 1–Sep 8 YoY' }
-    ], 'Uplifts vs declines percentage chart across 2026 channels plus Display Q4 +6% seasonal forecast', qCtx.refYear);
-    bindChartTooltips(varWrap);
-  }
+  grid.innerHTML = cards.slice(0, 4).map(c => {
+    const cardTone = c.tone === 'down' ? 'tone-down' : c.tone === 'warn' ? 'tone-warn' : 'tone-up';
+    const badgeCls = c.tone === 'down' ? 'down' : c.tone === 'warn' ? 'warn' : 'up';
+    return `
+      <article class="exec-kpi-card ${cardTone}">
+        <div class="exec-kpi-top">
+          <span class="exec-kpi-lbl">${escapeHtmlSafe(c.label)}</span>
+          <span class="exec-badge ${badgeCls}">${escapeHtmlSafe(c.badge)}</span>
+        </div>
+        <div class="exec-kpi-num">${escapeHtmlSafe(c.value)}</div>
+        <div class="exec-kpi-sub">${escapeHtmlSafe(c.sub)}</div>
+      </article>`;
+  }).join('');
 }
 
-function renderBenchMatrixTable(rows) {
+function inventoryMatchesQualityLabel(invId, label) {
+  if (!invId || invId === 'ALL' || invId === 'overall' || invId === 'pdooh_audio') return true;
+  const norm = String(label || '').toLowerCase();
+  if (invId === 'ctv') return norm.includes('ctv');
+  if (invId === 'mobile_in_app') return norm.includes('in-app');
+  if (invId === 'mobile_web') return norm.includes('mobile web');
+  if (invId === 'desktop_display') return norm.includes('desktop');
+  if (invId === 'online_social_video') return norm.includes('video');
+  return true;
+}
+
+function renderQualityChart() {
+  const wrap = document.getElementById('benchQualityChartWrap');
+  const titleEl = document.getElementById('benchQualityCardTitle');
+  const subEl = document.getElementById('benchQualityCardSub');
+  if (!wrap) return;
+
+  const qc = (INVENTORY_BENCH_DATA && INVENTORY_BENCH_DATA.quality_chart) || { viewability: [], ivt: [] };
+  const vList = qc.viewability || [];
+  const ivtList = qc.ivt || [];
+
+  const canonical = [
+    { key: 'CTV', short: 'CTV', match: f => f === 'CTV' },
+    { key: 'Online Video', short: 'Online Video', match: f => f === 'Online Video' },
+    { key: 'Desktop Display', short: 'Desktop', match: f => f === 'Desktop Display' || f === 'Desktop' },
+    { key: 'Mobile In-App', short: 'Mob In-App', match: f => f === 'Mobile In-App' },
+    { key: 'Mobile Web', short: 'Mobile Web', match: f => f === 'Mobile Web' }
+  ];
+
+  let cats = [];
+  if (activeQualityMetric === 'viewability') {
+    cats = vList.map(d => ({
+      label: d.format === 'Desktop Display' ? 'Desktop' : d.format,
+      fullLabel: d.format,
+      v: d,
+      ivt: null
+    }));
+    if (titleEl) titleEl.textContent = '2026 Viewability by Inventory (%)';
+    if (subEl) subEl.textContent = 'Source: DoubleVerify / IAS 2026 (Higher = Better Quality)';
+  } else if (activeQualityMetric === 'ivt') {
+    cats = ivtList.map(d => ({
+      label: d.format === 'Mobile In-App' ? 'Mob In-App' : d.format,
+      fullLabel: d.format,
+      v: null,
+      ivt: d
+    }));
+    if (titleEl) titleEl.textContent = '2026 US Open-Prog. IVT Rate (%)';
+    if (subEl) subEl.textContent = 'Source: Pixalate Q2 2026 & DoubleVerify 2026 (Lower = Cleaner)';
+  } else {
+    cats = canonical.map(c => ({
+      label: c.short,
+      fullLabel: c.key,
+      v: vList.find(d => c.match(d.format)) || null,
+      ivt: ivtList.find(d => c.match(d.format)) || null
+    }));
+    if (titleEl) titleEl.textContent = '2026 Media Quality by Inventory';
+    if (subEl) subEl.textContent = 'Viewability (%) [Teal] vs US IVT Rate (%) [Coral]';
+  }
+
+  const W = 540, H = 266, padL = 42, padR = 16, padT = 44, padB = 38;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const maxY = 100;
+  const yOf = (val) => padT + plotH - (Math.max(0, Math.min(maxY, val)) / maxY) * plotH;
+
+  let svg = '';
+  // Legend
+  if (activeQualityMetric !== 'ivt') {
+    svg += `<rect x="${padL}" y="10" width="10" height="10" rx="2" fill="#14b8a6"/><text x="${padL + 15}" y="19" font-size="10.5" font-weight="600" fill="#cbd5e1">Viewability (%) · DoubleVerify / IAS</text>`;
+  }
+  if (activeQualityMetric !== 'viewability') {
+    const lx = activeQualityMetric === 'grouped' ? padL + 225 : padL;
+    svg += `<rect x="${lx}" y="10" width="10" height="10" rx="2" fill="#f43f5e"/><text x="${lx + 15}" y="19" font-size="10.5" font-weight="600" fill="#cbd5e1">US IVT (%) · Pixalate Q2 2026</text>`;
+  }
+
+  // Gridlines 0..100
+  [0, 25, 50, 75, 100].forEach(tick => {
+    const yy = yOf(tick).toFixed(1);
+    svg += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="#334155" stroke-width="${tick === 0 ? 1.3 : 1}" stroke-dasharray="${tick === 0 ? '' : '3 3'}"/>`;
+    svg += `<text x="${padL - 7}" y="${(Number(yy) + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#94a3b8">${tick}%</text>`;
+  });
+
+  const groupW = plotW / Math.max(1, cats.length);
+  const singleMode = activeQualityMetric !== 'grouped';
+  const barW = singleMode ? Math.min(44, groupW * 0.48) : Math.min(28, groupW * 0.34);
+  const baseLine = padT + plotH;
+
+  cats.forEach((cat, idx) => {
+    const cx = padL + idx * groupW + groupW / 2;
+    const isHit = inventoryMatchesQualityLabel(activeBenchInventory, cat.fullLabel);
+    const barOp = isHit ? '1' : '0.32';
+
+    svg += `<text x="${cx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="11" font-weight="700" fill="${isHit ? '#f8fafc' : '#64748b'}">${escapeHtmlSafe(cat.label)}</text>`;
+
+    const drawBar = (item, xLeft, fillColor, lblColor, metricTitle) => {
+      if (!item) return;
+      const topY = yOf(item.value);
+      const bh = Math.max(3, baseLine - topY);
+      const valTxt = `${item.value.toFixed(1)}%`;
+      svg += `<rect x="${xLeft.toFixed(1)}" y="${topY.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${fillColor}" fill-opacity="${barOp}" class="chart-point-hit" tabindex="0" role="button" aria-label="${escapeHtmlSafe(cat.fullLabel + ' ' + metricTitle + ': ' + valTxt)}" data-val="${escapeHtmlSafe(valTxt)}" data-period="${escapeHtmlSafe(cat.fullLabel + ' · ' + metricTitle)}" data-source="${escapeHtmlSafe(item.source || 'Industry Benchmark')}" data-date="2026"/>`;
+      svg += `<text x="${(xLeft + barW / 2).toFixed(1)}" y="${(topY - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isHit ? lblColor : '#64748b'}">${escapeHtmlSafe(valTxt)}</text>`;
+    };
+
+    if (singleMode) {
+      if (activeQualityMetric === 'viewability' && cat.v) {
+        drawBar(cat.v, cx - barW / 2, '#14b8a6', '#2dd4bf', 'Viewability');
+      } else if (activeQualityMetric === 'ivt' && cat.ivt) {
+        drawBar(cat.ivt, cx - barW / 2, '#f43f5e', '#fb7185', 'US IVT Rate');
+      }
+    } else {
+      if (cat.v && cat.ivt) {
+        drawBar(cat.v, cx - barW - 2.5, '#14b8a6', '#2dd4bf', 'Viewability');
+        drawBar(cat.ivt, cx + 2.5, '#f43f5e', '#fb7185', 'US IVT Rate');
+      } else if (cat.v) {
+        drawBar(cat.v, cx - barW / 2, '#14b8a6', '#2dd4bf', 'Viewability');
+      } else if (cat.ivt) {
+        drawBar(cat.ivt, cx - barW / 2, '#f43f5e', '#fb7185', 'US IVT Rate');
+      }
+    }
+  });
+
+  wrap.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="2026 Media Quality by Inventory Viewability and US IVT percentage chart">${svg}</svg>`;
+  bindChartTooltips(wrap);
+}
+
+function renderMomentumChart() {
+  const wrap = document.getElementById('benchMomentumChartWrap');
+  const titleEl = document.getElementById('benchMomentumCardTitle');
+  const subEl = document.getElementById('benchMomentumCardSub');
+  if (!wrap) return;
+
+  const allSeries = [
+    { inv: 'overall', q: 'Q3', label: 'Overall CPM (Aug YoY)', pct: 43.0, kind: 'up', period: 'Q3 Aug 2026', src: 'DataBeat' },
+    { inv: 'overall', q: 'Q4', label: 'Fill Rate (Q4 YoY)', pct: 29.7, kind: 'up', period: 'Q4 Oct 2026', src: 'DataBeat' },
+    { inv: 'overall', q: 'Q4', label: 'Overall CPM (Oct YoY)', pct: 24.5, kind: 'up', period: 'Q4 Oct 2026', src: 'DataBeat' },
+    { inv: 'ctv', q: 'Q3', label: 'Magnite CTV Rev (YoY)', pct: 39.0, kind: 'up', period: 'Q3 2026', src: 'Magnite Q3' },
+    { inv: 'ctv', q: 'Q3', label: 'Nexxen CTV Rev (YoY)', pct: 39.0, kind: 'up', period: 'Q3 2026', src: 'Nexxen Q3' },
+    { inv: 'ctv', q: 'Q4', label: 'Video/CTV CPM (Oct MoM)', pct: 30.4, kind: 'up', period: 'Oct/Nov 2026', src: 'DataBeat' },
+    { inv: 'ctv', q: 'Q2', label: 'CTV Upfront CPM (YoY)', pct: -4.9, kind: 'warn', period: '2026-27 Season', src: 'ANA / Upfronts' },
+    { inv: 'mobile_in_app', q: 'Q3', label: 'Mob In-App CPM (Sept)', pct: 29.1, kind: 'up', period: 'Sept 2026', src: 'DataBeat' },
+    { inv: 'mobile_in_app', q: 'Q4', label: 'In-App CAGR (25→30)', pct: 13.2, kind: 'forecast', period: 'FY25–FY30 Forecast', src: 'Digital Applied' },
+    { inv: 'mobile_web', q: 'Q3', label: 'Mob Web CPM (Sept YoY)', pct: 29.1, kind: 'up', period: 'Sept 2026', src: 'DataBeat' },
+    { inv: 'mobile_web', q: 'Q1', label: 'WFA Media Waste', pct: -34.2, kind: 'down', period: 'Q1 2026 Audit', src: 'WFA / Amra & Elma' },
+    { inv: 'desktop_display', q: 'Q3', label: 'Desktop CPM (Sept YoY)', pct: 26.7, kind: 'up', period: 'Sept 2026', src: 'DataBeat' },
+    { inv: 'desktop_display', q: 'Q3', label: 'Display CPM (Aug MoM)', pct: 14.9, kind: 'up', period: 'Aug 2026', src: 'DataBeat' },
+    { inv: 'desktop_display', q: 'Q4', label: 'Display CPM (Oct MoM)', pct: -10.6, kind: 'down', period: 'Oct 2026', src: 'DataBeat' },
+    { inv: 'desktop_display', q: 'Q3', label: 'Nexxen Desktop (YoY)', pct: -29.0, kind: 'down', period: 'Q3 2026', src: 'Nexxen Q3' },
+    { inv: 'online_social_video', q: 'Q4', label: 'Holiday Social Peak', pct: 66.0, kind: 'forecast', period: 'Q4 Holiday Forecast', src: 'ad-stack / Gupta' },
+    { inv: 'online_social_video', q: 'Q4', label: 'Video CPM (Oct YoY)', pct: 20.7, kind: 'up', period: 'Oct 2026', src: 'DataBeat' },
+    { inv: 'online_social_video', q: 'Q3', label: 'Video CPM (Sept YoY)', pct: -20.1, kind: 'down', period: 'Sept 2026', src: 'DataBeat' },
+    { inv: 'pdooh_audio', q: 'Q3', label: 'Ströer pDOOH (YTD)', pct: 26.4, kind: 'up', period: 'Q3 YTD 2026', src: 'Ströer Q3' },
+    { inv: 'pdooh_audio', q: 'Q3', label: 'Ströer pDOOH (Q3 YoY)', pct: 21.1, kind: 'up', period: 'Q3 2026', src: 'Ströer Q3' }
+  ];
+
+  let bars = allSeries.filter(b => {
+    const okInv = activeBenchInventory === 'ALL' || b.inv === activeBenchInventory;
+    const okQ = activeBenchQuarter === 'ALL' || b.q === activeBenchQuarter;
+    return okInv && okQ;
+  });
+
+  if (!bars.length) {
+    bars = allSeries.filter(b => activeBenchInventory === 'ALL' || b.inv === activeBenchInventory).slice(0, 6);
+  }
+  if (bars.length > 8) {
+    const headlineSet = [
+      'Overall CPM (Aug YoY)',
+      'Magnite CTV Rev (YoY)',
+      'Video/CTV CPM (Oct MoM)',
+      'Fill Rate (Q4 YoY)',
+      'Mob In-App CPM (Sept)',
+      'Overall CPM (Oct YoY)',
+      'Display CPM (Oct MoM)',
+      'Nexxen Desktop (YoY)'
+    ];
+    bars = bars.filter(b => headlineSet.includes(b.label)).slice(0, 8);
+  }
+
+  if (titleEl) {
+    titleEl.textContent = activeBenchQuarter === 'ALL'
+      ? '2026 CPM & Fill Velocity (%)'
+      : `${activeBenchQuarter} CPM & Revenue Velocity (%)`;
+  }
+  if (subEl) {
+    subEl.textContent = 'Emerald = Uplift · Sky = Forecast · Coral = Decline / Waste';
+  }
+
+  const W = 540, rowH = 26, padT = 18, padB = 28, padL = 166, padR = 56;
+  const H = Math.max(185, padT + bars.length * rowH + padB);
+  const minP = -45, maxP = 75;
+  const xOf = (v) => padL + ((v - minP) / (maxP - minP)) * (W - padL - padR);
+  const xZero = xOf(0);
+
+  let svg = `<line x1="${xZero.toFixed(1)}" y1="${padT - 4}" x2="${xZero.toFixed(1)}" y2="${H - padB}" stroke="#f8fafc" stroke-width="1.3"/>`;
+  [-40, -20, 0, 20, 40, 60].forEach(tick => {
+    const xx = xOf(tick).toFixed(1);
+    if (tick !== 0) svg += `<line x1="${xx}" y1="${padT - 4}" x2="${xx}" y2="${H - padB}" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>`;
+    svg += `<text x="${xx}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#94a3b8">${tick > 0 ? '+' : ''}${tick}%</text>`;
+  });
+
+  bars.forEach((b, i) => {
+    const cy = padT + i * rowH + rowH / 2;
+    const barH = 14;
+    const clamped = Math.max(minP, Math.min(maxP, b.pct));
+    const xVal = xOf(clamped);
+    const bx = b.pct >= 0 ? xZero : xVal;
+    const bw = Math.max(4, Math.abs(xVal - xZero));
+    const fill = b.kind === 'up' ? '#10b981' : b.kind === 'down' ? '#f43f5e' : b.kind === 'warn' ? '#f59e0b' : '#38bdf8';
+    const txtColor = b.kind === 'up' ? '#34d399' : b.kind === 'down' ? '#fb7185' : b.kind === 'warn' ? '#fbbf24' : '#38bdf8';
+    const valStr = `${b.pct > 0 ? '+' : ''}${b.pct.toFixed(1)}%`;
+
+    svg += `<text x="${padL - 8}" y="${(cy + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="600" fill="#e2e8f0">${escapeHtmlSafe(b.label)}</text>`;
+    svg += `<rect x="${bx.toFixed(1)}" y="${(cy - barH / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${barH}" rx="3" fill="${fill}" class="chart-point-hit" tabindex="0" role="button" aria-label="${escapeHtmlSafe(b.label + ': ' + valStr)}" data-val="${escapeHtmlSafe(valStr)}" data-period="${escapeHtmlSafe(b.period)}" data-source="${escapeHtmlSafe(b.src)}" data-date="2026"/>`;
+    const lblX = b.pct >= 0 ? xVal + 5 : xVal - 5;
+    const anchor = b.pct >= 0 ? 'start' : 'end';
+    svg += `<text x="${lblX.toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" text-anchor="${anchor}" font-size="10.5" font-weight="700" fill="${txtColor}">${escapeHtmlSafe(valStr)}</text>`;
+  });
+
+  wrap.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="2026 CPM and Fill Velocity percentage bar chart">${svg}</svg>`;
+  bindChartTooltips(wrap);
+}
+
+function renderChipsHtml(list) {
+  if (!Array.isArray(list) || !list.length) {
+    return '<span style="color:#64748b;font-size:11.5px">—</span>';
+  }
+  return `<div class="exec-kv-list">${list.map(c => {
+    const toneCls = c.t === 'up' ? 't-up' : c.t === 'down' ? 't-down' : c.t === 'warn' ? 't-warn' : c.t === 'forecast' ? 't-forecast' : '';
+    return `<div class="exec-kv-chip ${toneCls}"><span class="k">${escapeHtmlSafe(c.m)}</span><span class="v">${escapeHtmlSafe(c.v)}</span></div>`;
+  }).join('')}</div>`;
+}
+
+function renderExecMatrix(inventories) {
   const thead = document.getElementById('benchMatrixHead');
   const tbody = document.getElementById('benchMatrixBody');
   const heading = document.getElementById('benchMatrixHeading');
@@ -1440,156 +1103,89 @@ function renderBenchMatrixTable(rows) {
   if (!tbody) return;
 
   const qMode = activeBenchQuarter;
-  const filtered = rows.filter(r => {
-    const okQ = qMode === 'ALL'
-      || (qMode === 'Q4' ? (r.q4 && (!r.q4.missing || r.q4.isForecast)) : r.quartersWithData.includes(qMode));
-    const okD = activeBenchDir === 'ALL' || r.dir === activeBenchDir;
-    return okQ && okD;
-  });
+  const rows = activeBenchInventory === 'ALL'
+    ? inventories
+    : inventories.filter(i => i.id === activeBenchInventory);
 
   if (heading) {
-    const qLbl = qMode === 'ALL' ? 'Full Q1–Q4 Side-by-Side Comparison' : qMode === 'Q4' ? 'Q4 2026 Outlook Only' : `${qMode} 2026 Benchmarks Only`;
-    const dLbl = activeBenchDir === 'ALL' ? 'All Directions' : activeBenchDir === 'up' ? 'Uplifts Only' : 'Declines Only';
-    heading.textContent = `Channel Comparison — ${qLbl} (${dLbl})`;
+    const qLbl = qMode === 'ALL' ? 'Q1 – Q4 Forecast' : (qMode === 'Q4' ? 'Q4 2026 Forecast Only' : `${qMode} 2026 Only`);
+    const invLbl = activeBenchInventory === 'ALL' ? 'All 7 Inventories' : (rows[0]?.name || 'Selected Inventory');
+    heading.textContent = `2026 Inventory Comparison · ${invLbl} (${qLbl})`;
   }
   if (subEl) {
-    subEl.textContent = qMode === 'ALL'
-      ? 'Full Q1–Q4 comparison across all verified segments. Click Q1, Q2, Q3, or Q4 Forecast above to isolate a single quarter.'
-      : `Filtered strictly to ${qMode}. Click "All Quarters" above to view the full Q1–Q4 side-by-side comparison.`;
+    subEl.textContent = 'Numbers-only quarterly metrics · Click ⓘ or Sources (20) above for report links';
   }
 
-  const colCount = qMode === 'ALL' ? 7 : qMode === 'Q4' ? 3 : 4;
   if (thead) {
     if (qMode === 'ALL') {
-      thead.innerHTML = '<tr><th>Channel / Segment</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Variation (QoQ / YoY)</th><th>Direction</th><th>Q4 Forecast</th></tr>';
-    } else if (qMode === 'Q4') {
-      thead.innerHTML = '<tr><th>Channel / Segment</th><th>Q4 2026 Forecast / Status</th><th>Direction</th></tr>';
+      thead.innerHTML = '<tr><th>Inventory</th><th>Q1 2026</th><th>Q2 2026</th><th>Q3 2026</th><th>Q4 2026 Forecast</th><th>Signal</th></tr>';
     } else {
-      thead.innerHTML = `<tr><th>Channel / Segment</th><th>${escapeHtmlSafe(qMode)} Verified Value</th><th>Variation (QoQ / YoY)</th><th>Direction</th></tr>`;
+      const qColTitle = qMode === 'Q4' ? 'Q4 2026 Forecast' : `${qMode} 2026`;
+      thead.innerHTML = `<tr><th>Inventory</th><th>${escapeHtmlSafe(qColTitle)}</th><th>2026 Headline Metric</th><th>Signal</th></tr>`;
     }
   }
 
-  if (!filtered.length) {
-    tbody.innerHTML = `<tr><td colspan="${colCount}" class="missing-cell">No benchmark segments match the active filter (${escapeHtmlSafe(qMode)} / ${escapeHtmlSafe(activeBenchDir)}). Click "All Quarters" or "All" above to view every segment.</td></tr>`;
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="color:#94a3b8;padding:16px">Loading 2026 inventory benchmarks...</td></tr>';
     return;
   }
 
-  const cellHtml = (c) => {
-    if (!c) return '<td class="missing-cell">Not published</td>';
-    if (c.isForecast) return `<td><span class="dir-pill forecast">${escapeHtmlSafe(c.text)}</span></td>`;
-    if (c.missing) return `<td class="missing-cell">${escapeHtmlSafe(c.text)}</td>`;
-    return `<td><strong>${escapeHtmlSafe(c.text)}</strong></td>`;
-  };
+  const qKey = qMode === 'ALL' ? null : qMode.toLowerCase();
+  tbody.innerHTML = rows.map(inv => {
+    const badgeCls = inv.direction === 'down' ? 'down' : inv.direction === 'warn' ? 'warn' : 'up';
+    const nameCell = `
+      <td>
+        <div class="exec-inv-name">
+          <span>${escapeHtmlSafe(inv.name)}</span>
+          <button type="button" class="exec-info-btn" onclick="openSourcesModal()" title="View primary report sources" aria-label="View sources for ${escapeHtmlSafe(inv.name)}">&#8505;</button>
+        </div>
+        <div class="exec-inv-tag">${escapeHtmlSafe(inv.tag || '')}</div>
+      </td>`;
 
-  tbody.innerHTML = filtered.map(r => {
-    const pillCls = r.dir === 'up' ? 'up' : r.dir === 'down' ? 'down' : 'flat';
     if (qMode === 'ALL') {
       return `
         <tr>
-          <td><strong>${escapeHtmlSafe(r.channel)}</strong></td>
-          ${cellHtml(r.q1)}
-          ${cellHtml(r.q2)}
-          ${cellHtml(r.q3)}
-          <td>${escapeHtmlSafe(r.variation)}</td>
-          <td><span class="dir-pill ${pillCls}">${escapeHtmlSafe(r.dirLabel)}</span></td>
-          ${cellHtml(r.q4)}
+          ${nameCell}
+          <td>${renderChipsHtml(inv.q1)}</td>
+          <td>${renderChipsHtml(inv.q2)}</td>
+          <td>${renderChipsHtml(inv.q3)}</td>
+          <td>${renderChipsHtml(inv.q4)}</td>
+          <td><span class="exec-badge ${badgeCls}">${escapeHtmlSafe(inv.dir_label || '')}</span></td>
         </tr>`;
     }
-    if (qMode === 'Q4') {
-      return `
-        <tr>
-          <td><strong>${escapeHtmlSafe(r.channel)}</strong></td>
-          ${cellHtml(r.q4)}
-          <td><span class="dir-pill ${pillCls}">${escapeHtmlSafe(r.dirLabel)}</span></td>
-        </tr>`;
-    }
-    const qCell = qMode === 'Q1' ? r.q1 : qMode === 'Q2' ? r.q2 : r.q3;
     return `
       <tr>
-        <td><strong>${escapeHtmlSafe(r.channel)}</strong></td>
-        ${cellHtml(qCell)}
-        <td>${escapeHtmlSafe(r.variation)}</td>
-        <td><span class="dir-pill ${pillCls}">${escapeHtmlSafe(r.dirLabel)}</span></td>
+        ${nameCell}
+        <td>${renderChipsHtml(inv[qKey])}</td>
+        <td><span style="color:#e2e8f0;font-weight:700;font-size:12px">${escapeHtmlSafe(inv.headline_metric || '')}</span></td>
+        <td><span class="exec-badge ${badgeCls}">${escapeHtmlSafe(inv.dir_label || '')}</span></td>
       </tr>`;
   }).join('');
 }
 
-function renderBottomSourcesFooter(qCtx) {
-  const dBody = document.getElementById('disagreementsBody');
-  const mList = document.getElementById('missingList');
-  const dNote = document.getElementById('dataLastUpdatedNote');
-  const hEl = document.getElementById('q4Headline');
-  const mEl = document.getElementById('forecastMethodText');
-  const fNote = document.getElementById('q4ForecastDetailNote');
-  if (dNote) dNote.textContent = `Last updated ${TRENDS_DATA.data_as_of || '2026-12-03'} · Active quarter: Q${qCtx.currentQ} ${qCtx.currentYear}.`;
-
-  if (hEl) {
-    hEl.textContent = qCtx.rolledPastYear
-      ? `Q4 2026 closed (${qCtx.currentYear} rollover active); awaiting official October–December verified releases.`
-      : (SEASONALITY_DATA.headline || 'Q4 is still in progress. No October or November figures are verified yet.');
-  }
-  if (mEl && SEASONALITY_DATA.method) mEl.textContent = SEASONALITY_DATA.method;
-  if (fNote) {
-    const dispF = FORECAST_ROWS.find(f => f.channel_key === 'display_prospecting' && f.type === 'forecast');
-    fNote.innerHTML = dispF
-      ? `Display Prospecting Q4 forecast band derived from verified Q3 partial index (<strong>${dispF.base_value}</strong>, Q2=100) using DataBeat November 2025 seasonal lift: Low <strong>${dispF.low_val}</strong> (+${dispF.low_pct}%), Base <strong>${dispF.base_val}</strong> (+${dispF.base_pct}%), High <strong>${dispF.high_val}</strong> (+${dispF.high_pct}%). Sources: <a href="${escapeHtmlSafe(dispF.source_url)}" target="_blank" rel="noopener">${escapeHtmlSafe(dispF.source)}</a> &middot; <a href="${escapeHtmlSafe(dispF.evidence_url)}" target="_blank" rel="noopener">DataBeat Nov 2025</a>.`
-      : 'Only Display Prospecting carries a verified Q3 index base for seasonal projection.';
-  }
-
-  const conflict = (TRENDS_DATA.records || []).find(r => r.id === 'databeat_overall_yoy');
-  const ctvB = (TRENDS_DATA.records || []).find(r => r.id === 'ana_ctv_cpm');
-  const ctvP = (TRENDS_DATA.records || []).find(r => r.id === 'ctv_publisher_cpm');
-  const ttd = (TRENDS_DATA.records || []).find(r => r.id === 'ttd_quarterly_revenue');
-
-  if (dBody) {
-    const p1 = conflict && conflict.conflict_sources ? conflict.conflict_sources[0] : null;
-    const p2 = conflict && conflict.conflict_sources ? conflict.conflict_sources[1] : null;
-    dBody.innerHTML = `
-      <p class="trend-card-meta" style="margin-bottom:var(--space-2)">
-        <strong>1. June 2026 year-over-year price growth (+51.0% vs +24.2%):</strong>
-        ${p1 ? `<a href="${escapeHtmlSafe(p1.url)}" target="_blank" rel="noopener">PPC Land / Playwire</a> reports <strong>+51.0% YoY</strong>` : '+51.0%'}, while
-        ${p2 ? `<a href="${escapeHtmlSafe(p2.url)}" target="_blank" rel="noopener">MediaPost</a> reports <strong>+24.2% YoY</strong>` : '+24.2%'} from summaries of the same DataBeat June 2026 dataset. Both are disclosed cleanly because publisher slices differ.
-      </p>
-      <p class="trend-card-meta" style="margin-bottom:var(--space-2)">
-        <strong>2. Buyer-side CTV (~$${ctvB ? Math.round(ctvB.periods['Q3 2026']) : 20}) vs Publisher-side CTV (~$${ctvP ? Math.round(ctvP.periods['Jun 2026']) : 6}):</strong>
-        Shown as separate tracks because buyer-side panels capture full advertiser spend (including tech fees and curated deals), while publisher exchange reports measure lower open-auction clearing prices.
-      </p>
-      ${ttd ? `<p class="trend-card-meta"><strong>3. Platform Revenue Context (Not CPM):</strong> <a href="${escapeHtmlSafe(ttd.source_url)}" target="_blank" rel="noopener">The Trade Desk Q1–Q3 2026 Results</a> reported $689M (+12% YoY) in Q1, $715M (+3% YoY) in Q2, and $736M (-0.5% YoY) in Q3. TTD does not publish CPM rates.</p>` : ''}`;
-  }
-
-  if (mList) {
-    const missingItems = [
-      { label: 'CTV Q1 2026 dollar prices', place: 'ANA quarterly benchmark', url: 'https://digiday.com/media-buying/ad-tech-briefing-ctv-ad-costs-rose-nearly-20-in-q3-after-adjusting-for-quality/' },
-      { label: 'Mobile & desktop web Q1 and Q3 dollar prices', place: 'DataBeat monthly report', url: 'https://www.namediaexperts.com/blog-posts/programmatic-advertising-costs-cpm-cpc-cpv-2026' },
-      { label: 'In-app price levels in dollars', place: 'DataBeat / Singular quarterly reports', url: 'https://ppc.land/us-programmatic-cpms-gain-51-year-over-year-databeat-finds/' },
-      { label: 'Display dollar price levels (vs index)', place: 'AdRoll Q3 report', url: 'https://searchengineland.com/display-ad-costs-fall-ahead-of-the-holiday-shopping-rush-490265' },
-      { label: 'Video Q1 to Q3 open-market dollar prices', place: 'DataBeat monthly report', url: 'https://databeat.io/blog/us-programmatic-trends-november-2025/' },
-      { label: 'October & November 2026 verified actuals', place: 'DataBeat & ANA Q4 2026 releases', url: 'https://databeat.io/blog/us-programmatic-trends-november-2025/' }
-    ];
-    mList.innerHTML = missingItems.map(item =>
-      `<li><strong>${escapeHtmlSafe(item.label)}:</strong> Not published yet — check <a href="${escapeHtmlSafe(item.url)}" target="_blank" rel="noopener">${escapeHtmlSafe(item.place)}</a>.</li>`
-    ).join('');
-  }
-
-  const srcBody = document.getElementById('bottomSourcesTableBody');
-  if (srcBody) {
-    srcBody.innerHTML = (TRENDS_DATA.records || []).map(r => `
-      <tr>
-        <td>${escapeHtmlSafe(r.channel)}: ${escapeHtmlSafe(r.metric)}</td>
-        <td>${r.source_url ? `<a href="${escapeHtmlSafe(r.source_url)}" target="_blank" rel="noopener">${escapeHtmlSafe(r.source)}</a>` : escapeHtmlSafe(r.source)}</td>
-        <td>${escapeHtmlSafe(r.source_date)}</td>
-        <td>${escapeHtmlSafe(r.scope)}</td>
-      </tr>`).join('');
-  }
-}
-
 function renderIndustryBenchmarks(customNow) {
   const qCtx = getQuarterContext(customNow || new Date());
-  const rows = buildBenchmarkMatrixData();
-  renderBenchTopAndSummary(qCtx, rows);
-  renderBenchChartsPair(rows, qCtx);
-  renderBenchMatrixTable(rows);
-  renderBottomSourcesFooter(qCtx);
+  const inventories = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.inventories)) ? INVENTORY_BENCH_DATA.inventories : [];
+  const sourcesCount = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.sources)) ? INVENTORY_BENCH_DATA.sources.length : 20;
+
+  const badgeEl = document.getElementById('benchQuarterStatusBadge');
+  const runEl = document.getElementById('benchLastAutoRun');
+  const noteEl = document.getElementById('dataLastUpdatedNote');
+  const srcLbl = document.getElementById('sourcesCountLbl');
+  if (srcLbl) srcLbl.textContent = String(sourcesCount);
+  if (badgeEl) badgeEl.textContent = activeBenchQuarter === 'ALL' ? 'All Quarters' : (activeBenchQuarter === 'Q4' ? 'Q4 Forecast' : `${activeBenchQuarter} Only`);
+  if (runEl) {
+    const latestLog = Array.isArray(FORECAST_LOG) && FORECAST_LOG.length ? FORECAST_LOG[FORECAST_LOG.length - 1] : null;
+    runEl.textContent = latestLog && latestLog.logged_at ? `Audit: ${latestLog.logged_at}` : `Audit: ${qCtx.refYear}-12-04`;
+  }
+  if (noteEl) {
+    noteEl.textContent = `Data as of ${INVENTORY_BENCH_DATA.data_as_of || '2026-12-04'} · ${sourcesCount} Verified Sources`;
+  }
+
+  renderExecKpis(inventories);
+  renderQualityChart();
+  renderMomentumChart();
+  renderExecMatrix(inventories);
 }
 
 function getSourceMeta(sourceName) {
@@ -1796,7 +1392,10 @@ function closeNewsModal() {
 }
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeNewsModal();
+  if (e.key === 'Escape') {
+    closeNewsModal();
+    closeSourcesModal();
+  }
 });
 
 function renderNewsCards() {
@@ -2245,21 +1844,23 @@ async function detectAPIAndHealth() {
 
 async function loadStaticDataFiles() {
   try {
-    const [tr, se, so, me, fl] = await Promise.all([
+    const [tr, ib, se, so, me, fl] = await Promise.all([
       fetch('./data/industry_trends.json?v=' + Date.now(), { signal: AbortSignal.timeout(10000) }),
+      fetch('./data/inventory_benchmarks_2026.json?v=' + Date.now(), { signal: AbortSignal.timeout(10000) }),
       fetch('./data/seasonality.json?v=' + Date.now(), { signal: AbortSignal.timeout(10000) }),
       fetch('./data/sources.json?v=' + Date.now(), { signal: AbortSignal.timeout(10000) }),
       fetch('./data/metrics.json?v=' + Date.now(), { signal: AbortSignal.timeout(10000) }),
       fetch('./data/forecast_log.json?v=' + Date.now(), { signal: AbortSignal.timeout(10000) })
     ]);
     if (tr.ok) TRENDS_DATA = await tr.json();
+    if (ib.ok) INVENTORY_BENCH_DATA = await ib.json();
     if (se.ok) SEASONALITY_DATA = await se.json();
     if (so.ok) SOURCES_DATA = await so.json();
     if (me.ok) METRICS_DATA = await me.json();
     if (fl.ok) FORECAST_LOG = await fl.json();
   } catch (e) {
     const chEl = document.getElementById('benchMatrixBody');
-    if (chEl) chEl.innerHTML = `<tr><td colspan="7"><div class="state-panel state-error"><p>Failed loading benchmark files at ${formatLocalDateTime(new Date().toISOString())}.</p><button type="button" class="btn-secondary" onclick="loadStaticDataFiles()">Retry</button></div></td></tr>`;
+    if (chEl) chEl.innerHTML = `<tr><td colspan="6"><div class="state-panel state-error"><p>Failed loading benchmark files at ${formatLocalDateTime(new Date().toISOString())}.</p><button type="button" class="btn-secondary" onclick="loadStaticDataFiles()">Retry</button></div></td></tr>`;
   }
 
   FORECAST_ROWS = computeForecastRows(SEASONALITY_DATA, TRENDS_DATA);
@@ -2278,7 +1879,7 @@ async function loadStaticDataFiles() {
     const sl = document.getElementById('suggestLink');
     if (sl) sl.href = `mailto:${METRICS_DATA.contact_config.suggestion_email}?subject=AdMax%20Benchmark%20Suggestion`;
   }
-  document.getElementById('hdrDataAsOf').textContent = `Data as of ${TRENDS_DATA.data_as_of || '2026-12-03'}`;
+  document.getElementById('hdrDataAsOf').textContent = `Data as of ${INVENTORY_BENCH_DATA.data_as_of || TRENDS_DATA.data_as_of || '2026-12-04'}`;
   renderIndustryBenchmarks();
   populateNewsFilters();
   renderFeedHealthTable();
