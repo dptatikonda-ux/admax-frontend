@@ -51,9 +51,21 @@ def resolve_active_groq_models(client) -> List[str]:
 
 
 def load_verified_data_digest() -> str:
-    """Load concise summary of data/industry_trends.json, seasonality.json, and metrics.json."""
+    """Load concise summary of live/persisted 2026+ inventory benchmarks, industry_trends.json, and seasonality.json."""
     data_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "data"))
-    lines = ["VERIFIED ADMAX DATASET (as of 2026-12-03):"]
+    lines = ["VERIFIED ADMAX BENCHMARKS & DATASET:"]
+    try:
+        from services.benchmark_updater import get_latest_benchmarks_payload
+        live_bench = get_latest_benchmarks_payload()
+        if live_bench and live_bench.get("inventories"):
+            lines.append(f"Benchmark As Of: {live_bench.get('data_as_of', '2026-12-04')} | Auto-Rollover Active Year: {live_bench.get('auto_sync', {}).get('active_year', 2026)} ({live_bench.get('auto_sync', {}).get('active_quarter', 'Q4')})")
+            for k in live_bench.get("kpis", []):
+                lines.append(f"- [KPI:{k.get('id')}] {k.get('label')}: {k.get('value')} ({k.get('unit')}) | {k.get('sub')} | Source: {k.get('source')}")
+            for inv in live_bench.get("inventories", []):
+                lines.append(f"- [Inventory:{inv.get('id')}] {inv.get('name')}: {inv.get('headline_metric')} | Tag: {inv.get('tag')}")
+    except Exception as e:
+        print(f"[chat] Failed loading live benchmark snapshot: {e}")
+
     try:
         trends_path = os.path.join(data_dir, "industry_trends.json")
         if os.path.exists(trends_path):

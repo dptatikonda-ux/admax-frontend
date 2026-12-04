@@ -11,6 +11,7 @@ from routes.chat import router as chat_router
 from routes.news import router as news_router
 from routes.knowledge import router as knowledge_router
 from routes.history import router as history_router
+from routes.benchmarks import router as benchmarks_router
 
 app = FastAPI(title="AdTech AI Agent")
 
@@ -26,6 +27,7 @@ app.include_router(chat_router, prefix="/api")
 app.include_router(news_router, prefix="/api")
 app.include_router(knowledge_router, prefix="/api")
 app.include_router(history_router, prefix="/api")
+app.include_router(benchmarks_router, prefix="/api")
 
 def scheduled_news():
     """Run daily 8am news feed fetch + benchmark Q4 check."""
