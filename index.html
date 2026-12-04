@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <title>AdMax Intelligence — Latest Updates &amp; Industry Trends</title>
 <link rel="stylesheet" href="styles.css">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
 </head>
 <body>
 
@@ -152,7 +153,7 @@
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <span class="exec-badge neutral" id="benchLastAutoRun">Audit: 2026-12-04</span>
               <button type="button" class="exec-sources-btn" id="sourcesModalBtn" onclick="openSourcesModal()" aria-haspopup="dialog" aria-controls="sourcesModal">
-                <span>Sources (<span id="sourcesCountLbl">20</span>)</span><span>&#8599;</span>
+                <span>Sources (<span id="sourcesCountLbl">24</span>)</span><span>&#8599;</span>
               </button>
             </div>
           </div>
@@ -162,12 +163,13 @@
             <div class="exec-pill-row" id="execInvNav" role="group" aria-label="Filter by inventory format">
               <span class="exec-pill-label">Inventory</span>
               <button type="button" class="exec-pill active" data-inv="ALL" onclick="setBenchInventory('ALL', this)">All</button>
+              <button type="button" class="exec-pill" data-inv="overall" onclick="setBenchInventory('overall', this)">Blended / Overall</button>
               <button type="button" class="exec-pill" data-inv="ctv" onclick="setBenchInventory('ctv', this)">CTV</button>
               <button type="button" class="exec-pill" data-inv="mobile_in_app" onclick="setBenchInventory('mobile_in_app', this)">Mobile In-App</button>
               <button type="button" class="exec-pill" data-inv="mobile_web" onclick="setBenchInventory('mobile_web', this)">Mobile Web</button>
               <button type="button" class="exec-pill" data-inv="desktop_display" onclick="setBenchInventory('desktop_display', this)">Desktop Display</button>
               <button type="button" class="exec-pill" data-inv="online_social_video" onclick="setBenchInventory('online_social_video', this)">Online &amp; Social Video</button>
-              <button type="button" class="exec-pill" data-inv="pdooh_audio" onclick="setBenchInventory('pdooh_audio', this)">pDOOH &amp; Audio</button>
+              <button type="button" class="exec-pill" data-inv="tablet" onclick="setBenchInventory('tablet', this)">Tablet</button>
             </div>
             <div class="exec-pill-row" id="benchQuarterNav" role="group" aria-label="Filter by quarter">
               <span class="exec-pill-label">Quarter</span>
@@ -218,13 +220,14 @@
             </article>
           </section>
 
-          <!-- 5. NUMBERS-ONLY QUARTERLY MATRIX -->
-          <section class="exec-card" aria-label="Quarterly inventory comparison matrix">
+          <!-- 5A. TABLE 1 — 2026 CPM RATES BY INVENTORY ($ ONLY) -->
+          <section class="exec-card" style="margin-bottom:14px" aria-label="2026 CPM Rates by Inventory ($ Only)">
             <div class="exec-card-head">
               <div>
-                <h3 class="exec-card-title" id="benchMatrixHeading">2026 Inventory Comparison (Q1 &ndash; Q4 Forecast)</h3>
-                <span class="exec-sub-metrics" id="benchMatrixSub">Crisp figures only &middot; Hover charts or click Sources (20) above for report citations</span>
+                <h3 class="exec-card-title" id="benchMatrixHeading">2026 CPM Rates by Inventory ($ Only)</h3>
+                <span class="exec-sub-metrics" id="benchMatrixSub">Dollar CPM benchmarks only ($X.XX) &middot; Q1&ndash;Q3 actuals &amp; Q4 2026 forecast</span>
               </div>
+              <span class="exec-badge neutral">$ USD Only</span>
             </div>
             <div class="exec-matrix-wrap">
               <table class="exec-matrix-table" id="benchMatrixTable">
@@ -235,11 +238,36 @@
                     <th>Q2 2026</th>
                     <th>Q3 2026</th>
                     <th>Q4 2026 Forecast</th>
-                    <th>Signal</th>
                   </tr>
                 </thead>
                 <tbody id="benchMatrixBody">
-                  <tr><td colspan="6" style="color:#94a3b8;padding:16px">Loading 2026 inventory benchmarks...</td></tr>
+                  <tr><td colspan="5" style="color:#94a3b8;padding:16px">Loading 2026 dollar CPM rates...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 5B. TABLE 2 — 2026 CPM GROWTH RATES (YOY % & MOM % — DATABEAT) -->
+          <section class="exec-card" aria-label="2026 CPM Growth Rates (YoY % and MoM %)">
+            <div class="exec-card-head">
+              <div>
+                <h3 class="exec-card-title" id="cpmGrowthHeading">2026 CPM Growth Rates (YoY % &amp; MoM % &mdash; DataBeat)</h3>
+                <span class="exec-sub-metrics" id="cpmGrowthSub">Color-coded directional shifts (Green = Positive &middot; Coral/Amber = Negative / Dip)</span>
+              </div>
+              <span class="exec-badge up">YoY % &amp; MoM %</span>
+            </div>
+            <div class="exec-matrix-wrap">
+              <table class="exec-matrix-table" id="cpmGrowthTable">
+                <thead id="cpmGrowthHead">
+                  <tr>
+                    <th>Segment / Inventory</th>
+                    <th>Q2 2026 (Apr&ndash;Jun)</th>
+                    <th>Q3 2026 (Aug&ndash;Sept)</th>
+                    <th>Q4 2026 (Oct&ndash;Nov)</th>
+                  </tr>
+                </thead>
+                <tbody id="cpmGrowthBody">
+                  <tr><td colspan="4" style="color:#94a3b8;padding:16px">Loading YoY % &amp; MoM % growth rates...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -250,7 +278,7 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
               <button type="button" class="btn-primary" onclick="downloadExport('all','csv')">Download CSV</button>
               <button type="button" class="btn-secondary" onclick="downloadExport('all','json')">Download JSON</button>
-              <button type="button" class="exec-sources-btn" style="padding:5px 10px;font-size:12px" onclick="openSourcesModal()">View All Sources (20)</button>
+              <button type="button" class="exec-sources-btn" style="padding:5px 10px;font-size:12px" onclick="openSourcesModal()"><span>View All Sources (<span id="sourcesFooterCountLbl">24</span>)</span></button>
             </div>
             <span id="dataLastUpdatedNote">Data as of 2026-12-04 &middot; Daily 8:00 AM UTC Auto-Check</span>
           </div>
@@ -305,11 +333,11 @@
     </div>
 
     <div class="ria-input-area">
-      <input type="file" id="riaFileInput" accept="image/png,image/jpeg,image/webp,.csv,.tsv,.txt" hidden onchange="riaHandleFileSelect(this.files && this.files[0])">
-      <button type="button" class="ria-attach-btn" id="riaAttachBtn" onclick="document.getElementById('riaFileInput').click()" title="Attach Google Sheet screenshot or CSV" aria-label="Attach Google Sheet screenshot or CSV">
+      <input type="file" id="riaFileInput" accept="image/png,image/jpeg,image/webp,.xlsx,.xls,.xlsm,.xlsb,.ods,.csv,.tsv,.txt" hidden onchange="riaHandleFileSelect(this.files && this.files[0])">
+      <button type="button" class="ria-attach-btn" id="riaAttachBtn" onclick="document.getElementById('riaFileInput').click()" title="Attach Excel (.xlsx/.xls), CSV, or Google Sheet screenshot" aria-label="Attach Excel (.xlsx/.xls), CSV, or Google Sheet screenshot">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
       </button>
-      <textarea id="riaInput" aria-label="Ask Ria or paste a Google Sheet screenshot" placeholder="Ask Ria anything, or attach / Ctrl+V a Google Sheet screenshot..." rows="2" onkeydown="riaKey(event)" oninput="riaResize(this)"></textarea>
+      <textarea id="riaInput" aria-label="Ask Ria or attach Excel, CSV, or screenshot" placeholder="Ask Ria anything, or attach Excel (.xlsx/.xls), CSV, or screenshot..." rows="2" onkeydown="riaKey(event)" oninput="riaResize(this)"></textarea>
       <button type="button" class="ria-send" id="riaSend" onclick="riaSend()" aria-label="Send message to Ria">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
       </button>
@@ -340,7 +368,7 @@
   <div class="news-modal-card" style="max-width:780px">
     <div class="section-hdr" style="margin-bottom:0">
       <div>
-        <h2 id="sourcesModalTitle" style="font-family:var(--font-display);font-size:20px;line-height:1.3">2026 Industry Benchmarks — Verified Sources (<span id="sourcesModalCount">20</span>)</h2>
+        <h2 id="sourcesModalTitle" style="font-family:var(--font-display);font-size:20px;line-height:1.3">2026 Industry Benchmarks — Verified Sources (<span id="sourcesModalCount">24</span>)</h2>
         <p class="sec-sub">Click any report title below to open the primary publication in a new tab.</p>
       </div>
       <button type="button" class="btn-secondary" onclick="closeSourcesModal()" aria-label="Close sources modal">Close</button>
@@ -606,26 +634,50 @@ function formatTrendCitation(rec) {
 
 function buildExportDataset(mode) {
   const rows = [];
-  const invList = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.inventories)) ? INVENTORY_BENCH_DATA.inventories : [];
-  invList.forEach(inv => {
+  const srcCount = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.sources)) ? INVENTORY_BENCH_DATA.sources.length : 24;
+  const usdRows = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.cpm_rates_table)) ? INVENTORY_BENCH_DATA.cpm_rates_table : [];
+  usdRows.forEach(r => {
     ['q1', 'q2', 'q3', 'q4'].forEach(qk => {
-      const items = inv[qk] || [];
-      items.forEach((chip, idx) => {
+      const cell = r[qk];
+      if (!cell) return;
+      rows.push({
+        id: `usd_${r.id}_${qk}`,
+        section: 'cpm_rates_usd_2026',
+        channel: r.inventory,
+        metric: `${qk.toUpperCase()} CPM ($)`,
+        value: cell.val,
+        unit: 'USD',
+        period: qk === 'q4' ? 'Q4 2026 Forecast' : `${qk.toUpperCase()} 2026`,
+        change: '',
+        change_basis: cell.tip || '',
+        type: cell.forecast ? 'forecast' : 'actual',
+        source: `AdMax 2026 Inventory Benchmarks (${srcCount} Sources)`,
+        source_url: '',
+        source_date: INVENTORY_BENCH_DATA.data_as_of || '2026-12-04',
+        scope: 'Dollar CPM Only'
+      });
+    });
+  });
+
+  const growthRows = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.cpm_growth_table)) ? INVENTORY_BENCH_DATA.cpm_growth_table : [];
+  growthRows.forEach(g => {
+    ['q2', 'q3', 'q4'].forEach(qk => {
+      (g[qk] || []).forEach((chip, idx) => {
         rows.push({
-          id: `${inv.id}_${qk}_${idx + 1}`,
-          section: 'inventory_benchmarks_2026',
-          channel: inv.name,
-          metric: chip.m,
+          id: `growth_${g.id}_${qk}_${idx + 1}`,
+          section: 'cpm_growth_pct_2026',
+          channel: g.segment,
+          metric: `${qk.toUpperCase()} ${chip.k}`,
           value: chip.v,
-          unit: qk.toUpperCase(),
-          period: qk === 'q4' ? 'Q4 2026 Forecast' : `${qk.toUpperCase()} 2026`,
-          change: inv.headline_metric || '',
-          change_basis: inv.tag || '',
-          type: chip.t === 'forecast' ? 'forecast' : (chip.t || 'actual'),
-          source: 'AdMax 2026 Inventory Benchmarks (20 Sources)',
+          unit: 'YoY/MoM %',
+          period: `${qk.toUpperCase()} 2026`,
+          change: chip.v,
+          change_basis: chip.k,
+          type: chip.t === 'forecast' ? 'forecast' : 'actual',
+          source: 'DataBeat / Industry Benchmarks 2026',
           source_url: '',
           source_date: INVENTORY_BENCH_DATA.data_as_of || '2026-12-04',
-          scope: inv.dir_label || ''
+          scope: 'YoY % & MoM %'
         });
       });
     });
@@ -776,9 +828,11 @@ function openSourcesModal() {
   const listEl = document.getElementById('sourcesModalList');
   const countEl = document.getElementById('sourcesModalCount');
   const btnCountEl = document.getElementById('sourcesCountLbl');
+  const footerCountEl = document.getElementById('sourcesFooterCountLbl');
   const sources = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.sources)) ? INVENTORY_BENCH_DATA.sources : [];
   if (countEl) countEl.textContent = String(sources.length);
   if (btnCountEl) btnCountEl.textContent = String(sources.length);
+  if (footerCountEl) footerCountEl.textContent = String(sources.length);
   if (listEl) {
     listEl.innerHTML = sources.map(s =>
       `<li><a href="${escapeHtmlSafe(s.url)}" target="_blank" rel="noopener">${escapeHtmlSafe(s.title)} &#8599;</a></li>`
@@ -1095,78 +1149,118 @@ function renderChipsHtml(list) {
   }).join('')}</div>`;
 }
 
+function growthRowMatchesInv(row, invId) {
+  if (!invId || invId === 'ALL') return true;
+  if (row.inv_key === invId) return true;
+  if (invId === 'mobile_web' && (row.id === 'growth_display' || row.id === 'growth_mobile')) return true;
+  if (invId === 'desktop_display' && (row.id === 'growth_display' || row.id === 'growth_desktop')) return true;
+  if (invId === 'online_social_video' && (row.id === 'growth_social_video' || row.id === 'growth_video_ctv')) return true;
+  return false;
+}
+
+function renderUsdCell(cell) {
+  if (!cell || !cell.val) return '<td style="color:#64748b">—</td>';
+  const cls = cell.forecast ? 'color:#38bdf8;font-weight:700' : 'color:#f8fafc;font-weight:700';
+  const badge = cell.forecast
+    ? `<span style="${cls};font-variant-numeric:tabular-nums;white-space:nowrap" title="${escapeHtmlSafe(cell.tip || '')}">${escapeHtmlSafe(cell.val)}</span>`
+    : `<span style="${cls};font-variant-numeric:tabular-nums;white-space:nowrap" title="${escapeHtmlSafe(cell.tip || '')}">${escapeHtmlSafe(cell.val)}</span>`;
+  return `<td>${badge}</td>`;
+}
+
+function renderGrowthBadgesCell(list) {
+  if (!Array.isArray(list) || !list.length) {
+    return '<td style="color:#64748b;font-size:12px">—</td>';
+  }
+  return `<td><div class="exec-kv-list">${list.map(c => {
+    const toneCls = c.t === 'up' ? 't-up' : c.t === 'down' ? 't-down' : c.t === 'warn' ? 't-warn' : c.t === 'forecast' ? 't-forecast' : '';
+    return `<div class="exec-kv-chip ${toneCls}"><span class="k">${escapeHtmlSafe(c.k || '')}</span><span class="v">${escapeHtmlSafe(c.v || '')}</span></div>`;
+  }).join('')}</div></td>`;
+}
+
 function renderExecMatrix(inventories) {
-  const thead = document.getElementById('benchMatrixHead');
-  const tbody = document.getElementById('benchMatrixBody');
-  const heading = document.getElementById('benchMatrixHeading');
-  const subEl = document.getElementById('benchMatrixSub');
-  if (!tbody) return;
+  // Table 1: 2026 CPM Rates by Inventory ($ Only)
+  const t1Head = document.getElementById('benchMatrixHead');
+  const t1Body = document.getElementById('benchMatrixBody');
+  const t1Heading = document.getElementById('benchMatrixHeading');
+  const t1Sub = document.getElementById('benchMatrixSub');
+
+  // Table 2: 2026 CPM Growth Rates (YoY % & MoM % — DataBeat)
+  const t2Head = document.getElementById('cpmGrowthHead');
+  const t2Body = document.getElementById('cpmGrowthBody');
+  const t2Heading = document.getElementById('cpmGrowthHeading');
 
   const qMode = activeBenchQuarter;
-  const rows = activeBenchInventory === 'ALL'
-    ? inventories
-    : inventories.filter(i => i.id === activeBenchInventory);
+  const usdRowsAll = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.cpm_rates_table)) ? INVENTORY_BENCH_DATA.cpm_rates_table : [];
+  const usdRows = activeBenchInventory === 'ALL' ? usdRowsAll : usdRowsAll.filter(r => r.inv_key === activeBenchInventory);
 
-  if (heading) {
+  if (t1Heading) {
     const qLbl = qMode === 'ALL' ? 'Q1 – Q4 Forecast' : (qMode === 'Q4' ? 'Q4 2026 Forecast Only' : `${qMode} 2026 Only`);
-    const invLbl = activeBenchInventory === 'ALL' ? 'All 7 Inventories' : (rows[0]?.name || 'Selected Inventory');
-    heading.textContent = `2026 Inventory Comparison · ${invLbl} (${qLbl})`;
+    t1Heading.textContent = `2026 CPM Rates by Inventory ($ Only) · ${qLbl}`;
   }
-  if (subEl) {
-    subEl.textContent = 'Numbers-only quarterly metrics · Click ⓘ or Sources (20) above for report links';
+  if (t1Sub) {
+    t1Sub.textContent = 'Dollar CPM benchmarks only ($X.XX) · Hover values for source attribution or click ⓘ for Sources';
   }
-
-  if (thead) {
+  if (t1Head) {
     if (qMode === 'ALL') {
-      thead.innerHTML = '<tr><th>Inventory</th><th>Q1 2026</th><th>Q2 2026</th><th>Q3 2026</th><th>Q4 2026 Forecast</th><th>Signal</th></tr>';
+      t1Head.innerHTML = '<tr><th>Inventory</th><th>Q1 2026</th><th>Q2 2026</th><th>Q3 2026</th><th>Q4 2026 Forecast</th></tr>';
     } else {
       const qColTitle = qMode === 'Q4' ? 'Q4 2026 Forecast' : `${qMode} 2026`;
-      thead.innerHTML = `<tr><th>Inventory</th><th>${escapeHtmlSafe(qColTitle)}</th><th>2026 Headline Metric</th><th>Signal</th></tr>`;
+      t1Head.innerHTML = `<tr><th>Inventory</th><th>${escapeHtmlSafe(qColTitle)}</th></tr>`;
+    }
+  }
+  if (t1Body) {
+    if (!usdRows.length) {
+      t1Body.innerHTML = '<tr><td colspan="5" style="color:#94a3b8;padding:14px">No dollar CPM rates match this filter.</td></tr>';
+    } else {
+      const qKey = qMode === 'ALL' ? null : qMode.toLowerCase();
+      t1Body.innerHTML = usdRows.map(r => {
+        const nameCell = `<td><div class="exec-inv-name"><span>${escapeHtmlSafe(r.inventory)}</span><button type="button" class="exec-info-btn" onclick="openSourcesModal()" title="View primary report sources" aria-label="View sources for ${escapeHtmlSafe(r.inventory)}">&#8505;</button></div></td>`;
+        if (qMode === 'ALL') {
+          return `<tr>${nameCell}${renderUsdCell(r.q1)}${renderUsdCell(r.q2)}${renderUsdCell(r.q3)}${renderUsdCell(r.q4)}</tr>`;
+        }
+        return `<tr>${nameCell}${renderUsdCell(r[qKey])}</tr>`;
+      }).join('');
     }
   }
 
-  if (!rows.length) {
-    tbody.innerHTML = '<tr><td colspan="6" style="color:#94a3b8;padding:16px">Loading 2026 inventory benchmarks...</td></tr>';
-    return;
+  const growthRowsAll = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.cpm_growth_table)) ? INVENTORY_BENCH_DATA.cpm_growth_table : [];
+  const growthRows = growthRowsAll.filter(r => growthRowMatchesInv(r, activeBenchInventory));
+
+  if (t2Heading) {
+    const qLbl2 = qMode === 'ALL' ? 'Q2 – Q4 DataBeat Shifts' : (qMode === 'Q1' ? 'Q2–Q4 Start' : `${qMode} Only`);
+    t2Heading.textContent = `2026 CPM Growth Rates (YoY % & MoM %) · ${qLbl2}`;
   }
-
-  const qKey = qMode === 'ALL' ? null : qMode.toLowerCase();
-  tbody.innerHTML = rows.map(inv => {
-    const badgeCls = inv.direction === 'down' ? 'down' : inv.direction === 'warn' ? 'warn' : 'up';
-    const nameCell = `
-      <td>
-        <div class="exec-inv-name">
-          <span>${escapeHtmlSafe(inv.name)}</span>
-          <button type="button" class="exec-info-btn" onclick="openSourcesModal()" title="View primary report sources" aria-label="View sources for ${escapeHtmlSafe(inv.name)}">&#8505;</button>
-        </div>
-        <div class="exec-inv-tag">${escapeHtmlSafe(inv.tag || '')}</div>
-      </td>`;
-
-    if (qMode === 'ALL') {
-      return `
-        <tr>
-          ${nameCell}
-          <td>${renderChipsHtml(inv.q1)}</td>
-          <td>${renderChipsHtml(inv.q2)}</td>
-          <td>${renderChipsHtml(inv.q3)}</td>
-          <td>${renderChipsHtml(inv.q4)}</td>
-          <td><span class="exec-badge ${badgeCls}">${escapeHtmlSafe(inv.dir_label || '')}</span></td>
-        </tr>`;
+  if (t2Head) {
+    if (qMode === 'ALL' || qMode === 'Q1') {
+      t2Head.innerHTML = '<tr><th>Segment / Inventory</th><th>Q2 2026 (Apr–Jun)</th><th>Q3 2026 (Aug–Sept)</th><th>Q4 2026 (Oct–Nov)</th></tr>';
+    } else if (qMode === 'Q2') {
+      t2Head.innerHTML = '<tr><th>Segment / Inventory</th><th>Q2 2026 (Apr–Jun)</th></tr>';
+    } else if (qMode === 'Q3') {
+      t2Head.innerHTML = '<tr><th>Segment / Inventory</th><th>Q3 2026 (Aug–Sept)</th></tr>';
+    } else {
+      t2Head.innerHTML = '<tr><th>Segment / Inventory</th><th>Q4 2026 (Oct–Nov)</th></tr>';
     }
-    return `
-      <tr>
-        ${nameCell}
-        <td>${renderChipsHtml(inv[qKey])}</td>
-        <td><span style="color:#e2e8f0;font-weight:700;font-size:12px">${escapeHtmlSafe(inv.headline_metric || '')}</span></td>
-        <td><span class="exec-badge ${badgeCls}">${escapeHtmlSafe(inv.dir_label || '')}</span></td>
-      </tr>`;
-  }).join('');
+  }
+  if (t2Body) {
+    if (!growthRows.length) {
+      t2Body.innerHTML = '<tr><td colspan="4" style="color:#94a3b8;padding:14px">See Table 1 above for USD CPM benchmarks for this segment.</td></tr>';
+    } else {
+      t2Body.innerHTML = growthRows.map(r => {
+        const segCell = `<td><div class="exec-inv-name"><span>${escapeHtmlSafe(r.segment)}</span><button type="button" class="exec-info-btn" onclick="openSourcesModal()" title="View primary report sources" aria-label="View sources for ${escapeHtmlSafe(r.segment)}">&#8505;</button></div></td>`;
+        if (qMode === 'ALL' || qMode === 'Q1') {
+          return `<tr>${segCell}${renderGrowthBadgesCell(r.q2)}${renderGrowthBadgesCell(r.q3)}${renderGrowthBadgesCell(r.q4)}</tr>`;
+        }
+        const qKey2 = qMode.toLowerCase();
+        return `<tr>${segCell}${renderGrowthBadgesCell(r[qKey2])}</tr>`;
+      }).join('');
+    }
+  }
 }
 
 function renderIndustryBenchmarks(customNow) {
   const qCtx = getQuarterContext(customNow || new Date());
   const inventories = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.inventories)) ? INVENTORY_BENCH_DATA.inventories : [];
-  const sourcesCount = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.sources)) ? INVENTORY_BENCH_DATA.sources.length : 20;
+  const sourcesCount = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.sources)) ? INVENTORY_BENCH_DATA.sources.length : 24;
   const autoSync = INVENTORY_BENCH_DATA && INVENTORY_BENCH_DATA.auto_sync ? INVENTORY_BENCH_DATA.auto_sync : null;
   const displayYear = (autoSync && autoSync.active_year) ? autoSync.active_year : qCtx.currentYear;
 
@@ -1176,7 +1270,9 @@ function renderIndustryBenchmarks(customNow) {
   const runEl = document.getElementById('benchLastAutoRun');
   const noteEl = document.getElementById('dataLastUpdatedNote');
   const srcLbl = document.getElementById('sourcesCountLbl');
+  const footerSrcLbl = document.getElementById('sourcesFooterCountLbl');
   if (srcLbl) srcLbl.textContent = String(sourcesCount);
+  if (footerSrcLbl) footerSrcLbl.textContent = String(sourcesCount);
   if (titleEl) {
     titleEl.textContent = displayYear > 2026
       ? `2026–${displayYear} Industry Trends & Auto-Synced Benchmarks`
@@ -1624,9 +1720,45 @@ function riaSetAttachmentUI(name, thumbUrl) {
   if (prev) prev.classList.add('show');
 }
 
+function ensureSheetJs() {
+  return new Promise((resolve, reject) => {
+    if (typeof XLSX !== 'undefined') { resolve(XLSX); return; }
+    const existing = document.querySelector('script[data-sheetjs="1"]');
+    if (existing) {
+      existing.addEventListener('load', () => typeof XLSX !== 'undefined' ? resolve(XLSX) : reject(new Error('XLSX failed')));
+      existing.addEventListener('error', reject);
+      return;
+    }
+    const sc = document.createElement('script');
+    sc.src = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+    sc.dataset.sheetjs = '1';
+    sc.onload = () => typeof XLSX !== 'undefined' ? resolve(XLSX) : reject(new Error('XLSX unavailable'));
+    sc.onerror = () => reject(new Error('Could not load Excel parser library'));
+    document.head.appendChild(sc);
+  });
+}
+
+function parseExcelWorkbookToText(XlsLib, arrayBuf) {
+  const wb = XlsLib.read(new Uint8Array(arrayBuf), { type: 'array' });
+  const parts = [];
+  (wb.SheetNames || []).slice(0, 5).forEach(sheetName => {
+    const ws = wb.Sheets[sheetName];
+    if (!ws) return;
+    const csv = XlsLib.utils.sheet_to_csv(ws, { blankrows: false });
+    const lines = String(csv || '').split(/\r?\n/).filter(l => l.trim()).slice(0, 120);
+    if (lines.length) {
+      parts.push(`--- Sheet: ${sheetName} ---\n${lines.join('\n')}`);
+    }
+  });
+  return {
+    text: parts.join('\n\n').slice(0, 14000),
+    sheetCount: (wb.SheetNames || []).length
+  };
+}
+
 function riaHandleFileSelect(file) {
   if (!file) return;
-  const fname = file.name || 'screenshot.png';
+  const fname = file.name || 'attachment';
   if ((file.type || '').startsWith('image/') || /\.(png|jpe?g|webp|gif)$/i.test(fname)) {
     const reader = new FileReader();
     reader.onload = (ev) => {
@@ -1660,12 +1792,36 @@ function riaHandleFileSelect(file) {
     reader.readAsDataURL(file);
     return;
   }
+
+  if (/\.(xlsx|xls|xlsm|xlsb|ods)$/i.test(fname)) {
+    const abReader = new FileReader();
+    abReader.onload = async (ev) => {
+      const buf = ev.target?.result;
+      if (!buf) return;
+      try {
+        const XlsLib = await ensureSheetJs();
+        const parsed = parseExcelWorkbookToText(XlsLib, buf);
+        if (!parsed.text) {
+          riaAddError(`Excel file "${fname}" appears empty (no readable rows).`);
+          return;
+        }
+        riaAttachedImage = null;
+        riaAttachedSheetText = parsed.text;
+        riaSetAttachmentUI(`${fname} (${parsed.sheetCount} sheet${parsed.sheetCount === 1 ? '' : 's'})`, '');
+      } catch (err) {
+        riaAddError(`Could not parse Excel workbook "${fname}". Export as CSV or retry online.`);
+      }
+    };
+    abReader.readAsArrayBuffer(file);
+    return;
+  }
+
   const txtReader = new FileReader();
   txtReader.onload = (ev) => {
     const text = String(ev.target?.result || '').trim();
     if (!text) return;
     riaAttachedImage = null;
-    riaAttachedSheetText = text.slice(0, 12000);
+    riaAttachedSheetText = text.slice(0, 14000);
     riaSetAttachmentUI(fname, '');
   };
   txtReader.readAsText(file);
