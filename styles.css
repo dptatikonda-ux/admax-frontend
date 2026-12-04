@@ -1,43 +1,43 @@
-/* AdMax Intelligence — Unified Presentation Stylesheet
- * Single Accent: Indigo (--accent) | Fixed Semantic Status Colours + Text Labels
- * Responsive: 375px Mobile -> 1440px Desktop | WCAG 2.1 AA Contrast (Light & Dark)
+/* AdMax Intelligence — Unified Executive Dark-Slate Stylesheet
+ * Single Accent: Executive Blue (--accent) | Fixed Semantic Status Colours + Text Labels
+ * Responsive: 375px Mobile -> 1440px Desktop | WCAG 2.1 AA Contrast (Dark-Slate Default & Light Toggle)
  */
 
 :root {
-  /* Surface & Text (Light Mode — WCAG AA >= 4.5:1) */
-  --bg-page: #F8FAFC;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #F1F5F9;
-  --bg-inset: #E2E8F0;
-  --text-primary: #0F172A;      /* 17.8:1 on #FFFFFF */
-  --text-secondary: #475569;    /* 7.5:1 on #FFFFFF */
-  --text-muted: #475569;        /* Keep >= 4.5:1 everywhere */
-  --border-subtle: #CBD5E1;
-  --border-strong: #94A3B8;
+  /* Default Executive Dark-Slate Palette matching 2026 Industry Trends */
+  --bg-page: #0B1220;
+  --bg-surface: #111C33;
+  --bg-subtle: #162033;
+  --bg-inset: #1E293B;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --border-subtle: #26334D;
+  --border-strong: #334155;
 
-  /* Single Brand Accent */
-  --accent: #4338CA;            /* 7.6:1 with #FFFFFF */
-  --accent-hover: #3730A3;
-  --accent-soft: #EEF2FF;       /* Indigo-50 */
-  --accent-text: #3730A3;       /* 9.4:1 on #EEF2FF */
-  --focus-ring: #4338CA;
+  /* Single Executive Accent */
+  --accent: #2563EB;
+  --accent-hover: #3B82F6;
+  --accent-soft: rgba(37, 99, 235, 0.16);
+  --accent-text: #60A5FA;
+  --focus-ring: #60A5FA;
 
   /* Fixed Semantic Status Tokens */
-  --danger-text: #B91C1C;       /* 6.4:1 on #FEF2F2 */
-  --danger-bg: #FEF2F2;
-  --danger-border: #FECACA;
+  --danger-text: #FB7185;
+  --danger-bg: rgba(244, 63, 94, 0.16);
+  --danger-border: rgba(244, 63, 94, 0.35);
 
-  --warning-text: #92400E;      /* 7.0:1 on #FFFBEB */
-  --warning-bg: #FFFBEB;
-  --warning-border: #FDE68A;
+  --warning-text: #FBBF24;
+  --warning-bg: rgba(245, 158, 11, 0.16);
+  --warning-border: rgba(245, 158, 11, 0.35);
 
-  --success-text: #065F46;      /* 7.4:1 on #ECFDF5 */
-  --success-bg: #ECFDF5;
-  --success-border: #A7F3D0;
+  --success-text: #34D399;
+  --success-bg: rgba(16, 185, 129, 0.16);
+  --success-border: rgba(16, 185, 129, 0.35);
 
-  --neutral-text: #334155;      /* 9.2:1 on #F1F5F9 */
-  --neutral-bg: #F1F5F9;
-  --neutral-border: #CBD5E1;
+  --neutral-text: #CBD5E1;
+  --neutral-bg: #1E293B;
+  --neutral-border: #334155;
 
   /* Typography Scale */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -56,43 +56,43 @@
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-pill: 999px;
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 2px 6px rgba(2, 6, 23, 0.38);
 }
 
-body.dark {
-  --bg-page: #0B1120;
-  --bg-surface: #111827;
-  --bg-subtle: #1E293B;
-  --bg-inset: #334155;
-  --text-primary: #F8FAFC;      /* 17.4:1 on #111827 */
-  --text-secondary: #CBD5E1;    /* 11.4:1 on #111827 */
-  --text-muted: #CBD5E1;        /* Avoid dim slate on dark surfaces */
-  --border-subtle: #334155;
-  --border-strong: #475569;
+body.light {
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-inset: #E2E8F0;
+  --text-primary: #0F172A;      /* 17.8:1 on #FFFFFF */
+  --text-secondary: #475569;    /* 7.5:1 on #FFFFFF */
+  --text-muted: #475569;
+  --border-subtle: #CBD5E1;
+  --border-strong: #94A3B8;
 
-  --accent: #4F46E5;            /* Button fill with #FFFFFF: 5.5:1 */
-  --accent-hover: #6366F1;
-  --accent-soft: #1E1B4B;
-  --accent-text: #C7D2FE;       /* 10.6:1 on #111827 */
-  --focus-ring: #A5B4FC;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-soft: #EFF6FF;
+  --accent-text: #1D4ED8;
+  --focus-ring: #2563EB;
 
-  --danger-text: #FCA5A5;       /* 8.3:1 on #450A0A */
-  --danger-bg: #450A0A;
-  --danger-border: #991B1B;
+  --danger-text: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
 
-  --warning-text: #FDE68A;      /* 12.0:1 on #451A03 */
-  --warning-bg: #451A03;
-  --warning-border: #B45309;
+  --warning-text: #92400E;
+  --warning-bg: #FFFBEB;
+  --warning-border: #FDE68A;
 
-  --success-text: #6EE7B7;      /* 9.1:1 on #064E3B */
-  --success-bg: #064E3B;
-  --success-border: #047857;
+  --success-text: #065F46;
+  --success-bg: #ECFDF5;
+  --success-border: #A7F3D0;
 
-  --neutral-text: #E2E8F0;      /* 10.5:1 on #1E293B */
-  --neutral-bg: #1E293B;
-  --neutral-border: #475569;
+  --neutral-text: #334155;
+  --neutral-bg: #F1F5F9;
+  --neutral-border: #CBD5E1;
 
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
 /* Reset & Accessibility Focus */
@@ -2451,21 +2451,21 @@ textarea.form-control { font-family: var(--font-mono); }
 
 /* EXECUTIVE INDUSTRY TRENDS LAYOUT & CHART SYSTEM */
 :root {
-  --buyer-line: #4338CA;
-  --buyer-soft: rgba(67, 56, 202, 0.14);
+  --buyer-line: #60A5FA;
+  --buyer-soft: rgba(96, 165, 250, 0.18);
+  --pub-line: #2DD4BF;
+  --pub-soft: rgba(45, 212, 191, 0.18);
+  --missing-line: #94A3B8;
+  --forecast-band: rgba(56, 189, 248, 0.20);
+}
+
+body.light {
+  --buyer-line: #2563EB;
+  --buyer-soft: rgba(37, 99, 235, 0.14);
   --pub-line: #0F766E;
   --pub-soft: rgba(15, 118, 110, 0.14);
   --missing-line: #64748B;
   --forecast-band: rgba(180, 83, 9, 0.16);
-}
-
-body.dark {
-  --buyer-line: #818CF8;
-  --buyer-soft: rgba(129, 140, 248, 0.18);
-  --pub-line: #2DD4BF;
-  --pub-soft: rgba(45, 212, 191, 0.18);
-  --missing-line: #94A3B8;
-  --forecast-band: rgba(245, 158, 11, 0.20);
 }
 
 .exec-intro {
@@ -3016,7 +3016,7 @@ body.dark {
   transition: background .15s, color .15s;
 }
 .ria-attach-btn:hover {
-  background: var(--accent-bg);
+  background: var(--accent-soft);
   color: var(--accent-text);
 }
 .ria-msg-img {

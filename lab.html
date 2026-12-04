@@ -29,7 +29,7 @@
   <div class="header-right">
     <span class="status-badge status-info" id="hdrDataAsOf">Data as of 2026-12-03</span>
     <span class="status-badge status-info" id="labSavedBadge">Saved (<span id="labSavedCount">0</span>)</span>
-    <button type="button" class="btn-secondary" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle light or dark color theme">Dark Theme</button>
+    <button type="button" class="btn-secondary" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle light or dark color theme">Light Theme</button>
     <a href="history.html" class="btn-quiet">Chat History</a>
   </div>
 </header>
@@ -313,17 +313,17 @@ function escapeHtmlSafe(t) {
 }
 
 function toggleTheme() {
-  document.body.classList.toggle('dark');
-  const d = document.body.classList.contains('dark');
-  localStorage.setItem('theme', d ? 'dark' : 'light');
-  document.getElementById('themeToggleBtn').textContent = d ? 'Light Theme' : 'Dark Theme';
+  document.body.classList.toggle('light');
+  const isLight = document.body.classList.contains('light');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  document.getElementById('themeToggleBtn').textContent = isLight ? 'Dark Theme' : 'Light Theme';
 }
 (function initTheme() {
   const qp = new URLSearchParams(window.location.search).get('theme');
-  const d = qp ? qp === 'dark' : (localStorage.getItem('theme') === 'dark');
-  document.body.classList.toggle('dark', d);
+  const isLight = qp ? qp === 'light' : (localStorage.getItem('theme') === 'light');
+  document.body.classList.toggle('light', isLight);
   const b = document.getElementById('themeToggleBtn');
-  if (b) b.textContent = d ? 'Light Theme' : 'Dark Theme';
+  if (b) b.textContent = isLight ? 'Dark Theme' : 'Light Theme';
 })();
 
 function selectTool(toolName) {

@@ -7,18 +7,18 @@
       "label": "Overall CPM",
       "value": "+24.5%",
       "unit": "YoY",
-      "sub": "-1.7% MoM (Oct DataBeat)",
+      "sub": "-1.7% MoM (Oct Actual · Nov DataBeat)",
       "tone": "up",
-      "source": "DataBeat US Programmatic Trends — Oct 2026"
+      "source": "DataBeat US Programmatic Trends — November 2026"
     },
     {
       "id": "fill_rate",
       "label": "Fill Rate",
       "value": "+29.7%",
       "unit": "YoY",
-      "sub": "Q4 Oct/Nov Recovery",
+      "sub": "Oct Actual · Q4 Recovery",
       "tone": "up",
-      "source": "DataBeat US Programmatic Trends — Oct 2026"
+      "source": "DataBeat US Programmatic Trends — November 2026"
     },
     {
       "id": "ctv_viewability",
@@ -46,14 +46,15 @@
       "short": "Overall Market",
       "tag": "DataBeat Benchmark",
       "q1": [
-        { "m": "Agentic AI Buying", "v": "Emerging (Jun)", "t": "neutral" },
-        { "m": "App vs AMP", "v": "App Growth / AMP -", "t": "neutral" }
+        { "m": "CPM Reset (Jan)", "v": "-32.5% MoM", "t": "down" },
+        { "m": "US Supply (Mar)", "v": "+38.6% YoY", "t": "up" }
       ],
       "q2": [
         { "m": "Agentic AI Buying", "v": "Emerging (Jun)", "t": "neutral" },
-        { "m": "App vs AMP", "v": "App Growth / AMP -", "t": "neutral" }
+        { "m": "US Supply (Jun*)", "v": "+51.0% YoY", "t": "up" }
       ],
       "q3": [
+        { "m": "App vs AMP (Jul)", "v": "App Growth / AMP -", "t": "neutral" },
         { "m": "CPM (Aug)", "v": "+43.0% YoY / +19.3% MoM", "t": "up" },
         { "m": "CPM (Sept)", "v": "+24.8% YoY / +1.7% MoM", "t": "up" },
         { "m": "Fill Rate", "v": "+3.3% MoM / +0.8% YoY", "t": "up" }

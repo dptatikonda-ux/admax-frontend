@@ -27,7 +27,7 @@
     </div>
   </div>
   <div class="header-right">
-    <button type="button" class="btn-secondary" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Light or Dark Theme">Dark Theme</button>
+    <button type="button" class="btn-secondary" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Light or Dark Theme">Light Theme</button>
     <a href="index.html" class="btn-primary">New Chat with Ria</a>
   </div>
 </header>
@@ -78,22 +78,22 @@
 
 <script>
 function toggleTheme() {
-  document.body.classList.toggle('dark');
-  const isDark = document.body.classList.contains('dark');
-  localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  updateThemeButton(isDark);
+  document.body.classList.toggle('light');
+  const isLight = document.body.classList.contains('light');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  updateThemeButton(isLight);
 }
 
-function updateThemeButton(isDark) {
+function updateThemeButton(isLight) {
   const btn = document.getElementById('themeToggleBtn');
-  if (btn) btn.textContent = isDark ? 'Light Theme' : 'Dark Theme';
+  if (btn) btn.textContent = isLight ? 'Dark Theme' : 'Light Theme';
 }
 
 (function initTheme() {
-  const saved = localStorage.getItem('theme');
-  const isDark = saved === 'dark';
-  document.body.classList.toggle('dark', isDark);
-  updateThemeButton(isDark);
+  const qp = new URLSearchParams(window.location.search).get('theme');
+  const isLight = qp ? qp === 'light' : (localStorage.getItem('theme') === 'light');
+  document.body.classList.toggle('light', isLight);
+  updateThemeButton(isLight);
 })();
 
 let API = 'https://admax-adtech-agent.onrender.com/api';

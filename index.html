@@ -37,7 +37,7 @@
       <span class="status-dot" aria-hidden="true"></span>
       <span id="riaStatusText">Warming up, about 30 seconds</span>
     </span>
-    <button type="button" class="btn-secondary" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle light or dark color theme">Dark Theme</button>
+    <button type="button" class="btn-secondary" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle light or dark color theme">Light Theme</button>
     <button type="button" class="btn-primary" id="refreshBtn" onclick="refreshAllFeeds()" aria-label="Refresh latest industry news">Refresh</button>
     <a href="history.html" class="btn-quiet">Chat History</a>
   </div>
@@ -414,19 +414,19 @@ function escapeHtmlSafe(text) {
 }
 
 function toggleTheme() {
-  document.body.classList.toggle('dark');
-  const isDark = document.body.classList.contains('dark');
-  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  document.body.classList.toggle('light');
+  const isLight = document.body.classList.contains('light');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
   const btn = document.getElementById('themeToggleBtn');
-  if (btn) btn.textContent = isDark ? 'Light Theme' : 'Dark Theme';
+  if (btn) btn.textContent = isLight ? 'Dark Theme' : 'Light Theme';
 }
 
 (function initTheme() {
   const qp = new URLSearchParams(window.location.search).get('theme');
-  const isDark = qp ? qp === 'dark' : (localStorage.getItem('theme') === 'dark');
-  document.body.classList.toggle('dark', isDark);
+  const isLight = qp ? qp === 'light' : (localStorage.getItem('theme') === 'light');
+  document.body.classList.toggle('light', isLight);
   const btn = document.getElementById('themeToggleBtn');
-  if (btn) btn.textContent = isDark ? 'Light Theme' : 'Dark Theme';
+  if (btn) btn.textContent = isLight ? 'Dark Theme' : 'Light Theme';
 })();
 
 function switchMainTab(tabName) {
@@ -1167,19 +1167,37 @@ function renderIndustryBenchmarks(customNow) {
   const qCtx = getQuarterContext(customNow || new Date());
   const inventories = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.inventories)) ? INVENTORY_BENCH_DATA.inventories : [];
   const sourcesCount = (INVENTORY_BENCH_DATA && Array.isArray(INVENTORY_BENCH_DATA.sources)) ? INVENTORY_BENCH_DATA.sources.length : 20;
+  const autoSync = INVENTORY_BENCH_DATA && INVENTORY_BENCH_DATA.auto_sync ? INVENTORY_BENCH_DATA.auto_sync : null;
+  const displayYear = (autoSync && autoSync.active_year) ? autoSync.active_year : qCtx.currentYear;
 
+  const titleEl = document.getElementById('benchTopTitle');
+  const rollNoteEl = document.getElementById('benchRolloverNote');
   const badgeEl = document.getElementById('benchQuarterStatusBadge');
   const runEl = document.getElementById('benchLastAutoRun');
   const noteEl = document.getElementById('dataLastUpdatedNote');
   const srcLbl = document.getElementById('sourcesCountLbl');
   if (srcLbl) srcLbl.textContent = String(sourcesCount);
+  if (titleEl) {
+    titleEl.textContent = displayYear > 2026
+      ? `2026–${displayYear} Industry Trends & Auto-Synced Benchmarks`
+      : '2026 Industry Trends & Quarterly Comparison';
+  }
+  if (rollNoteEl) {
+    rollNoteEl.textContent = displayYear > 2026
+      ? `Post-Q4 Auto-Rollover Active (${autoSync?.active_quarter || 'Q' + qCtx.currentQ} ${displayYear}) · Live Sync Enabled`
+      : 'Numbers-only executive metrics · Q1–Q3 actuals · Q4 forecast · Daily auto-sync';
+  }
   if (badgeEl) badgeEl.textContent = activeBenchQuarter === 'ALL' ? 'All Quarters' : (activeBenchQuarter === 'Q4' ? 'Q4 Forecast' : `${activeBenchQuarter} Only`);
   if (runEl) {
-    const latestLog = Array.isArray(FORECAST_LOG) && FORECAST_LOG.length ? FORECAST_LOG[FORECAST_LOG.length - 1] : null;
-    runEl.textContent = latestLog && latestLog.logged_at ? `Audit: ${latestLog.logged_at}` : `Audit: ${qCtx.refYear}-12-04`;
+    if (autoSync && autoSync.last_checked_at) {
+      runEl.textContent = `Auto-Sync: ${String(autoSync.last_checked_at).slice(0, 10)}`;
+    } else {
+      const latestLog = Array.isArray(FORECAST_LOG) && FORECAST_LOG.length ? FORECAST_LOG[FORECAST_LOG.length - 1] : null;
+      runEl.textContent = latestLog && latestLog.logged_at ? `Auto-Sync: ${String(latestLog.logged_at).slice(0, 10)}` : `Auto-Sync: ${qCtx.refYear}-12-04`;
+    }
   }
   if (noteEl) {
-    noteEl.textContent = `Data as of ${INVENTORY_BENCH_DATA.data_as_of || '2026-12-04'} · ${sourcesCount} Verified Sources`;
+    noteEl.textContent = `Data as of ${INVENTORY_BENCH_DATA.data_as_of || '2026-12-04'} · ${sourcesCount} Verified Sources · Daily 8:00 AM UTC Auto-Sync`;
   }
 
   renderExecKpis(inventories);
@@ -1883,6 +1901,26 @@ async function loadStaticDataFiles() {
   renderIndustryBenchmarks();
   populateNewsFilters();
   renderFeedHealthTable();
+  syncLiveBenchmarksFromBackend();
+}
+
+async function syncLiveBenchmarksFromBackend(forceRefresh = false) {
+  try {
+    const endpoint = forceRefresh ? `${API}/benchmarks/refresh` : `${API}/benchmarks/latest`;
+    const opts = forceRefresh
+      ? { method: 'POST', signal: AbortSignal.timeout(30000) }
+      : { signal: AbortSignal.timeout(15000) };
+    const r = await fetch(endpoint, opts);
+    if (!r.ok) return;
+    const raw = await r.json();
+    const payload = forceRefresh ? raw.snapshot : raw;
+    if (payload && Array.isArray(payload.inventories) && payload.inventories.length) {
+      INVENTORY_BENCH_DATA = payload;
+      const hdr = document.getElementById('hdrDataAsOf');
+      if (hdr) hdr.textContent = `Data as of ${payload.data_as_of || '2026-12-04'}`;
+      renderIndustryBenchmarks();
+    }
+  } catch (e) {}
 }
 
 async function fetchPrebidLatestRelease() {
@@ -1974,7 +2012,7 @@ async function refreshAllFeeds() {
   } catch (e) {
     fetchMessage = e.name === 'AbortError' ? 'Feed refresh timed out after 90s.' : 'Feed refresh request failed.';
   }
-  await Promise.all([loadNews(), loadFeedHealth()]);
+  await Promise.all([loadNews(), loadFeedHealth(), syncLiveBenchmarksFromBackend(true)]);
   if (!fetchOk && fetchMessage) {
     const cachedIso = localStorage.getItem('admax_last_news_fetch');
     setNewsStatusBar('is-warning', `${fetchMessage} Last successful fetch: ${cachedIso ? formatLocalDateTime(cachedIso) : 'Not available'}.`, true);
