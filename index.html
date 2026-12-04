@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <title>AdMax Intelligence — Latest Updates &amp; Industry Trends</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261204c">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
 </head>
 <body>
@@ -444,14 +444,14 @@ function escapeHtmlSafe(text) {
 function toggleTheme() {
   document.body.classList.toggle('light');
   const isLight = document.body.classList.contains('light');
-  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  localStorage.setItem('admax_theme_v2', isLight ? 'light' : 'dark');
   const btn = document.getElementById('themeToggleBtn');
   if (btn) btn.textContent = isLight ? 'Dark Theme' : 'Light Theme';
 }
 
 (function initTheme() {
   const qp = new URLSearchParams(window.location.search).get('theme');
-  const isLight = qp ? qp === 'light' : (localStorage.getItem('theme') === 'light');
+  const isLight = qp ? qp === 'light' : (localStorage.getItem('admax_theme_v2') === 'light');
   document.body.classList.toggle('light', isLight);
   const btn = document.getElementById('themeToggleBtn');
   if (btn) btn.textContent = isLight ? 'Dark Theme' : 'Light Theme';
@@ -986,18 +986,18 @@ function renderQualityChart() {
   let svg = '';
   // Legend
   if (activeQualityMetric !== 'ivt') {
-    svg += `<rect x="${padL}" y="10" width="10" height="10" rx="2" fill="#14b8a6"/><text x="${padL + 15}" y="19" font-size="10.5" font-weight="600" fill="#cbd5e1">Viewability (%) · DoubleVerify / IAS</text>`;
+    svg += `<rect x="${padL}" y="10" width="10" height="10" rx="2" fill="#14b8a6"/><text x="${padL + 15}" y="19" font-size="10.5" font-weight="600" fill="var(--text-secondary)">Viewability (%) · DoubleVerify / IAS</text>`;
   }
   if (activeQualityMetric !== 'viewability') {
     const lx = activeQualityMetric === 'grouped' ? padL + 225 : padL;
-    svg += `<rect x="${lx}" y="10" width="10" height="10" rx="2" fill="#f43f5e"/><text x="${lx + 15}" y="19" font-size="10.5" font-weight="600" fill="#cbd5e1">US IVT (%) · Pixalate Q2 2026</text>`;
+    svg += `<rect x="${lx}" y="10" width="10" height="10" rx="2" fill="#f43f5e"/><text x="${lx + 15}" y="19" font-size="10.5" font-weight="600" fill="var(--text-secondary)">US IVT (%) · Pixalate Q2 2026</text>`;
   }
 
   // Gridlines 0..100
   [0, 25, 50, 75, 100].forEach(tick => {
     const yy = yOf(tick).toFixed(1);
-    svg += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="#334155" stroke-width="${tick === 0 ? 1.3 : 1}" stroke-dasharray="${tick === 0 ? '' : '3 3'}"/>`;
-    svg += `<text x="${padL - 7}" y="${(Number(yy) + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#94a3b8">${tick}%</text>`;
+    svg += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="var(--border-subtle)" stroke-width="${tick === 0 ? 1.3 : 1}" stroke-dasharray="${tick === 0 ? '' : '3 3'}"/>`;
+    svg += `<text x="${padL - 7}" y="${(Number(yy) + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--text-muted)">${tick}%</text>`;
   });
 
   const groupW = plotW / Math.max(1, cats.length);
@@ -1010,7 +1010,7 @@ function renderQualityChart() {
     const isHit = inventoryMatchesQualityLabel(activeBenchInventory, cat.fullLabel);
     const barOp = isHit ? '1' : '0.32';
 
-    svg += `<text x="${cx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="11" font-weight="700" fill="${isHit ? '#f8fafc' : '#64748b'}">${escapeHtmlSafe(cat.label)}</text>`;
+    svg += `<text x="${cx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="11" font-weight="700" fill="${isHit ? 'var(--text-primary)' : 'var(--text-muted)'}">${escapeHtmlSafe(cat.label)}</text>`;
 
     const drawBar = (item, xLeft, fillColor, lblColor, metricTitle) => {
       if (!item) return;
@@ -1018,23 +1018,23 @@ function renderQualityChart() {
       const bh = Math.max(3, baseLine - topY);
       const valTxt = `${item.value.toFixed(1)}%`;
       svg += `<rect x="${xLeft.toFixed(1)}" y="${topY.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${fillColor}" fill-opacity="${barOp}" class="chart-point-hit" tabindex="0" role="button" aria-label="${escapeHtmlSafe(cat.fullLabel + ' ' + metricTitle + ': ' + valTxt)}" data-val="${escapeHtmlSafe(valTxt)}" data-period="${escapeHtmlSafe(cat.fullLabel + ' · ' + metricTitle)}" data-source="${escapeHtmlSafe(item.source || 'Industry Benchmark')}" data-date="2026"/>`;
-      svg += `<text x="${(xLeft + barW / 2).toFixed(1)}" y="${(topY - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isHit ? lblColor : '#64748b'}">${escapeHtmlSafe(valTxt)}</text>`;
+      svg += `<text x="${(xLeft + barW / 2).toFixed(1)}" y="${(topY - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isHit ? lblColor : 'var(--text-muted)'}">${escapeHtmlSafe(valTxt)}</text>`;
     };
 
     if (singleMode) {
       if (activeQualityMetric === 'viewability' && cat.v) {
-        drawBar(cat.v, cx - barW / 2, '#14b8a6', '#2dd4bf', 'Viewability');
+        drawBar(cat.v, cx - barW / 2, '#14b8a6', '#14b8a6', 'Viewability');
       } else if (activeQualityMetric === 'ivt' && cat.ivt) {
-        drawBar(cat.ivt, cx - barW / 2, '#f43f5e', '#fb7185', 'US IVT Rate');
+        drawBar(cat.ivt, cx - barW / 2, '#f43f5e', '#f43f5e', 'US IVT Rate');
       }
     } else {
       if (cat.v && cat.ivt) {
-        drawBar(cat.v, cx - barW - 2.5, '#14b8a6', '#2dd4bf', 'Viewability');
-        drawBar(cat.ivt, cx + 2.5, '#f43f5e', '#fb7185', 'US IVT Rate');
+        drawBar(cat.v, cx - barW - 2.5, '#14b8a6', '#14b8a6', 'Viewability');
+        drawBar(cat.ivt, cx + 2.5, '#f43f5e', '#f43f5e', 'US IVT Rate');
       } else if (cat.v) {
-        drawBar(cat.v, cx - barW / 2, '#14b8a6', '#2dd4bf', 'Viewability');
+        drawBar(cat.v, cx - barW / 2, '#14b8a6', '#14b8a6', 'Viewability');
       } else if (cat.ivt) {
-        drawBar(cat.ivt, cx - barW / 2, '#f43f5e', '#fb7185', 'US IVT Rate');
+        drawBar(cat.ivt, cx - barW / 2, '#f43f5e', '#f43f5e', 'US IVT Rate');
       }
     }
   });
@@ -1110,11 +1110,11 @@ function renderMomentumChart() {
   const xOf = (v) => padL + ((v - minP) / (maxP - minP)) * (W - padL - padR);
   const xZero = xOf(0);
 
-  let svg = `<line x1="${xZero.toFixed(1)}" y1="${padT - 4}" x2="${xZero.toFixed(1)}" y2="${H - padB}" stroke="#f8fafc" stroke-width="1.3"/>`;
+  let svg = `<line x1="${xZero.toFixed(1)}" y1="${padT - 4}" x2="${xZero.toFixed(1)}" y2="${H - padB}" stroke="var(--text-primary)" stroke-width="1.3"/>`;
   [-40, -20, 0, 20, 40, 60].forEach(tick => {
     const xx = xOf(tick).toFixed(1);
-    if (tick !== 0) svg += `<line x1="${xx}" y1="${padT - 4}" x2="${xx}" y2="${H - padB}" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>`;
-    svg += `<text x="${xx}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#94a3b8">${tick > 0 ? '+' : ''}${tick}%</text>`;
+    if (tick !== 0) svg += `<line x1="${xx}" y1="${padT - 4}" x2="${xx}" y2="${H - padB}" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="3 3"/>`;
+    svg += `<text x="${xx}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--text-muted)">${tick > 0 ? '+' : ''}${tick}%</text>`;
   });
 
   bars.forEach((b, i) => {
@@ -1125,10 +1125,10 @@ function renderMomentumChart() {
     const bx = b.pct >= 0 ? xZero : xVal;
     const bw = Math.max(4, Math.abs(xVal - xZero));
     const fill = b.kind === 'up' ? '#10b981' : b.kind === 'down' ? '#f43f5e' : b.kind === 'warn' ? '#f59e0b' : '#38bdf8';
-    const txtColor = b.kind === 'up' ? '#34d399' : b.kind === 'down' ? '#fb7185' : b.kind === 'warn' ? '#fbbf24' : '#38bdf8';
+    const txtColor = b.kind === 'up' ? 'var(--success-text)' : b.kind === 'down' ? 'var(--danger-text)' : b.kind === 'warn' ? 'var(--warning-text)' : 'var(--accent-text)';
     const valStr = `${b.pct > 0 ? '+' : ''}${b.pct.toFixed(1)}%`;
 
-    svg += `<text x="${padL - 8}" y="${(cy + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="600" fill="#e2e8f0">${escapeHtmlSafe(b.label)}</text>`;
+    svg += `<text x="${padL - 8}" y="${(cy + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--text-primary)">${escapeHtmlSafe(b.label)}</text>`;
     svg += `<rect x="${bx.toFixed(1)}" y="${(cy - barH / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${barH}" rx="3" fill="${fill}" class="chart-point-hit" tabindex="0" role="button" aria-label="${escapeHtmlSafe(b.label + ': ' + valStr)}" data-val="${escapeHtmlSafe(valStr)}" data-period="${escapeHtmlSafe(b.period)}" data-source="${escapeHtmlSafe(b.src)}" data-date="2026"/>`;
     const lblX = b.pct >= 0 ? xVal + 5 : xVal - 5;
     const anchor = b.pct >= 0 ? 'start' : 'end';
@@ -1159,11 +1159,9 @@ function growthRowMatchesInv(row, invId) {
 }
 
 function renderUsdCell(cell) {
-  if (!cell || !cell.val) return '<td style="color:#64748b">—</td>';
-  const cls = cell.forecast ? 'color:#38bdf8;font-weight:700' : 'color:#f8fafc;font-weight:700';
-  const badge = cell.forecast
-    ? `<span style="${cls};font-variant-numeric:tabular-nums;white-space:nowrap" title="${escapeHtmlSafe(cell.tip || '')}">${escapeHtmlSafe(cell.val)}</span>`
-    : `<span style="${cls};font-variant-numeric:tabular-nums;white-space:nowrap" title="${escapeHtmlSafe(cell.tip || '')}">${escapeHtmlSafe(cell.val)}</span>`;
+  if (!cell || !cell.val) return '<td style="color:var(--text-muted)">—</td>';
+  const cls = cell.forecast ? 'color:var(--accent-text);font-weight:700' : 'color:var(--text-primary);font-weight:700';
+  const badge = `<span style="${cls};font-variant-numeric:tabular-nums;white-space:nowrap" title="${escapeHtmlSafe(cell.tip || '')}">${escapeHtmlSafe(cell.val)}</span>`;
   return `<td>${badge}</td>`;
 }
 

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <title>AdMax Intelligence — Tools Lab</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261204c">
 </head>
 <body>
 
@@ -315,12 +315,12 @@ function escapeHtmlSafe(t) {
 function toggleTheme() {
   document.body.classList.toggle('light');
   const isLight = document.body.classList.contains('light');
-  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  localStorage.setItem('admax_theme_v2', isLight ? 'light' : 'dark');
   document.getElementById('themeToggleBtn').textContent = isLight ? 'Dark Theme' : 'Light Theme';
 }
 (function initTheme() {
   const qp = new URLSearchParams(window.location.search).get('theme');
-  const isLight = qp ? qp === 'light' : (localStorage.getItem('theme') === 'light');
+  const isLight = qp ? qp === 'light' : (localStorage.getItem('admax_theme_v2') === 'light');
   document.body.classList.toggle('light', isLight);
   const b = document.getElementById('themeToggleBtn');
   if (b) b.textContent = isLight ? 'Dark Theme' : 'Light Theme';
