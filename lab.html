@@ -548,23 +548,103 @@ const REQ_SAMPLE_INPUTS = {
   ortb: JSON.stringify({ id: 'req-1', tmax: 1200, imp: [{ id: '1', bidfloor: 2.75, banner: { format: [{ w: 300, h: 250 }] } }], regs: { ext: { gdpr: 1, us_privacy: '1YNN' } }, user: { ext: { consent: 'CP12345', eids: [{ source: 'uidapi.com' }] } } }, null, 2)
 };
 function loadSampleRequest(k) { document.getElementById('reqInspectorInput').value = REQ_SAMPLE_INPUTS[k]; inspectAdRequest(); }
+function formatReqValPreview(val) {
+  const s = typeof val === 'string' ? val : JSON.stringify(val);
+  if (!s) return '(empty)';
+  return s.length > 380 ? `${s.slice(0, 380)} ... (+${s.length - 380} chars)` : s;
+}
+
 function inspectAdRequest() {
-  const raw = document.getElementById('reqInspectorInput').value.trim();
+  const rawInput = document.getElementById('reqInspectorInput').value.trim();
   const wrap = document.getElementById('reqInspectorResults');
   const errBox = document.getElementById('reqInspectorError');
   if (errBox) { errBox.style.display = 'none'; errBox.textContent = ''; }
-  if (!raw) { wrap.style.display = 'none'; return; }
+  if (!rawInput) { wrap.style.display = 'none'; return; }
+
+  // Trim optional log prefix before first '{' if pasting an OpenRTB JSON payload
+  let raw = rawInput;
+  if (!raw.startsWith('{') && !/^https?:\/\//i.test(raw) && raw.includes('{"')) {
+    raw = raw.slice(raw.indexOf('{'));
+  }
+
   const rows = [];
-  let reqType = 'Query Request', score = 100, priv = 'Not signaled', floorOrSize = 'Not set', identity = 'None detected';
+  let reqType = 'Query Request', score = 100, priv = 'Not signaled', privSub = 'GDPR · USP · GPP', floorOrSize = 'Not set', identity = 'None detected';
   if (raw.startsWith('{')) {
     reqType = 'OpenRTB JSON';
     try {
       const obj = JSON.parse(raw);
-      Object.entries(obj).forEach(([k, v]) => rows.push({ k, cat: 'OpenRTB', v: JSON.stringify(v), s: 'valid', meaning: `OpenRTB top-level ${k}` }));
-      priv = obj.regs?.ext?.gdpr ? (obj.user?.ext?.consent ? 'Compliant' : 'Missing Consent') : 'Not signaled';
       const imp = Array.isArray(obj.imp) && obj.imp[0] ? obj.imp[0] : {};
-      floorOrSize = imp.bidfloor ? `$${imp.bidfloor} floor` : 'No floor set';
-      identity = obj.user?.ext?.eids ? `${obj.user.ext.eids.length} EID(s)` : 'No EIDs';
+      const regs = obj.regs || {};
+      const regsExt = regs.ext || {};
+      const userObj = obj.user || {};
+      const userExt = userObj.ext || {};
+      const eids = Array.isArray(userObj.eids) ? userObj.eids : (Array.isArray(userExt.eids) ? userExt.eids : []);
+
+      // Unpack key OpenRTB signals into crisp inspectable rows + top-level keys
+      if (imp.tagid) rows.push({ k: 'imp[0].tagid', cat: 'Inventory', v: String(imp.tagid), s: 'valid', meaning: 'Ad slot / placement identifier' });
+      if (imp.bidfloor !== undefined && imp.bidfloor !== null) rows.push({ k: 'imp[0].bidfloor', cat: 'Floor', v: `${imp.bidfloor} ${imp.bidfloorcur || 'USD'}`, s: 'valid', meaning: 'Minimum reserve CPM price' });
+      const bFmt = imp.banner?.format?.[0];
+      const wVal = imp.banner?.w || bFmt?.w || imp.video?.w;
+      const hVal = imp.banner?.h || bFmt?.h || imp.video?.h;
+      const sizeStr = (wVal && hVal) ? `${wVal}x${hVal}` : '';
+      if (sizeStr) rows.push({ k: 'imp[0].size', cat: 'Creative', v: sizeStr, s: 'valid', meaning: 'Primary ad slot dimensions' });
+      if (obj.app?.name || obj.app?.bundle) rows.push({ k: 'app', cat: 'Inventory', v: `${obj.app.name || ''} (${obj.app.bundle || ''})`.trim(), s: 'valid', meaning: 'Mobile In-App publisher context' });
+      if (obj.site?.domain || obj.site?.page) rows.push({ k: 'site', cat: 'Inventory', v: obj.site.domain || obj.site.page, s: 'valid', meaning: 'Web domain / page context' });
+
+      const gdprFlag = regs.gdpr ?? regsExt.gdpr;
+      const consentStr = userObj.consent || userExt.consent;
+      const uspStr = regs.us_privacy || regsExt.us_privacy;
+      const gppStr = regs.gpp || regsExt.gpp;
+      const gppSid = regs.gpp_sid || regsExt.gpp_sid;
+      if (gppStr) rows.push({ k: 'regs.gpp', cat: 'Privacy', v: `${gppStr}${Array.isArray(gppSid) ? ' (sid: ' + gppSid.join(',') + ')' : ''}`, s: 'valid', meaning: 'IAB Global Privacy Platform string' });
+      if (uspStr) rows.push({ k: 'regs.us_privacy', cat: 'Privacy', v: String(uspStr), s: 'valid', meaning: 'CCPA / US Privacy string' });
+      if (gdprFlag !== undefined) rows.push({ k: 'regs.gdpr', cat: 'Privacy', v: `${gdprFlag}${consentStr ? ' (TCF consent set)' : ''}`, s: gdprFlag === 1 && !consentStr ? 'warning' : 'valid', meaning: gdprFlag === 1 ? 'GDPR applies' : 'GDPR not applicable (0)' });
+
+      if (eids.length) {
+        const providers = eids.map(e => e.source).filter(Boolean).join(', ');
+        rows.push({ k: 'user.eids', cat: 'Identity', v: providers || `${eids.length} EID(s)`, s: 'valid', meaning: `${eids.length} Extended ID provider(s)` });
+      }
+
+      const ortbMeaning = {
+        id: 'Auction bid request ID',
+        imp: 'Impression object(s) & floors',
+        app: 'In-app publisher metadata',
+        site: 'Web publisher metadata',
+        device: 'Device, OS, IP & UA signals',
+        user: 'User & Extended Identity (EIDs)',
+        at: `Auction type (${obj.at === 1 ? 'First Price' : obj.at === 2 ? 'Second Price' : obj.at})`,
+        tmax: 'Max bidder response timeout (ms)',
+        cur: 'Accepted bid currencies',
+        bcat: 'Blocked IAB advertiser categories',
+        source: 'Supply chain / transaction ID',
+        regs: 'Privacy regulations (GDPR / GPP / USP)'
+      };
+      Object.entries(obj).forEach(([k, v]) => {
+        rows.push({
+          k,
+          cat: k === 'regs' ? 'Privacy' : k === 'user' ? 'Identity' : k === 'imp' ? 'Inventory/Floor' : 'OpenRTB',
+          v: formatReqValPreview(v),
+          s: 'valid',
+          meaning: ortbMeaning[k] || `OpenRTB top-level ${k}`
+        });
+      });
+
+      const privParts = [];
+      if (gppStr) privParts.push('GPP');
+      if (uspStr) privParts.push(`USP (${uspStr})`);
+      if (gdprFlag === 1) privParts.push(consentStr ? 'GDPR Ok' : 'Missing TCF');
+      else if (gdprFlag === 0) privParts.push('GDPR=0');
+      priv = privParts.length ? privParts.join(' · ') : 'Not signaled';
+      if (gdprFlag === 1 && !consentStr) score -= 25;
+
+      const floorNum = Number(imp.bidfloor);
+      const floorFmt = Number.isFinite(floorNum) ? `$${floorNum.toFixed(2)}` : 'No floor';
+      floorOrSize = sizeStr ? `${floorFmt} · ${sizeStr}` : `${floorFmt} floor`;
+
+      const eidNames = eids.map(e => e.source).filter(Boolean);
+      identity = eids.length
+        ? `${eids.length} EID(s): ${eidNames.slice(0, 3).join(', ')}${eidNames.length > 3 ? '…' : ''}`
+        : (userObj.id || userObj.buyeruid ? 'Buyer/User ID set' : 'No EIDs');
     } catch (e) {
       wrap.style.display = 'none';
       if (errBox) {
@@ -588,16 +668,18 @@ function inspectAdRequest() {
       });
       if (!v) score -= 15;
     }
-    priv = params.get('gdpr') === '1' ? (params.get('gdpr_consent') ? 'Compliant' : 'Missing Consent') : (params.get('us_privacy') ? 'USP Set' : 'Not signaled');
-    floorOrSize = params.get('bidfloor') ? `$${params.get('bidfloor')} · ${params.get('sz') || 'any'}` : (params.get('sz') || `${rows.length} keys`);
+    priv = params.get('gdpr') === '1' ? (params.get('gdpr_consent') ? 'Compliant' : 'Missing Consent') : (params.get('us_privacy') ? `USP (${params.get('us_privacy')})` : 'Not signaled');
+    floorOrSize = params.get('bidfloor') ? `$${Number(params.get('bidfloor')).toFixed(2)} · ${params.get('sz') || 'any'}` : (params.get('sz') || `${rows.length} keys`);
     identity = params.get('ppid') ? 'PPID Present' : 'None in query';
   }
   wrap.style.display = 'flex';
+  wrap.style.flexDirection = 'column';
   document.getElementById('reqScoreVal').textContent = `${Math.max(0, score)}/100`;
   document.getElementById('reqTypeVal').textContent = reqType;
   document.getElementById('reqCountVal').textContent = `${rows.length} signals`;
   document.getElementById('reqSizeBytes').textContent = `${raw.length} bytes`;
   document.getElementById('reqPrivacyVal').textContent = priv;
+  document.getElementById('reqPrivacySub').textContent = privSub;
   document.getElementById('reqYieldVal').textContent = floorOrSize;
   document.getElementById('reqIdentitySub').textContent = identity;
   document.getElementById('reqSignalTableBody').innerHTML = rows.map(r => `<tr><td><code>${escapeHtmlSafe(r.k)}</code></td><td>${escapeHtmlSafe(r.cat)}</td><td><code>${escapeHtmlSafe(r.v)}</code></td><td><span class="audit-status ${r.s}">${r.s.toUpperCase()}</span></td><td>${escapeHtmlSafe(r.meaning)}</td></tr>`).join('');

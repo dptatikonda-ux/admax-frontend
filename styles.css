@@ -1100,7 +1100,14 @@ textarea.form-control { font-family: var(--font-mono); }
 }
 
 /* SORTABLE STICKY TABLES */
-.audit-results { margin-top: var(--space-3); }
+.audit-results {
+  margin-top: var(--space-3);
+  display: none;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+}
 
 .audit-summary {
   display: flex;
@@ -1116,7 +1123,10 @@ textarea.form-control { font-family: var(--font-mono); }
 }
 
 .audit-table-wrap {
-  max-height: 320px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  max-height: 440px;
   overflow: auto;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -1152,6 +1162,18 @@ textarea.form-control { font-family: var(--font-mono); }
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-primary);
   vertical-align: top;
+}
+
+.audit-table td code {
+  display: block;
+  max-width: 520px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--accent-text);
 }
 
 .audit-status {
@@ -1244,6 +1266,7 @@ textarea.form-control { font-family: var(--font-mono); }
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: var(--space-3);
+  min-width: 0;
 }
 
 .req-check-item {
@@ -2101,13 +2124,16 @@ textarea.form-control { font-family: var(--font-mono); }
   margin: var(--space-3) 0;
 }
 
-.req-kpi-lbl, .req-kpi-sub { font-size: var(--text-sm); color: var(--text-secondary); }
+.req-kpi-lbl, .req-kpi-sub { font-size: var(--text-sm); color: var(--text-secondary); overflow-wrap: anywhere; }
 .req-kpi-val {
   font-family: var(--font-display);
-  font-size: var(--text-lg);
+  font-size: 17px;
   font-weight: 700;
   color: var(--text-primary);
-  margin: 2px 0;
+  margin: 4px 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .risk-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
