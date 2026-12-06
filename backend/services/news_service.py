@@ -35,6 +35,8 @@ CORE_ADTECH = [
     "contextual targeting", "audience targeting",
     "ad revenue", "monetization", "yield optimization",
     "ad operations", "adops", "trafficking", "line item", "prebid.js",
+    "ctv", "connected tv", "supply-side", "demand-side", "ad-tech",
+    "retail media", "amazon ads", "omid", "gpp", "tcf",
 ]
 
 CRITICAL_KEYWORDS = [
@@ -137,13 +139,39 @@ def clean_text(text: str) -> str:
     text = re.sub(r"<[^>]+>", "", text or "")
     text = re.sub(r"https?://\S+\.(jpg|jpeg|png|gif|webp|svg)\S*", "", text, flags=re.IGNORECASE)
     text = re.sub(r"https?://\S+", "", text)
+    text = re.sub(r"\s*\[\.{3}\]\s*The post\s+.*$", "...", text, flags=re.IGNORECASE)
+    text = re.sub(r"\s*The post\s+.*?\s+appeared first on\s+.*$", "", text, flags=re.IGNORECASE)
     text = re.sub(r"\s+", " ", text)
     return text.strip()[:400]
 
 
+NON_ADTECH_EXCLUSIONS = re.compile(
+    r"(^game:\s|"
+    r"sixteen terms in four groups|"
+    r"\b(xbox|game pass|playstation|nintendo|dlc fighter|indie game|co-op|video game|esports)\b|"
+    r"\b(snickers|big game spot|super bowl\s+\d+|nfl game draws|thanksgiving eve nfl|box office)\b|"
+    r"\b(dei\b|employee attrition|wrongful termination|lanza\s+i-lab|compa[ñn][ií]a\s+especializada)\b)",
+    re.I,
+)
+
+CORE_ADTECH_RX = re.compile(
+    r"\b(?:"
+    + "|".join(
+        re.escape(k)
+        for k in sorted(CORE_ADTECH, key=len, reverse=True)
+    )
+    + r")\b",
+    re.I,
+)
+
+
 def is_adtech_relevant(title: str, summary: str) -> bool:
-    text = f"{title} {summary}".lower()
-    return any(k in text for k in CORE_ADTECH)
+    t = (title or "").strip()
+    s = (summary or "").strip()
+    blob = f"{t} {s}"
+    if NON_ADTECH_EXCLUSIONS.search(t) or NON_ADTECH_EXCLUSIONS.search(blob):
+        return False
+    return bool(CORE_ADTECH_RX.search(blob))
 
 
 def get_importance(title: str, summary: str) -> str:
@@ -375,6 +403,27 @@ def fetch_and_store_news() -> int:
             pass  # Duplicate URL in DB
 
     print(f"News fetch complete. Saved: {saved} | Skipped non-AdTech: {skipped}")
+    # Purge any previously stored non-AdTech rows (e.g. legacy 'game' matching 'gam')
+    try:
+        existing_rows = (
+            sb.table("adtech_news")
+            .select("id, title, summary")
+            .order("published_at", desc=True)
+            .limit(120)
+            .execute()
+            .data
+            or []
+        )
+        purged = 0
+        for row in existing_rows:
+            if not is_adtech_relevant(row.get("title", ""), row.get("summary", "")):
+                sb.table("adtech_news").delete().eq("id", row["id"]).execute()
+                purged += 1
+        if purged:
+            print(f"[news_service] Purged {purged} legacy non-AdTech rows from Supabase.")
+    except Exception as e:
+        print(f"[news_service] Legacy purge skipped: {e}")
+
     return saved
 
 
@@ -391,8 +440,12 @@ def get_latest_news(limit: int = 50) -> List[Dict[str, Any]]:
         sb.table("adtech_news")
         .select("*")
         .order("published_at", desc=True)
-        .limit(limit)
+        .limit(max(limit, 80))
         .execute()
     )
     rows = result.data or []
-    return deduplicate_and_corroborate(rows, source_meta_map=source_meta_map)
+    filtered = [
+        r for r in rows
+        if is_adtech_relevant(r.get("title", ""), r.get("summary", ""))
+    ]
+    return deduplicate_and_corroborate(filtered, source_meta_map=source_meta_map)[:limit]
