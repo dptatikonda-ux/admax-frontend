@@ -1442,16 +1442,28 @@ function renderFeedHealthTable() {
   }).join('');
 }
 
+const NON_ADTECH_EXCLUDE_RX = /(^game:\s|sixteen terms in four groups|\b(xbox|game pass|playstation|nintendo|dlc fighter|indie game|co-op|video game|esports|snickers|big game spot|super bowl\s+\d+|nfl game draws|thanksgiving eve nfl|box office|dei\b|employee attrition|wrongful termination|lanza\s+i-lab)\b)/i;
 const STRICT_ADTECH_RX = /\b(ad[\s-]?tech|adtech|programmatic|prebid|header bidding|ssp|dsp|ctv|connected tv|cpm|ecpm|yield|monetiz|ad server|ad manager|gam|openrtb|vast|vpaid|omid|ads\.txt|sellers\.json|pubmatic|magnite|trade desk|rubicon|xandr|appnexus|index exchange|triplelift|openx|inmobi|applovin|unity ads|bidder|bidding|viewability|ivt|ad fraud|tcf|gpp|uid2|id5|cookie|webkit|privacy sandbox|retail media|curat|ad exchange|ad network|amazon ads|apple ads|ad revenue|in-app|mediavine|raptive|freestar)\b/i;
 
 function isStrictAdTechArticle(item) {
+  const title = decodeHtmlEntities(item.title || '');
+  const summary = decodeHtmlEntities(item.summary || '');
+  const blob = `${title} ${summary} ${item.category || ''}`;
+  if (NON_ADTECH_EXCLUDE_RX.test(title) || NON_ADTECH_EXCLUDE_RX.test(blob)) {
+    return false;
+  }
   const src = String(item.source || '').toLowerCase();
   if (src.includes('prebid') || src.includes('iab') || src.includes('adexchanger')) {
-    const t = `${item.title || ''} ${item.summary || ''}`.toLowerCase();
-    return STRICT_ADTECH_RX.test(t) || src.includes('prebid') || src.includes('iab');
+    return STRICT_ADTECH_RX.test(blob) || src.includes('prebid') || src.includes('iab');
   }
-  const blob = `${item.title || ''} ${item.summary || ''} ${item.category || ''}`;
   return STRICT_ADTECH_RX.test(blob);
+}
+
+function cleanSummaryDisplay(raw) {
+  return decodeHtmlEntities(raw || '')
+    .replace(/\s*\[\.{3}\]\s*The post[\s\S]*$/i, '...')
+    .replace(/\s*The post\s+.*?\s+appeared first on\s+.*$/i, '')
+    .trim();
 }
 
 function openNewsModal(itemId) {
@@ -1460,7 +1472,7 @@ function openNewsModal(itemId) {
   const modal = document.getElementById('newsDetailModal');
   if (!modal) return;
   const cleanTitle = decodeHtmlEntities(item.title);
-  const cleanSummary = decodeHtmlEntities(item.summary || 'Full summary is available at the publisher link below.');
+  const cleanSummary = cleanSummaryDisplay(item.summary) || 'Full summary is available at the publisher link below.';
   const pubDate = formatLocalDateTime(item.published_at || item.created_at);
   const corrob = Number(item.corroborated_count || 1);
 
@@ -1561,7 +1573,7 @@ function renderNewsCards() {
       : '';
     const pubDate = formatLocalDateTime(item.published_at || item.created_at);
     const cleanTitle = decodeHtmlEntities(item.title);
-    const cleanSummary = decodeHtmlEntities(item.summary);
+    const cleanSummary = cleanSummaryDisplay(item.summary);
     return `
       <article class="news-card is-clickable ${escapeHtmlSafe(item.importance || 'medium')}" tabindex="0" role="button" aria-label="${escapeHtmlSafe('Read full details: ' + cleanTitle)}" onclick="openNewsModal('${escapeHtmlSafe(item.id)}')" onkeydown="if (event.key==='Enter'||event.key===' '){event.preventDefault();openNewsModal('${escapeHtmlSafe(item.id)}');}">
         <div class="card-header-row">
