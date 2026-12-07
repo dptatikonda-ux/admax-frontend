@@ -1695,9 +1695,6 @@ function riaAddMsg(role, content, meta) {
     inner += `<img class="ria-msg-img" src="${escapeHtmlSafe(meta.imageUrl)}" alt="Attached Google Sheet screenshot">`;
   }
   inner += riaFormat(content);
-  if (role === 'assistant' && meta && meta.modelUsed) {
-    inner += `<div class="ria-model-tag">Model: <strong>${escapeHtmlSafe(meta.modelUsed)}</strong></div>`;
-  }
   bubble.innerHTML = inner;
   div.appendChild(av);
   div.appendChild(bubble);
@@ -1944,7 +1941,7 @@ async function riaSend() {
       riaAddError(formatConciseBackendError(data.reply));
     } else {
       setRiaStatus(data.status === 'limited' ? 'limited' : 'online', data.status === 'limited' ? 'Limited (quota)' : 'Online');
-      riaAddMsg('assistant', data.reply, { modelUsed: data.model_used || 'Backend AI' });
+      riaAddMsg('assistant', data.reply);
       riaHistory.push({ role: 'user', content: displayMessage }, { role: 'assistant', content: data.reply });
       if (riaHistory.length > 20) riaHistory = riaHistory.slice(-20);
     }
